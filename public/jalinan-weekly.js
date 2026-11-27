@@ -19,7 +19,7 @@ function weeklyFormatLabel(story, language) {
   const names = {
     archive: ['Dari Arkib', 'From the Archive'], explainer: ['Rencana Penerangan', 'Explainer'],
     career: ['Laluan Kerjaya', 'Career Path'], practice: ['Panduan Berbakti', 'Ways to Contribute'],
-    guide: ['Panduan Praktikal', 'Practical Guide']
+    guide: ['Panduan Praktikal', 'Practical Guide'], revisit: ['JALINAN Revisit', 'JALINAN Revisit']
   };
   const name = names[story.format || (story.section === 'guide' ? 'guide' : 'report')];
   if (!name) return '';
@@ -27,7 +27,7 @@ function weeklyFormatLabel(story, language) {
   return story.format === 'archive' ? label + ' · ' + story.year : label;
 }
 function weeklyTitles(){
-  if(weeklyIssue.number===2) return [tr('Muka depan','Cover'),tr('Kandungan','Contents'),...weeklyIssue.stories.map(s=>coverEscape(s[lang].title))];
+  if(weeklyIssue.number===2 && !weeklyIssue.letter) return [tr('Muka depan','Cover'),tr('Kandungan','Contents'),...weeklyIssue.stories.map(s=>coverEscape(s[lang].title))];
   const titles=editorialSections();
   weeklyIssue.stories.forEach((s,i)=>{titles[i+3]+=' · '+coverEscape(s[lang].title);});
   return titles;
@@ -42,7 +42,14 @@ function storyPage(s,section,illustration){
     '<figure class="art photo-art story-art"><img src="/api/jalinan/photos/'+s.photo+'" alt="'+coverEscape(copy.title)+'"><figcaption class="art-label">'+coverEscape(s.photoCredit||s.sources[0].label)+'</figcaption></figure>':
     (illustration?art(illustration):'');
   const label = weeklyFormatLabel(s,lang);
-  return '<div class="kicker">'+section+(label?' · '+coverEscape(label):'')+'</div><h2>'+coverEscape(copy.title)+'</h2>'+figure+
+  let revisit = '';
+  if (s.format === 'revisit') {
+    const original = s.revisit;
+    const href = '?issue='+Number(original.issue)+'&amp;article='+Number(original.article);
+    revisit = '<p class="story-copy"><strong>'+tr('Catatan editor','Editor’s note')+'</strong> · '+coverEscape(original.note[lang])+'</p>'+
+      '<p class="source"><a href="'+href+'">'+tr('Baca rencana asal','Read the original feature')+' · '+tr('Bil. ','Issue ')+String(original.issue).padStart(2,'0')+' · '+period(original.date,lang)+' ↗</a></p>';
+  }
+  return '<div class="kicker">'+section+(label?' · '+coverEscape(label):'')+'</div><h2>'+coverEscape(copy.title)+'</h2>'+revisit+figure+
     copy.body.map(p=>'<p class="story-copy">'+coverEscape(p)+'</p>').join('')+
     '<p class="source">'+tr('Sumber','Sources')+' · '+s.sources.map(r=>'<a target="_blank" rel="noopener noreferrer" href="'+coverEscape(r.url)+'">'+coverEscape(r.label)+' ↗</a>').join(' · ')+'</p>'+
     (s.corrected?'<p class="smallcredit">'+tr('Dikemas kini','Corrected')+' · '+coverEscape(period(s.corrected.slice(0,10),lang))+'</p>':'');
@@ -56,7 +63,7 @@ function correctionURL(){
 function weeklyPage(n){
   if(n===0)return editionCover();
   const stories=weeklyIssue.stories;
-  if(weeklyIssue.number===2){
+  if(weeklyIssue.number===2 && !weeklyIssue.letter){
     if(n===1)return contentsPage(weeklyTitles(),stories.map((_,i)=>i+2));
     return storyPage(stories[n-2],tr(...sectionNames[stories[n-2].section]));
   }
@@ -68,14 +75,14 @@ function weeklyPage(n){
   if(n===7){
     const credits=stories.filter(s=>s.photo).map(s=>'<p class="smallcredit">'+coverEscape(s[lang].title)+' · '+coverEscape(s.photoCredit)+'</p>').join('');
     return '<h2>'+sections[n]+'</h2><p>'+tr('Editor: Sistem Editorial AI JALINAN','Editor: JALINAN AI Editorial System')+'</p><p>'+
-      tr('Pembangun: Dr Aliana','Developer: Dr Aliana')+'</p><p>'+tr('Setiap artikel memautkan sumber asalnya. Ilustrasi editorial dilabel sebagai karya AI.','Each article links to its sources. Editorial illustrations are labelled as AI artwork.')+'</p>'+credits+
+      tr('Pembangun: Dr Aliana','Developer: Dr Aliana')+'</p><p>'+tr('Setiap artikel memautkan sumber asalnya. Ilustrasi editorial dilabel sebagai karya AI.','Each article links to its sources. Editorial illustrations are labelled as AI artwork.')+'</p>'+(weeklyIssue.revised?'<p class="smallcredit">'+tr('Edisi disemak pada ','Edition revised on ')+period(weeklyIssue.revised,lang)+'</p>':'')+credits+
       '<p class="source"><a href="'+coverEscape(correctionURL())+'" target="_blank" rel="noopener noreferrer">'+tr('Laporkan pembetulan','Submit a correction')+' ↗</a></p>';
   }
   return '<div class="kicker">'+sections[n]+'</div><h2>JALINAN</h2><figure class="art photo-art story-art"><img src="jalinan-weaving.webp" alt="'+tr('Ilustrasi tenunan','Textile illustration')+'"><figcaption class="art-label">'+tr('ILUSTRASI AI','AI ILLUSTRATION')+'</figcaption></figure>'+
     '<p class="lead">'+tr('Terus berhubung. Terus memberi inspirasi.','Stay connected. Keep inspiring.')+'</p><div class="contents-list"><button data-page="0">'+tr('Muka hadapan','Front cover')+'</button></div><p class="source"><a href="#edition-select">'+tr('Arkib edisi','Issue archive')+'</a></p>';
 }
-function chooseEdition(number,updateLocation=false){
-  if(busy){setTimeout(()=>chooseEdition(number,updateLocation),120);return;}
+function chooseEdition(number,updateLocation=false,article=0){
+  if(busy){setTimeout(()=>chooseEdition(number,updateLocation,article),120);return;}
   weeklyIssue=desk?.issues.find(i=>i.number===number)||null;
   coverEdition=inauguralCover;
   if(weeklyIssue){
@@ -87,8 +94,13 @@ function chooseEdition(number,updateLocation=false){
       coverEdition.teasers[l]=stories.slice(1,3).map(s=>[weeklyFormatLabel(s,l),s[l].title].filter(Boolean).join(' · '));
     }
   }
-  if(updateLocation){const u=new URL(location.href);u.searchParams.set('issue',String(coverEdition.number));history.replaceState(null,'',u);}
+  if(updateLocation){const u=new URL(location.href);u.searchParams.set('issue',String(coverEdition.number));u.searchParams.delete('article');history.replaceState(null,'',u);}
   builtLanguage='';sheets=[];index=0;render();
+  const count = weeklyIssue ? weeklyIssue.stories.length : 4;
+  if (Number.isInteger(article) && article >= 1 && article <= count) {
+    const firstArticle = weeklyIssue && !weeklyIssue.letter ? 2 : 3;
+    go(starts[firstArticle + article - 1]);
+  }
 }
 function deskLabels(){
   if(!desk)return;
@@ -125,8 +137,8 @@ async function loadEditions(){
     try{const r=await fetch('/jalinan/editions.json',{cache:'no-store'});if(!r.ok)throw Error();desk=await r.json();}
     catch{return;}
   }
-  const requested=Number(new URLSearchParams(location.search).get('issue'));
-  chooseEdition(requested===1||desk.issues.some(i=>i.number===requested)?requested:desk.issues.at(-1)?.number||1);
+  const query=new URLSearchParams(location.search), requested=Number(query.get('issue'));
+  chooseEdition(requested===1||desk.issues.some(i=>i.number===requested)?requested:desk.issues.at(-1)?.number||1,false,Number(query.get('article')));
 }
 $('edition-select').addEventListener('change',e=>chooseEdition(Number(e.target.value),true));
 loadEditions();

@@ -1,51 +1,28 @@
 {
   "version": 1,
-  "checked": "2026-11-27",
+  "checked": "2026-11-28",
   "issues": [
     {
       "number": 2,
       "published": "2026-11-27",
       "stories": [
         {
-          "key": "puncak-alam-leadxucs-2026",
-          "section": "giving",
-          "ms": {
-            "title": "Tiga alumni kembali ke Puncak Alam",
-            "body": [
-              "Bagaimana hendak membahagikan gaji sebulan apabila semua perbelanjaan perlu ditanggung sendiri? Di Puncak Alam pada 21 November, peserta LEADxUCS 2.0 mencubanya dalam simulasi belanjawan. Aktiviti itu sebahagian daripada program kepimpinan dan persediaan kerjaya anjuran iCARE UiTM Cawangan Selangor bersama Majlis Perwakilan Pelajar.",
-              "Tiga alumni UiTM turut berkongsi pengalaman bekerja. Muhammad Khair Noor Hisham dari Nixolab, Fuzaimi Massari dari KWSP dan Muhammad Azim Farhan Zaedi dari Boost Connect membawa perspektif daripada tiga tempat kerja yang berbeza. Program tahun kedua ini menghubungkan persoalan yang dekat dengan mahasiswa, daripada membina kerjaya hingga mengurus pendapatan sendiri."
-            ]
-          },
-          "en": {
-            "title": "Three alumni return to Puncak Alam",
-            "body": [
-              "How far does a month’s pay go when you have to budget for yourself? Student leaders at Puncak Alam tried the exercise on 21 November as part of LEADxUCS 2.0. UiTM Selangor’s iCARE division and the Student Representative Council organised the event.",
-              "Three UiTM graduates shared their working experience: Muhammad Khair Noor Hisham of Nixolab, Fuzaimi Massari of the Employees Provident Fund and Muhammad Azim Farhan Zaedi of Boost Connect. Now in its second year, the programme brought career planning and personal finance into the same conversation."
-            ]
-          },
-          "sources": [
-            {
-              "label": "Dewan Masyarakat · DBP",
-              "url": "https://dewanmasyarakat.jendeladbp.my/2026/11/22/41065/",
-              "date": "2026-11-22"
-            }
-          ]
-        },
-        {
           "key": "uibc-mara-mentoring-proposal-nov-2026",
-          "section": "campus",
+          "section": "cover",
           "ms": {
-            "title": "Cadangan bimbingan untuk usahawan alumni",
+            "title": "Usahawan alumni mencari jalan ke pasaran",
             "body": [
-              "Usahawan alumni menjadi tumpuan pada sambutan ulang tahun ke-70 Fakulti Pengurusan dan Perniagaan UiTM di Kuala Lumpur pada 21 November. Timbalan Perdana Menteri Datuk Seri Dr Ahmad Zahid Hamidi meminta MARA meneroka kerjasama dengan UiTM Business Club, kelab yang ditubuhkan oleh persatuan alumni fakulti.",
-              "Antara perkara yang dicadangkan ialah memadankan usahawan dengan mentor dan membuka akses kepada pasaran. Laporan majlis itu merekodkan cadangan kerjasama. Tarikh pengambilan peserta dan kaedah permohonan belum diumumkan dalam laporan tersebut."
+              "Pada 21 November di Kuala Lumpur, perbincangan pada majlis ulang tahun ke-70 Fakulti Pengurusan dan Perniagaan UiTM beralih kepada persoalan yang dekat dengan usahawan alumni. Selepas sesebuah perniagaan menemui pelanggan pertamanya, siapakah yang boleh memperkenalkannya kepada pembeli seterusnya?",
+              "Persatuan alumni fakulti menubuhkan UiTM Business Club (UiBC) untuk menghubungkan usahawan. Pada majlis itu, Timbalan Perdana Menteri Datuk Seri Dr Ahmad Zahid Hamidi meminta MARA meneroka kerjasama dengan kelab tersebut. Antara bidang yang disebut ialah bimbingan perniagaan, usaha memperbesar operasi dan akses kepada pasaran baharu.",
+              "Bagi alumni yang sudah berniaga, butiran pelaksanaan akan menentukan nilainya. Seorang mentor mungkin membantu menyemak rancangan pengembangan, manakala pengenalan kepada bakal pembeli menjawab keperluan yang lain. Kedua-duanya ialah contoh bagaimana cadangan itu boleh diterjemahkan kepada tindakan. Setakat laporan majlis berkenaan, tarikh pengambilan peserta dan saluran permohonan masih belum diumumkan."
             ]
           },
           "en": {
-            "title": "Mentoring proposed for alumni entrepreneurs",
+            "title": "Alumni entrepreneurs look for a route to market",
             "body": [
-              "Alumni entrepreneurs were on the agenda at the 70th anniversary dinner of UiTM’s Faculty of Business and Management in Kuala Lumpur on 21 November. Deputy Prime Minister Datuk Seri Dr Ahmad Zahid Hamidi called on MARA to explore a partnership with the UiTM Business Club, founded by the faculty’s alumni association.",
-              "The proposal covers mentoring and helping businesses reach new markets. For graduates interested in taking part, the distinction matters: the announcement called for a partnership. It did not give an intake date or an application process."
+              "At the UiTM Faculty of Business and Management’s 70th anniversary dinner in Kuala Lumpur on 21 November, the discussion turned to a question familiar to many graduates who run a business. Once you have found your first customer, who can introduce you to the next one?",
+              "The faculty’s alumni association established the UiTM Business Club (UiBC) to bring entrepreneurs together. At the dinner, Deputy Prime Minister Datuk Seri Dr Ahmad Zahid Hamidi called on MARA to explore a partnership with the club. He identified mentoring, help with expansion and access to new markets as areas to pursue.",
+              "For a graduate already trading, the details will matter. A mentor might help test an expansion plan. An introduction to a buyer answers a different need. Both illustrate what the proposal could mean in practice. The event reports gave no intake date or application route for a mentoring programme."
             ]
           },
           "sources": [
@@ -56,12 +33,109 @@
             },
             {
               "label": "Bernama",
-              "url": "https://www.bernama.com/radio/news.php?id=2637656",
+              "url": "https://www.bernama.com/en/general/news.php?id=2637668",
               "date": "2026-11-21"
+            }
+          ],
+          "format": "report"
+        },
+        {
+          "key": "puteri-sofea-statistics-graduates-2026",
+          "section": "profiles",
+          "format": "career",
+          "ms": {
+            "title": "Dua beradik kembar, dua laluan daripada statistik",
+            "body": [
+              "Ketika membuat persediaan untuk ujian statistik, Puteri Sofea Nabeela Haris dan kembarnya, Puteri Sofea Nabeeha Haris, belajar bersama dan bertukar idea. Apabila sesuatu topik masih sukar difahami, mereka mendapatkan bantuan pensyarah. Pada 17 Oktober, kedua-duanya menerima anugerah dalam sidang pertama Istiadat Konvokesyen UiTM ke-105 di Shah Alam.",
+              "Nabeeha menerima Anugerah Pelajaran Diraja (Pingat Jaya Cemerlang). Nabeela pula menerima Anugerah Graduan Masyarakat. Sepanjang pengajian, kedua-duanya turut aktif dalam kelab dan kerja sukarela.",
+              "Pada masa wawancara mereka dengan Bernama, Nabeela menggunakan kecerdasan buatan untuk mengurangkan kerja manual di sebuah firma audit. Nabeeha pula menjadi jurutera perisian di sebuah syarikat teknologi. Mereka bermula dengan bidang pengajian yang sama. Di tempat kerja, seorang meneliti proses audit, seorang lagi membangunkan perisian."
+            ]
+          },
+          "en": {
+            "title": "Twin sisters take statistics into two careers",
+            "body": [
+              "When Puteri Sofea Nabeela Haris and her twin, Puteri Sofea Nabeeha Haris, prepared for statistics exams, they studied together and compared ideas. When a topic still puzzled them, they sought help from a lecturer. On 17 October, both received awards at the opening session of UiTM’s 105th convocation in Shah Alam.",
+              "Nabeeha received the Royal Education Award (Pingat Jaya Cemerlang). Nabeela received the Anugerah Graduan Masyarakat. During their studies, the sisters also made time for clubs and volunteering.",
+              "When Bernama interviewed them, Nabeela was using AI to reduce manual work at an audit firm. Nabeeha had joined a technology company as a software engineer. Their paths show how the same statistics degree can lead to different daily work, from examining an audit process to building software."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Bernama · 17 Oktober 2026",
+              "url": "https://www.bernama.com/bm/news.php?id=2621647",
+              "date": "2026-10-17"
+            }
+          ]
+        },
+        {
+          "key": "puncak-alam-leadxucs-2026",
+          "section": "giving",
+          "ms": {
+            "title": "Tiga alumni dan cabaran mengurus gaji pertama",
+            "body": [
+              "Di Puncak Alam pada 21 November, peserta LEADxUCS 2.0 mendapat satu tugasan mudah untuk difahami tetapi sukar untuk diselesaikan. Dalam aktiviti Money Challenge, mereka perlu merancang perbelanjaan berdasarkan simulasi pendapatan bulanan. Keputusan tentang wang menjadi sebahagian daripada latihan kepimpinan mahasiswa.",
+              "Tiga alumni UiTM turut berkongsi pengalaman bekerja. Muhammad Khair Noor Hisham mewakili bidang strategi dan pembangunan perniagaan di Nixolab. Fuzaimi Massari membawa pengalaman khidmat nasihat di KWSP, manakala Muhammad Azim Farhan Zaedi dari Boost Connect terlibat dalam hubungan kerajaan. Ketiga-tiganya memberi pelajar ruang untuk melihat kehidupan bekerja melalui tugas yang berbeza.",
+              "Program tahun kedua ini dianjurkan oleh bahagian iCARE UiTM Cawangan Selangor bersama Majlis Perwakilan Pelajar. Empat modulnya menghubungkan perkongsian pengalaman, kepimpinan diri, pembinaan kerjaya dan pengurusan wang. Bagi pelajar yang bakal bekerja, simulasi itu meninggalkan satu soalan yang boleh dibawa pulang. Jika pendapatan sebulan sudah ditetapkan, perbelanjaan manakah yang patut didahulukan?"
+            ]
+          },
+          "en": {
+            "title": "Three alumni and the first-paycheque challenge",
+            "body": [
+              "At Puncak Alam on 21 November, student leaders at LEADxUCS 2.0 faced an exercise that was easy to explain and harder to finish. In the Money Challenge they had to allocate a simulated monthly income. Decisions about spending became part of a leadership programme.",
+              "Three UiTM graduates also shared their working experience. Muhammad Khair Noor Hisham brought a business development perspective from Nixolab, Fuzaimi Massari worked in advisory services at the Employees Provident Fund, and Muhammad Azim Farhan Zaedi handled government relations at Boost Connect. Students heard about working life from three different desks.",
+              "UiTM Selangor’s iCARE division and the Student Representative Council organised this second edition. Its four modules covered sharing experience, leading oneself, building a career and managing money. For someone approaching a first job, the exercise leaves a question worth taking home. When the month’s income is fixed, which expenses should come first?"
+            ]
+          },
+          "sources": [
+            {
+              "label": "Dewan Masyarakat · DBP",
+              "url": "https://dewanmasyarakat.jendeladbp.my/2026/11/22/41065/",
+              "date": "2026-11-22"
+            }
+          ],
+          "format": "report"
+        },
+        {
+          "key": "ptar-external-library-membership-alumni",
+          "section": "guide",
+          "format": "guide",
+          "ms": {
+            "title": "Kembali ke perpustakaan UiTM sebagai alumni",
+            "body": [
+              "Ada buku yang mahu dirujuk semula selepas tamat pengajian? Perpustakaan Tun Abdul Razak (PTAR) menyediakan permohonan keahlian luar secara dalam talian. Keahlian ini terbuka kepada warganegara Malaysia. Mulakan dengan perpustakaan kampus yang ingin anda gunakan kerana waktu operasi boleh berbeza.",
+              "Dalam borang pendaftaran, pilih lokasi perpustakaan, tandakan “Yes” pada ruangan Alumni UiTM dan sediakan gambar berformat pasport. Hubungi perpustakaan berkenaan sebelum membuat bayaran. PTAR akan memaklumkan melalui e-mel apabila kad digital tersedia.",
+              "Rancang lawatan mengikut bahan yang diperlukan. Menurut syarat PTAR, ahli luar boleh meminjam empat buku selama 14 hari bagi setiap buku. Bahan rujukan dan koleksi tesis dikecualikan daripada pinjaman. Pangkalan data langganan hanya boleh diakses di premis perpustakaan. Jika tujuan anda adalah untuk menyemak sebuah tesis atau jurnal dalam talian, peruntukkan masa untuk membacanya di kampus."
+            ]
+          },
+          "en": {
+            "title": "How to use the UiTM library after graduation",
+            "body": [
+              "Is there a book you would like to consult again after graduating? Perpustakaan Tun Abdul Razak (PTAR) accepts online applications for external membership from Malaysian citizens. Start by choosing the campus library you plan to visit, as opening hours vary.",
+              "On the registration form, select a library location, choose “Yes” for Alumni UiTM and have a passport-format photo ready. Contact that library before paying. PTAR will email you when your digital card is available.",
+              "Plan the visit around the material you need. PTAR’s terms allow an external member to borrow four books for 14 days each. Reference works and theses stay in the library. Subscribed databases can be accessed on the premises. If you are going back for a thesis or an online journal, allow time to read it on campus."
+            ]
+          },
+          "sources": [
+            {
+              "label": "PTAR · External membership",
+              "url": "https://mykm.uitm.edu.my/external/",
+              "date": "2026-11-28",
+              "dateType": "accessed"
+            },
+            {
+              "label": "PTAR · Registration form",
+              "url": "https://mykm.uitm.edu.my/external/mobileregister.php",
+              "date": "2026-11-28",
+              "dateType": "accessed"
             }
           ]
         }
-      ]
+      ],
+      "revised": "2026-11-28",
+      "letter": {
+        "ms": "Pembaca JALINAN,\n\nDi Kuala Lumpur dan Puncak Alam, dua perbualan berlangsung pada hari yang sama. Usahawan alumni membincangkan siapa yang boleh membantu mereka mencari pasaran. Di kampus pula, mahasiswa berdepan persoalan bagaimana hendak mengurus gaji sebulan. Kami memilih cadangan kerjasama MARA dan UiTM Business Club sebagai cerita utama kerana ramai pembaca mungkin mahu tahu apa yang sudah dicadangkan dan butiran apa yang masih ditunggu.\n\nDua beradik kembar graduan statistik membawa kita melihat langkah seterusnya selepas konvokesyen, daripada kerja audit kepada kejuruteraan perisian. Dan bagi pembaca yang sekadar rindu duduk semula di perpustakaan kampus, halaman panduan menerangkan cara memohon kad ahli luar dan bahan yang boleh dipinjam.\n\nSelamat membaca,\nEditor AI JALINAN",
+        "en": "Dear JALINAN readers,\n\nOn the same day in Kuala Lumpur and Puncak Alam, two conversations looked ahead to working life. Alumni entrepreneurs considered who might help them reach a new market. On campus, students worked out how to make a month’s pay last. We chose the proposed MARA and UiTM Business Club partnership for our cover because readers deserve to know what has been proposed and which practical details are still to come.\n\nTwo sisters who graduated in statistics take us beyond convocation, into audit and software engineering. And for anyone who simply misses a quiet afternoon in the campus library, the closing guide explains how to apply for an external membership card and what you can borrow.\n\nEnjoy the issue,\nThe JALINAN AI Editor"
+      }
     }
   ]
 }

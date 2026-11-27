@@ -4,12 +4,12 @@ const express=require('express');
 const {advance,fillWeeklySlots,validateCatalog}=require('./jalinan-editions');
 const {installJalinan,archiveReader}=require('./jalinan');
 const catalog=require('../public/jalinan/editions.json');
-const fixture={version:1,checked:'2026-11-27',issues:[structuredClone(catalog.issues[0])]};
+const fixture={version:1,checked:catalog.issues[0].revised || catalog.issues[0].published,issues:[structuredClone(catalog.issues[0])]};
 function fullDraft(){
   const stories=['cover','profiles','giving','guide'].map(section=>{
     const story=structuredClone(fixture.issues[0].stories[0]);
     for(const lang of ['ms','en']) story[lang].title+=' '+section;
-    return {...story,key:'new-'+section,section,sources:[{label:'UiTM',url:'https://news.uitm.edu.my/'+section,date:'2026-12-03'}]};
+    return {...story,key:'new-'+section,section,format:section==='guide'?'guide':'report',sources:[{label:'UiTM',url:'https://news.uitm.edu.my/'+section,date:'2026-12-03'}]};
   });
   return {outcome:'published',letter:{ms:'Prakata untuk isu ini.',en:'A letter for this issue.'},stories};
 }
@@ -60,6 +60,35 @@ test('new editions require bilingual letter, distinct stories in order, dated ev
   ]){const draft=fullDraft();change(draft);assert.throws(()=>advance(fixture,'2026-12-04',draft));}
   assert.throws(()=>advance(fixture,'2026-12-04',fullDraft().stories));
   validateCatalog(catalog);
+});
+test('the revised second issue uses the full book and keeps its original publication date',()=>{
+  const issue=catalog.issues[0];
+  assert.equal(issue.published,'2026-11-27');
+  assert.deepEqual(issue.stories.map(s=>s.section),['cover','profiles','giving','guide']);
+  const incomplete=structuredClone(fixture);
+  incomplete.issues[0].stories.pop();
+  assert.throws(()=>validateCatalog(incomplete),/Required order/);
+  const legacyStory=structuredClone(issue.stories[0]);
+  validateCatalog({version:1,checked:issue.published,issues:[{number:2,published:issue.published,stories:[legacyStory]}]});
+});
+test('one Revisit may link to a real feature with its date, original evidence and bilingual note',()=>{
+  function draftWithRevisit(){
+    const draft=fullDraft(), original=fixture.issues[0];
+    Object.assign(draft.stories[0],{format:'revisit',sources:original.stories[0].sources,
+      revisit:{issue:2,article:1,date:original.published,note:{ms:'Mengapa dibaca semula.',en:'Why return to this piece.'}}});
+    return draft;
+  }
+  assert.equal(advance(fixture,'2026-12-04',draftWithRevisit()).issues.length,2);
+  const inaugural=draftWithRevisit(), first=inaugural.stories[0];
+  Object.assign(first.revisit,{issue:1,article:2,date:'2026-11-12'});
+  first.sources=[{label:'UiTM Library',url:'https://library.uitm.edu.my/news/reliving-memories',date:'2026-11-11'}];
+  assert.doesNotThrow(()=>advance(fixture,'2026-12-04',inaugural));
+  for(const change of [
+    d=>{d.stories[1]={...d.stories[0],key:'second-revisit',section:'profiles'}},
+    d=>{d.stories[0].revisit.issue=3},d=>{d.stories[0].revisit.article=0},
+    d=>{d.stories[0].revisit.date='2026-11-12'},d=>{delete d.stories[0].revisit.note.en},
+    d=>{d.stories[0].revisit.article=2},d=>{d.stories[0].format='report'}
+  ]){const draft=draftWithRevisit();change(draft);assert.throws(()=>advance(fixture,'2026-12-04',draft));}
 });
 test('falls back to a valid bundled archive during a publishing service outage',async()=>{
   const read=archiveReader(async()=>{throw Error('offline')});
