@@ -5,21 +5,38 @@ const {advance,validateCatalog}=require('./jalinan-editions');
 const {installJalinan,archiveReader}=require('./jalinan');
 const catalog=require('../public/jalinan/editions.json');
 const fixture={version:1,checked:'2026-11-27',issues:[structuredClone(catalog.issues[0])]};
-const nextStory=()=>({...structuredClone(fixture.issues[0].stories[0]),key:'new-campus-update',sources:[{label:'UiTM',url:'https://news.uitm.edu.my/new-campus/',date:'2026-12-03'}]});
-test('new issue, quiet week and rerun preserve every prior edition',()=>{
-  const quiet=advance(fixture,'2026-12-04',[]);
-  assert.deepEqual(quiet.issues,fixture.issues);
-  const next=advance(quiet,'2026-12-04',[nextStory()]);
-  assert.equal(next.issues.at(-1).number,3);assert.equal(fixture.issues.length,1);
-  assert.throws(()=>advance(next,'2026-12-05',[nextStory()]),/duplicate edition/);
+function fullDraft(){
+  const stories=['cover','profiles','giving','guide'].map(section=>{
+    const story=structuredClone(fixture.issues[0].stories[0]);
+    for(const lang of ['ms','en']) story[lang].title+=' '+section;
+    return {...story,key:'new-'+section,section,sources:[{label:'UiTM',url:'https://news.uitm.edu.my/'+section,date:'2026-12-03'}]};
+  });
+  return {outcome:'published',letter:{ms:'Prakata untuk isu ini.',en:'A letter for this issue.'},stories};
+}
+test('quiet and held checks keep the previous edition and numbering, then allow a complete issue',()=>{
+  const quiet=advance(fixture,'2026-12-04',{outcome:'quiet'});
+  assert.deepEqual(quiet.issues,fixture.issues);assert.equal(quiet.checked,'2026-12-04');assert.equal(quiet.review,'quiet');
+  const held=advance(quiet,'2026-12-11',{outcome:'held'});
+  assert.equal(held.review,'held');assert.equal(held.issues.length,1);
+  assert.deepEqual(advance(held,'2026-12-11',{outcome:'held'}),held);
+  const next=advance(held,'2026-12-18',fullDraft());
+  assert.equal(next.issues.at(-1).number,3);assert.equal(next.review,'published');assert.equal(fixture.issues.length,1);
+  assert.strictEqual(advance(next,'2026-12-18',[]),next);
+  assert.throws(()=>advance(next,'2026-12-19',fullDraft()),/duplicate edition/);
   assert.throws(()=>advance(next,'2026-12-03',[]),/newer check/);
+  assert.throws(()=>advance(held,'2026-12-12',{outcome:'error'}));
+  assert.throws(()=>advance(held,'2026-12-12',{outcome:'quiet',stories:[]}));
 });
-test('rejects missing translation, duplicate reporting and invalid evidence',()=>{
+test('new editions require bilingual letter, distinct stories in order, dated evidence and photo credits',()=>{
   for(const change of [
-    s=>{s.ms.body=[]},s=>{s.sources=[]},s=>{s.key=fixture.issues[0].stories[0].key},
-    s=>{s.sources[0].url=fixture.issues[0].stories[0].sources[0].url+'?utm_medium=other'},
-    s=>{s.sources[0].url='javascript:invalid'},s=>{s.sources[0].date='2028-01-01'}
-  ]){const s=nextStory();change(s);assert.throws(()=>advance(fixture,'2026-12-04',[s]));}
+    d=>{delete d.letter.ms}, d=>{d.stories.pop()},d=>{d.stories.reverse()},d=>{d.stories[3].section='campus'},
+    d=>{d.stories[1].key=d.stories[0].key},d=>{d.stories[1].ms.title=d.stories[0].ms.title},
+    d=>{d.stories[0].ms.body=[]},d=>{d.stories[0].sources=[]},d=>{d.stories[0].key=fixture.issues[0].stories[0].key},
+    d=>{d.stories[0].sources[0].url=fixture.issues[0].stories[0].sources[0].url+'?utm_medium=other'},
+    d=>{d.stories[0].sources[0].url='javascript:invalid'},d=>{d.stories[0].sources[0].date='2028-01-01'},
+    d=>{d.stories[0].photo='00112233445566778899aabb'}
+  ]){const draft=fullDraft();change(draft);assert.throws(()=>advance(fixture,'2026-12-04',draft));}
+  assert.throws(()=>advance(fixture,'2026-12-04',fullDraft().stories));
   validateCatalog(catalog);
 });
 test('falls back to a valid bundled archive during a publishing service outage',async()=>{

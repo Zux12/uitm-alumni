@@ -97,6 +97,7 @@ function paginate(){
  // Fill only genuinely spare room after pagination; never displace article text.
  const artForStory={1:'editor',2:'journeys',3:'career',4:'heritage',5:'learning',6:'connections',7:'weaving'};
  const usedIllustrations=new Set([coverEdition.image||coverImage,...Object.values(storyImages)]);
+ if(weeklyIssue?.number>=3)usedIllustrations.add('jalinan-weaving.webp');
  const supplementalImage=story=>'jalinan-'+artForStory[story]+'.webp';
  sheets=sheets.map(sheet=>{
   if(sheet.cover)return sheet;

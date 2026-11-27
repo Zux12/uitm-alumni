@@ -6,20 +6,61 @@ const sectionNames={
 };
 let desk=null, deskVerified=false;
 const period=(day,language)=>new Date(day+'T12:00:00+08:00').toLocaleDateString(language==='ms'?'ms-MY':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'});
-function weeklyTitles(){
-  return [tr('Muka depan','Cover'),tr('Kandungan','Contents'),...weeklyIssue.stories.map(s=>coverEscape(s[lang].title))];
+function editorialSections(){
+  return [
+    tr('Muka Hadapan','Front Cover'), tr('Prakata Editor AI','Editor’s Letter'),
+    tr('Kandungan','Contents'), tr('Cerita Utama','Cover Story'),
+    tr('Jejak Alumni','Alumni Spotlight'), tr('Alumni di Kampus & Komuniti','Alumni in Action'),
+    tr('Susulan & Peluang','Follow-ups and Opportunities'), tr('Tentang JALINAN','Credits'),
+    tr('Muka Belakang','Back Cover')
+  ];
 }
-function weeklyPage(n){
-  if(n===0)return editionCover();
-  if(n===1)return '<div class="kicker">JALINAN</div><h2>'+tr('Dalam edisi ini','Inside this issue')+'</h2>'+
-    weeklyIssue.stories.map((s,i)=>'<div class="contents-list"><button data-page="'+(i+2)+'"><b></b><span>'+coverEscape(s[lang].title)+'</span></button></div>').join('');
-  const s=weeklyIssue.stories[n-2], copy=s[lang], section=sectionNames[s.section];
+function weeklyTitles(){
+  if(weeklyIssue.number===2) return [tr('Muka depan','Cover'),tr('Kandungan','Contents'),...weeklyIssue.stories.map(s=>coverEscape(s[lang].title))];
+  const titles=editorialSections();
+  weeklyIssue.stories.forEach((s,i)=>{titles[i+3]+=' · '+coverEscape(s[lang].title);});
+  return titles;
+}
+function contentsPage(titles,indices){
+  return '<div class="kicker">JALINAN</div><h2>'+tr('Dalam edisi ini','Inside this issue')+'</h2>'+
+    indices.map(i=>'<div class="contents-list"><button data-page="'+i+'"><b></b><span>'+titles[i]+'</span></button></div>').join('');
+}
+function storyPage(s,section,illustration){
+  const copy=s[lang];
   const figure=s.photo && /^[0-9a-f]{24}$/.test(s.photo)?
-    '<figure class="art photo-art story-art"><img src="/api/jalinan/photos/'+s.photo+'" alt="'+coverEscape(copy.title)+'"><figcaption class="art-label">'+coverEscape(s.sources[0].label)+'</figcaption></figure>':'';
-  return '<div class="kicker">'+tr(...section)+'</div><h2>'+coverEscape(copy.title)+'</h2>'+figure+
+    '<figure class="art photo-art story-art"><img src="/api/jalinan/photos/'+s.photo+'" alt="'+coverEscape(copy.title)+'"><figcaption class="art-label">'+coverEscape(s.photoCredit||s.sources[0].label)+'</figcaption></figure>':
+    (illustration?art(illustration):'');
+  return '<div class="kicker">'+section+'</div><h2>'+coverEscape(copy.title)+'</h2>'+figure+
     copy.body.map(p=>'<p class="story-copy">'+coverEscape(p)+'</p>').join('')+
     '<p class="source">'+tr('Sumber','Sources')+' · '+s.sources.map(r=>'<a target="_blank" rel="noopener noreferrer" href="'+coverEscape(r.url)+'">'+coverEscape(r.label)+' ↗</a>').join(' · ')+'</p>'+
     (s.corrected?'<p class="smallcredit">'+tr('Dikemas kini','Corrected')+' · '+coverEscape(period(s.corrected.slice(0,10),lang))+'</p>':'');
+}
+function correctionURL(){
+  const url=new URL('https://github.com/Zux12/uitm-alumni/issues/new');
+  url.searchParams.set('title','JALINAN · '+tr('Bil. ','Issue ')+coverEdition.number);
+  url.searchParams.set('body','Issue '+coverEdition.number+' ('+coverEdition.published+')\nArticle and correction:\nSupporting source:');
+  return url.href;
+}
+function weeklyPage(n){
+  if(n===0)return editionCover();
+  const stories=weeklyIssue.stories;
+  if(weeklyIssue.number===2){
+    if(n===1)return contentsPage(weeklyTitles(),stories.map((_,i)=>i+2));
+    return storyPage(stories[n-2],tr(...sectionNames[stories[n-2].section]));
+  }
+  const sections=editorialSections();
+  if(n===1)return logo()+'<h2>'+sections[n]+'</h2>'+
+    weeklyIssue.letter[lang].split(/\n\s*\n/).map(p=>'<p>'+coverEscape(p)+'</p>').join('');
+  if(n===2)return contentsPage(weeklyTitles(),[1,3,4,5,6,7,8]);
+  if(n>=3 && n<=6)return storyPage(stories[n-3],sections[n],['achievement','memory','campus','future'][n-3]);
+  if(n===7){
+    const credits=stories.filter(s=>s.photo).map(s=>'<p class="smallcredit">'+coverEscape(s[lang].title)+' · '+coverEscape(s.photoCredit)+'</p>').join('');
+    return '<h2>'+sections[n]+'</h2><p>'+tr('Editor: Sistem Editorial AI JALINAN','Editor: JALINAN AI Editorial System')+'</p><p>'+
+      tr('Pembangun: Dr Aliana','Developer: Dr Aliana')+'</p><p>'+tr('Setiap artikel memautkan sumber asalnya. Ilustrasi editorial dilabel sebagai karya AI.','Each article links to its sources. Editorial illustrations are labelled as AI artwork.')+'</p>'+credits+
+      '<p class="source"><a href="'+coverEscape(correctionURL())+'" target="_blank" rel="noopener noreferrer">'+tr('Laporkan pembetulan','Submit a correction')+' ↗</a></p>';
+  }
+  return '<div class="kicker">'+sections[n]+'</div><h2>JALINAN</h2><figure class="art photo-art story-art"><img src="jalinan-weaving.webp" alt="'+tr('Ilustrasi tenunan','Textile illustration')+'"><figcaption class="art-label">'+tr('ILUSTRASI AI','AI ILLUSTRATION')+'</figcaption></figure>'+
+    '<p class="lead">'+tr('Terus berhubung. Terus memberi inspirasi.','Stay connected. Keep inspiring.')+'</p><div class="contents-list"><button data-page="0">'+tr('Muka hadapan','Front cover')+'</button></div><p class="source"><a href="#edition-select">'+tr('Arkib edisi','Issue archive')+'</a></p>';
 }
 function chooseEdition(number,updateLocation=false){
   if(busy){setTimeout(()=>chooseEdition(number,updateLocation),120);return;}
@@ -27,7 +68,7 @@ function chooseEdition(number,updateLocation=false){
   coverEdition=inauguralCover;
   if(weeklyIssue){
     const {number,published,stories}=weeklyIssue;
-    const images=['jalinan-future.webp','jalinan-career.webp','jalinan-heritage.webp','jalinan-learning.webp'];
+    const images=[number===2?'jalinan-future.webp':'jalinan-editor.webp','jalinan-career.webp','jalinan-heritage.webp','jalinan-learning.webp'];
     coverEdition={number,published,image:images[(number-1)%4],headline:{},teasers:{}};
     for(const l of ['ms','en']){
       coverEdition.headline[l]=stories[0][l].title;
@@ -53,9 +94,16 @@ function deskLabels(){
   const select=$('edition-select');
   select.replaceChildren(...[...desk.issues].reverse().map(i=>new Option(tr('Bil. ','Issue ')+i.number+' · '+period(i.published,lang),String(i.number))),new Option(tr('Edisi sulung','Inaugural issue')+' · '+period(inauguralCover.published,lang),'1'));
   select.value=String(num);
-  const link=document.querySelector('.ai-report');
-  const url=new URL('https://github.com/Zux12/uitm-alumni/issues/new');
-  url.searchParams.set('title','JALINAN · '+label);url.searchParams.set('body','Issue '+num+' ('+coverEdition.published+')\nArticle and correction:\nSupporting source:');link.href=url;
+  document.querySelector('.ai-report').href=correctionURL();
+  const notice=$('editorial-outcome');
+  const latest=tr('Bil. ','Issue ')+String(desk.issues.at(-1)?.number||1).padStart(2,'0');
+  const quiet=desk.review==='quiet', held=desk.review==='held';
+  notice.hidden=!(deskVerified && (quiet||held));
+  if(!notice.hidden){
+    const summary=quiet?tr('Tiada perkembangan baharu alumni yang dapat disahkan dalam semakan ini.','No new alumni stories were verified in this review.'):
+      tr('Beberapa berita telah disahkan. Bahan untuk edisi lengkap masih dikumpulkan.','Some stories were verified. The editor is gathering material for a full issue.');
+    notice.textContent=period(desk.checked,lang)+' · '+summary+' '+tr('Edisi terkini: ','Latest edition: ')+latest+'.';
+  }
 }
 async function loadEditions(){
   try {
