@@ -24,6 +24,7 @@ const coverEscape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
 function editionCover(){
  const layout=coverLayouts.includes(coverEdition.layout)?coverEdition.layout:coverLayouts[(coverEdition.number-1)%coverLayouts.length];
  const palette=coverPalettes.includes(coverEdition.palette)?coverEdition.palette:coverPalettes[(coverEdition.number-1)%coverPalettes.length];
+ const leadLabel=coverEdition.leadStory ? weeklyFormatLabel(coverEdition.leadStory,lang) : '';
  const headline=coverEscape(coverEdition.headline[lang]).replace(/\n/g,'<br>');
  const date=new Date(coverEdition.published+'T12:00:00+08:00').toLocaleDateString(lang==='ms'?'ms-MY':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'});
  const image=coverEdition.image||coverImage;
@@ -33,7 +34,7 @@ function editionCover(){
  <div class="edition-cover-logo">${logo()}</div>
  <div class="edition-cover-meta">${tr('EDISI','ISSUE')} ${String(coverEdition.number).padStart(2,'0')}<br>${coverEscape(date)}</div>
  <div class="edition-cover-brand"><h2>JALINAN</h2><span>${tr('MAJALAH ALUMNI UiTM','UiTM ALUMNI MAGAZINE')}</span></div>
- <div class="edition-cover-story"><span>${tr('KISAH KITA · INSPIRASI BERSAMA','OUR STORIES · SHARED INSPIRATION')}</span><h3>${headline}</h3></div>
+ <div class="edition-cover-story"><span>${leadLabel ? coverEscape(leadLabel) : tr('KISAH KITA · INSPIRASI BERSAMA','OUR STORIES · SHARED INSPIRATION')}</span><h3>${headline}</h3></div>
  <ul class="edition-cover-teasers">${coverEdition.teasers[lang].map(t=>'<li>'+coverEscape(t)+'</li>').join('')}</ul>
  <div class="edition-cover-credit">${tr('ILUSTRASI AI · BUKAN FOTO ACARA','AI ILLUSTRATION · NOT AN EVENT PHOTO')}</div>
  </div>`;

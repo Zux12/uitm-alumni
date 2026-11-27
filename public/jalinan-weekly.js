@@ -15,6 +15,17 @@ function editorialSections(){
     tr('Muka Belakang','Back Cover')
   ];
 }
+function weeklyFormatLabel(story, language) {
+  const names = {
+    archive: ['Dari Arkib', 'From the Archive'], explainer: ['Rencana Penerangan', 'Explainer'],
+    career: ['Laluan Kerjaya', 'Career Path'], practice: ['Panduan Berbakti', 'Ways to Contribute'],
+    guide: ['Panduan Praktikal', 'Practical Guide']
+  };
+  const name = names[story.format || (story.section === 'guide' ? 'guide' : 'report')];
+  if (!name) return '';
+  const label = name[language === 'ms' ? 0 : 1];
+  return story.format === 'archive' ? label + ' · ' + story.year : label;
+}
 function weeklyTitles(){
   if(weeklyIssue.number===2) return [tr('Muka depan','Cover'),tr('Kandungan','Contents'),...weeklyIssue.stories.map(s=>coverEscape(s[lang].title))];
   const titles=editorialSections();
@@ -30,7 +41,8 @@ function storyPage(s,section,illustration){
   const figure=s.photo && /^[0-9a-f]{24}$/.test(s.photo)?
     '<figure class="art photo-art story-art"><img src="/api/jalinan/photos/'+s.photo+'" alt="'+coverEscape(copy.title)+'"><figcaption class="art-label">'+coverEscape(s.photoCredit||s.sources[0].label)+'</figcaption></figure>':
     (illustration?art(illustration):'');
-  return '<div class="kicker">'+section+'</div><h2>'+coverEscape(copy.title)+'</h2>'+figure+
+  const label = weeklyFormatLabel(s,lang);
+  return '<div class="kicker">'+section+(label?' · '+coverEscape(label):'')+'</div><h2>'+coverEscape(copy.title)+'</h2>'+figure+
     copy.body.map(p=>'<p class="story-copy">'+coverEscape(p)+'</p>').join('')+
     '<p class="source">'+tr('Sumber','Sources')+' · '+s.sources.map(r=>'<a target="_blank" rel="noopener noreferrer" href="'+coverEscape(r.url)+'">'+coverEscape(r.label)+' ↗</a>').join(' · ')+'</p>'+
     (s.corrected?'<p class="smallcredit">'+tr('Dikemas kini','Corrected')+' · '+coverEscape(period(s.corrected.slice(0,10),lang))+'</p>':'');
@@ -69,10 +81,10 @@ function chooseEdition(number,updateLocation=false){
   if(weeklyIssue){
     const {number,published,stories}=weeklyIssue;
     const images=[number===2?'jalinan-future.webp':'jalinan-editor.webp','jalinan-career.webp','jalinan-heritage.webp','jalinan-learning.webp'];
-    coverEdition={number,published,image:images[(number-1)%4],headline:{},teasers:{}};
+    coverEdition={number,published,leadStory:stories[0],image:images[(number-1)%4],headline:{},teasers:{}};
     for(const l of ['ms','en']){
       coverEdition.headline[l]=stories[0][l].title;
-      coverEdition.teasers[l]=stories.slice(1,3).map(s=>s[l].title);
+      coverEdition.teasers[l]=stories.slice(1,3).map(s=>[weeklyFormatLabel(s,l),s[l].title].filter(Boolean).join(' · '));
     }
   }
   if(updateLocation){const u=new URL(location.href);u.searchParams.set('issue',String(coverEdition.number));history.replaceState(null,'',u);}

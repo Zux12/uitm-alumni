@@ -1,10 +1,20 @@
 'use strict';
 // Run in a fresh checkout. Publish the resulting single-file change using a non-forced Git update.
 const fs=require('node:fs'), path=require('node:path');
-const {advance}=require('../server/jalinan-editions');
+const {advance,fillWeeklySlots}=require('../server/jalinan-editions');
 const catalogPath=path.join(__dirname,'../public/jalinan/editions.json');
-if(process.argv.length!==4) throw Error('Usage: node scripts/jalinan-publish.js YYYY-MM-DD draft.json (published, quiet or held)');
-const result=advance(JSON.parse(fs.readFileSync(catalogPath)),process.argv[2],JSON.parse(fs.readFileSync(process.argv[3])));
+const reserve=require('./jalinan-reserve.json');
+const [checked, input, option] = process.argv.slice(2);
+if (!checked || !input || process.argv.length > 5 || (option && option !== '--preview')) {
+  throw Error('Usage: node scripts/jalinan-publish.js YYYY-MM-DD draft.json [--preview]');
+}
+const catalog=JSON.parse(fs.readFileSync(catalogPath));
+const draft=JSON.parse(fs.readFileSync(input));
+if (option === '--preview') {
+  console.log(JSON.stringify(fillWeeklySlots(catalog,draft.stories,reserve),null,2));
+  process.exit(0);
+}
+const result=advance(catalog,checked,draft,reserve);
 const tmp=catalogPath+'.'+process.pid+'.tmp';
 try { fs.writeFileSync(tmp,JSON.stringify(result,null,2)+'\n',{flag:'wx'}); fs.renameSync(tmp,catalogPath); }
 finally { fs.rmSync(tmp,{force:true}); }

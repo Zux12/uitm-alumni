@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test'), assert=require('node:assert/strict');
 const express=require('express');
-const {advance,validateCatalog}=require('./jalinan-editions');
+const {advance,fillWeeklySlots,validateCatalog}=require('./jalinan-editions');
 const {installJalinan,archiveReader}=require('./jalinan');
 const catalog=require('../public/jalinan/editions.json');
 const fixture={version:1,checked:'2026-11-27',issues:[structuredClone(catalog.issues[0])]};
@@ -13,19 +13,39 @@ function fullDraft(){
   });
   return {outcome:'published',letter:{ms:'Prakata untuk isu ini.',en:'A letter for this issue.'},stories};
 }
-test('quiet and held checks keep the previous edition and numbering, then allow a complete issue',()=>{
-  const quiet=advance(fixture,'2026-12-04',{outcome:'quiet'});
-  assert.deepEqual(quiet.issues,fixture.issues);assert.equal(quiet.checked,'2026-12-04');assert.equal(quiet.review,'quiet');
-  const held=advance(quiet,'2026-12-11',{outcome:'held'});
-  assert.equal(held.review,'held');assert.equal(held.issues.length,1);
-  assert.deepEqual(advance(held,'2026-12-11',{outcome:'held'}),held);
-  const next=advance(held,'2026-12-18',fullDraft());
-  assert.equal(next.issues.at(-1).number,3);assert.equal(next.review,'published');assert.equal(fixture.issues.length,1);
-  assert.strictEqual(advance(next,'2026-12-18',[]),next);
-  assert.throws(()=>advance(next,'2026-12-19',fullDraft()),/duplicate edition/);
-  assert.throws(()=>advance(next,'2026-12-03',[]),/newer check/);
-  assert.throws(()=>advance(held,'2026-12-12',{outcome:'error'}));
-  assert.throws(()=>advance(held,'2026-12-12',{outcome:'quiet',stories:[]}));
+const reserves=require('../scripts/jalinan-reserve.json');
+test('consecutive quiet weeks can publish complete books with replenishment',()=>{
+  const quietDraft={...fullDraft(),stories:[null,null,null,null]};
+  const first=advance(fixture,'2026-12-04',quietDraft,reserves);
+  const issue=first.issues.at(-1);
+  assert.equal(issue.number,3);
+  assert.deepEqual(issue.stories,fillWeeklySlots(fixture,quietDraft.stories,reserves));
+  assert.ok(issue.stories.every(s=>s.format && s.format!=='report'));
+  assert.throws(()=>advance(first,'2026-12-11',quietDraft,issue.stories),/new sourced alternative/);
+  const replacements=issue.stories.map(s=>({...s,key:s.key+'-test',sources:[{...s.sources[0],url:'https://example.org/replacement/'+s.key}]}));
+  const next=advance(first,'2026-12-11',quietDraft,[...issue.stories,...replacements]);
+  assert.deepEqual(next.issues.at(-1).stories,replacements);
+  assert.equal(next.issues.at(-1).number,4);
+  assert.equal(fixture.issues.length,1);
+  assert.throws(()=>advance(first,'2026-12-05',fullDraft()),/duplicate edition/);
+  assert.throws(()=>advance(first,'2026-12-03',quietDraft,reserves),/newer check/);
+});
+test('mixed editions preserve fresh reporting and skip reserve sources already in use',()=>{
+  const draft=fullDraft();
+  const report=draft.stories[0], other=draft.stories[2];
+  draft.stories=[report,null,other,null];
+  const candidate={...reserves.find(s=>s.section==='profiles'),sources:report.sources};
+  const prepared=fillWeeklySlots(fixture,draft.stories,[candidate,...reserves]);
+  assert.strictEqual(prepared[0],report);assert.strictEqual(prepared[2],other);
+  assert.notStrictEqual(prepared[1],candidate);
+  assert.deepEqual(advance(fixture,'2026-12-04',draft,reserves).issues.at(-1).stories,prepared);
+  assert.throws(()=>advance(fixture,'2026-12-04',{...draft,stories:[null,{},null,null]},reserves));
+});
+test('historical quiet/held checks can be read; scarcity cannot close a new review',()=>{
+  for(const outcome of ['quiet','held']){
+    validateCatalog({...fixture,review:outcome,checked:'2026-12-04'});
+    assert.throws(()=>advance(fixture,'2026-12-04',{outcome}),/section alternatives/);
+  }
 });
 test('new editions require bilingual letter, distinct stories in order, dated evidence and photo credits',()=>{
   for(const change of [
@@ -34,7 +54,9 @@ test('new editions require bilingual letter, distinct stories in order, dated ev
     d=>{d.stories[0].ms.body=[]},d=>{d.stories[0].sources=[]},d=>{d.stories[0].key=fixture.issues[0].stories[0].key},
     d=>{d.stories[0].sources[0].url=fixture.issues[0].stories[0].sources[0].url+'?utm_medium=other'},
     d=>{d.stories[0].sources[0].url='javascript:invalid'},d=>{d.stories[0].sources[0].date='2028-01-01'},
-    d=>{d.stories[0].photo='00112233445566778899aabb'}
+    d=>{d.stories[0].photo='00112233445566778899aabb'},
+    d=>{d.stories[1].format='archive'},d=>{Object.assign(d.stories[0],{format:'archive',year:2030})},
+    d=>{d.stories[1].format='practice'}
   ]){const draft=fullDraft();change(draft);assert.throws(()=>advance(fixture,'2026-12-04',draft));}
   assert.throws(()=>advance(fixture,'2026-12-04',fullDraft().stories));
   validateCatalog(catalog);
