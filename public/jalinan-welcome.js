@@ -5,13 +5,13 @@
  try{english=localStorage.getItem('jalinan-language')==='en'}catch{}
  const copy=english?{
  title:'Human stories. A new chapter with AI.',
- body:'Discover JALINAN, a UiTM alumni magazine exploring AI-managed publishing. The concept is for AI to select stories, prepare articles and refresh editions automatically, without routine human intervention.',
- status:'Current stage: interactive preview. AI-assisted articles and illustrations are on display; weekly story collection and automatic publishing are not yet active.',
+ body:'Discover JALINAN, a UiTM alumni magazine with a bilingual AI editor. Each issue brings together verified stories from across the alumni community.',
+ status:'Checking the latest edition and editorial status…',
  read:'Explore the magazine',close:'Close introduction',pause:'Pause countdown',resume:'Resume countdown',count:'Closing in'
  }:{
  title:'Kisah manusia. Bab baharu bersama AI.',
- body:'Kenali JALINAN, majalah alumni UiTM yang meneroka penerbitan diurus AI. Konsepnya ialah AI memilih cerita, menyediakan artikel dan mengemas kini edisi secara automatik, tanpa campur tangan manusia secara rutin.',
- status:'Status semasa: pratonton interaktif. Artikel berbantu AI dan ilustrasi dipaparkan; pengumpulan cerita mingguan serta penerbitan automatik belum diaktifkan.',
+ body:'Kenali JALINAN, majalah alumni UiTM bersama editor AI dwibahasa. Setiap edisi menghimpunkan cerita komuniti alumni daripada sumber yang disahkan.',
+ status:'Menyemak edisi dan status editorial terkini…',
  read:'Terokai majalah',close:'Tutup pengenalan',pause:'Jeda kira detik',resume:'Sambung kira detik',count:'Ditutup dalam'
  };
  document.getElementById('ai-welcome-title').textContent=copy.title;
