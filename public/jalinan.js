@@ -144,7 +144,50 @@ function go(target){if(busy)return;target=Math.max(0,Math.min(sheets.length-1,ta
  setTimeout(()=>{index=target;render();turn.className='';turn.innerHTML='';busy=false},paused||matchMedia('(prefers-reduced-motion: reduce)').matches?0:830);
 }
 $('prev').onclick=()=>go(index-(mobile()?1:2));$('next').onclick=()=>go(index+(mobile()?1:2));$('contents').onclick=()=>$('toc').showModal();$('close').onclick=()=>$('toc').close();
-$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('.reader').requestFullscreen()}catch{}};
+function setupFullscreenReader(){
+ const reader=document.querySelector('.reader'), button=$('fullscreen'), view=$('reader-view');
+ const marker=document.createComment('Magazine reader');
+ reader.before(marker);
+ let scrollPosition, pending=false;
+ function update(){
+  const expanded=view.open || document.fullscreenElement===reader;
+  reader.classList.toggle('expanded-reader',expanded);
+  button.setAttribute('aria-pressed',String(expanded));
+  button.firstElementChild.hidden=expanded;
+  button.lastElementChild.hidden=!expanded;
+  fitBook();
+ }
+ function openReadingView(){
+  scrollPosition=[window.scrollX,window.scrollY];
+  document.documentElement.classList.add('reader-view-open');
+  view.append(reader);
+  view.showModal();
+  update();
+  button.focus({preventScroll:true});
+ }
+ view.addEventListener('close',()=>{
+  marker.after(reader);
+  document.documentElement.classList.remove('reader-view-open');
+  update();
+  button.focus({preventScroll:true});
+  window.scrollTo(...scrollPosition);
+ });
+ document.addEventListener('fullscreenchange',update);
+ button.addEventListener('click',async()=>{
+  if(pending)return;
+  if(view.open){view.close();return;}
+  if(document.fullscreenElement===reader){await document.exitFullscreen();return;}
+  if(!document.fullscreenEnabled || typeof reader.requestFullscreen!=='function'){
+   openReadingView();
+   return;
+  }
+  pending=true;
+  try {await reader.requestFullscreen();}
+  catch {openReadingView();}
+  finally {pending=false;}
+ });
+}
+setupFullscreenReader();
 $('motion').onclick=()=>{paused=!paused;render()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){$('toc').close();go(starts[Number(b.dataset.page)])}const l=e.target.closest('[data-lang]');if(l&&!busy){lang=l.dataset.lang;try{localStorage.setItem('jalinan-language',lang)}catch{}render()}});
 $('book').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}});

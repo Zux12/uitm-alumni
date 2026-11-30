@@ -110,3 +110,14 @@
 .cover-design-split .edition-cover-story{left:30px;right:170px;bottom:155px}.cover-design-split .edition-cover-story h3{font-size:42px}.cover-design-split .edition-cover-teasers{background:var(--cover-ink);padding:12px}
 .cover-design-spotlight .edition-cover-image{inset:212px 40px 235px;border-radius:160px 160px 0 0;overflow:hidden}.cover-design-spotlight .edition-cover-shade{background:none}.cover-design-spotlight .edition-cover-logo{left:208px;top:24px}.cover-design-spotlight .edition-cover-meta{top:43px;right:25px;font-size:8px}.cover-design-spotlight .edition-cover-brand{text-align:center;top:110px}.cover-design-spotlight .edition-cover-story{text-align:center;bottom:128px}.cover-design-spotlight .edition-cover-story h3{font-size:38px}
 @media(prefers-reduced-motion:reduce){.edition-cover *{animation:none}}
+
+/* A modal provides an edge-to-edge reader when browser fullscreen is unavailable. */
+html.reader-view-open,html.reader-view-open body{overflow:hidden}
+#reader-view{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#d9d5ce;overscroll-behavior:contain}
+#reader-view::backdrop{background:#d9d5ce;backdrop-filter:none}
+.reader.expanded-reader{min-height:100%;border:0;border-radius:0;padding:0 max(0px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(0px,env(safe-area-inset-left));background:#d9d5ce}
+.reader.expanded-reader .reader-top{position:sticky;top:0;z-index:12;flex-wrap:wrap;align-items:center;gap:4px;padding:calc(4px + env(safe-area-inset-top)) 8px 4px;margin:0;background:#f7f4ef}
+.reader.expanded-reader .reader-top button{min-height:44px;font-size:12px}
+.reader.expanded-reader .reader-top select{max-width:min(65vw,18rem)}
+.reader.expanded-reader #fullscreen{font-weight:600}
+.reader.expanded-reader .reader-bottom{padding:8px 12px}
