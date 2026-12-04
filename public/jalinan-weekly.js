@@ -41,7 +41,7 @@ function storyPage(s,section,illustration){
   const existingFigure=s.photo && /^[0-9a-f]{24}$/.test(s.photo)?
     '<figure class="art photo-art story-art"><img src="/api/jalinan/photos/'+s.photo+'" alt="'+coverEscape(copy.title)+'"><figcaption class="art-label">'+coverEscape(s.photoCredit||s.sources[0].label)+'</figcaption></figure>':
     (illustration?art(illustration):'');
-  const figure=s.sourceGallery ? sourceGalleryFigure(s,existingFigure) : existingFigure;
+  const photos=s.sourceGallery ? sourceGalleryFigure(s,existingFigure) : {opening:existingFigure,later:''};
   const label = weeklyFormatLabel(s,lang);
   let revisit = '';
   if (s.format === 'revisit') {
@@ -50,8 +50,8 @@ function storyPage(s,section,illustration){
     revisit = '<p class="story-copy"><strong>'+tr('Catatan editor','Editor’s note')+'</strong> · '+coverEscape(original.note[lang])+'</p>'+
       '<p class="source"><a href="'+href+'">'+tr('Baca rencana asal','Read the original feature')+' · '+tr('Bil. ','Issue ')+String(original.issue).padStart(2,'0')+' · '+period(original.date,lang)+' ↗</a></p>';
   }
-  return '<div class="kicker">'+section+(label?' · '+coverEscape(label):'')+'</div><h2>'+coverEscape(copy.title)+'</h2>'+revisit+figure+
-    copy.body.map(p=>'<p class="story-copy">'+coverEscape(p)+'</p>').join('')+
+  return '<div class="kicker">'+section+(label?' · '+coverEscape(label):'')+'</div><h2>'+coverEscape(copy.title)+'</h2>'+revisit+photos.opening+
+    copy.body.map((p,i)=>'<p class="story-copy">'+coverEscape(p)+'</p>'+(i===0?photos.later:'')).join('')+
     '<p class="source">'+tr('Sumber','Sources')+' · '+s.sources.map(r=>'<a target="_blank" rel="noopener noreferrer" href="'+coverEscape(r.url)+'">'+coverEscape(r.label)+' ↗</a>').join(' · ')+'</p>'+
     (s.corrected?'<p class="smallcredit">'+tr('Dikemas kini','Corrected')+' · '+coverEscape(period(s.corrected.slice(0,10),lang))+'</p>':'');
 }

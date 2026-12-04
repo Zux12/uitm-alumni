@@ -5,6 +5,18 @@ const sourceGalleryDialog = document.createElement('dialog');
 sourceGalleryDialog.className = 'source-gallery-dialog';
 document.body.append(sourceGalleryDialog);
 
+const measuredPhotos = new Map();
+let galleryResizeFrame;
+document.addEventListener('load', event => {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement) || !img.hasAttribute('data-measure-photo') || !img.naturalHeight) return;
+  const file = img.getAttribute('src');
+  if (measuredPhotos.has(file)) return;
+  measuredPhotos.set(file, img.naturalWidth / img.naturalHeight);
+  cancelAnimationFrame(galleryResizeFrame);
+  galleryResizeFrame = requestAnimationFrame(() => { builtLanguage = ''; render(); });
+}, true);
+
 function sourceGalleryFigure(story, fallback) {
   const gallery = story.sourceGallery;
   const photos = gallery.photos.filter(photo => photo.file && !failedSourcePhotos.has(photo.file));
@@ -17,15 +29,38 @@ function sourceGalleryFigure(story, fallback) {
   const details = '<figcaption class="gallery-details"><span>'+coverEscape(gallery.credit)+'</span>'+
     sourceLink+open+'</figcaption>';
   const inline = photos.slice(0,3);
-  const frames = inline.map(photo => {
+  const ratios = inline.map(p => p.width > 0 && p.height > 0 ? p.width/p.height : measuredPhotos.get(p.file) || 1.5);
+  function frame(i, withCaption = false) {
+    const photo = inline[i];
     const caption = coverEscape(photo.caption[lang]);
     const index = gallery.photos.indexOf(photo);
-    return '<button class="gallery-frame" type="button" data-gallery="'+key+'" data-photo="'+index+
-      '" aria-label="'+tr('Besarkan foto','Enlarge photo')+' · '+caption+'"><img data-original-photo src="'+
-      coverEscape(photo.file)+'" alt="'+caption+'"></button>';
-  }).join('');
-  const grid = frames ? '<div class="gallery-grid gallery-count-'+inline.length+'">'+frames+'</div>' : '';
-  return (frames ? '' : fallback)+'<figure class="original-photo">'+grid+details+'</figure>';
+    const button = '<button class="gallery-frame" type="button" data-gallery="'+key+'" data-photo="'+index+
+      '" aria-label="'+tr('Besarkan foto','Enlarge photo')+' · '+caption+'"><img data-original-photo '+
+      'style="aspect-ratio:'+ratios[i]+'" '+(photo.width && photo.height ? '' : 'data-measure-photo ')+'src="'+coverEscape(photo.file)+'" alt="'+caption+'"></button>';
+    return withCaption ? '<figure class="captioned-photo">'+button+'<figcaption>'+caption+'</figcaption></figure>' : button;
+  }
+  function row(indices) {
+    const columns = indices.map(i=>ratios[i]+'fr').join(' ');
+    return '<div class="photo-pair" style="grid-template-columns:'+columns+'">'+
+      indices.map(i=>frame(i,true)).join('')+'</div>';
+  }
+  const wrap = (content, footer = '') => '<figure class="original-photo">'+content+footer+'</figure>';
+  if (!inline.length) return {opening:fallback+wrap('',details), later:''};
+  if (inline.length < 3) return {opening:wrap(row(inline.map((_,i)=>i)),details), later:''};
+
+  // The A4 sheet has 464 design pixels of usable width. Solve for a common
+  // outer edge with one lead and two stacked frames, including the gutter.
+  const gap = 6, width = 464;
+  const sideRatio = 1/(1/ratios[1] + 1/ratios[2]);
+  const height = (width-gap+sideRatio*gap)/(ratios[0]+sideRatio);
+  const leadWidth = height*ratios[0];
+  if (height > 217 || width-gap-leadWidth < 125 || ratios.some(r => r < 1 || r > 2.4)) {
+    return {opening:wrap(row([0,1]),details), later:wrap('<div class="photo-feature">'+frame(2,true)+'</div>')};
+  }
+  const gridStyle = '--lead:'+leadWidth+'fr;--side:'+(width-gap-leadWidth)+'fr;--upper:'+(1/ratios[1])+
+    'fr;--lower:'+(1/ratios[2])+'fr;--height:'+height+'px;--lead-ratio:'+ratios[0]+
+    ';--pair-columns:'+ratios[1]+'fr '+ratios[2]+'fr';
+  return {opening:wrap('<div class="gallery-mosaic" style="'+gridStyle+'">'+inline.map((p,i)=>frame(i)).join('')+'</div>',details),later:''};
 }
 
 document.addEventListener('click', event => {

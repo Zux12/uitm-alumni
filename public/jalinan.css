@@ -123,21 +123,28 @@ html.reader-view-open,html.reader-view-open body{overflow:hidden}
 .reader.expanded-reader .reader-bottom{padding:8px 12px}
 
 .original-photo { margin: 12px 0 14px; }
-.gallery-grid { display: grid; gap: 5px; align-items: stretch; }
-.gallery-count-3 { grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2, 1fr); height: 205px; }
-.gallery-count-3 .gallery-frame:first-child { grid-row: span 2; }
-.gallery-count-2 { grid-template-columns: repeat(2, 1fr); height: 160px; }
-.gallery-count-1 { height: 204px; }
-.gallery-grid .gallery-frame { min-height: 0; min-width: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: zoom-in; display: block; }
-.gallery-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.gallery-details { display: flex; align-items: baseline; gap: 4px 9px; flex-wrap: wrap; margin-top: 6px; color: #534752; font: 11px/1.4 Arial,sans-serif; }
-.gallery-details a, .gallery-details button { color: #402956; text-underline-offset: 2px; text-decoration: underline; }
+.original-photo { --photo-ink: #453747; --photo-rule: #c8b9a5; }
+.layout-5 .original-photo { --photo-ink: #f7ebd7; --photo-rule: #aa91aa; }
+.original-photo .gallery-frame { min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: zoom-in; display: block; width: 100%; }
+.gallery-frame img { display: block; width: 100%; height: auto; max-height: 245px; object-fit: contain; }
+.gallery-mosaic { display: grid; gap: 6px; height: var(--height); grid-template-columns: var(--lead) var(--side); grid-template-rows: var(--upper) var(--lower); }
+.gallery-mosaic .gallery-frame:first-child { grid-row: span 2; }
+.gallery-mosaic img { height: 100%; }
+.photo-pair { display: grid; align-items: start; gap: 8px; }
+.captioned-photo { margin: 0; min-width: 0; }
+.captioned-photo figcaption { margin-top: 5px; font: 12px/1.35 Georgia,serif; color: var(--photo-ink); }
+.photo-feature .captioned-photo { display: grid; grid-template-columns: 2.2fr 1fr; gap: 14px; align-items: end; }
+.photo-feature figcaption { border-top: 1px solid var(--photo-rule); padding-top: 7px; margin: 0; }
+.gallery-details { display: flex; align-items: baseline; gap: 4px 9px; flex-wrap: wrap; margin-top: 6px; border-top: 1px solid var(--photo-rule); padding-top: 4px; color: var(--photo-ink); font: 11px/1.4 Arial,sans-serif; }
+.gallery-details a, .gallery-details button { color: inherit; text-underline-offset: 2px; text-decoration: underline; }
 .gallery-details .gallery-open { padding: 3px 0; border: 0; border-radius: 0; background: transparent; font: 600 11px/1.4 Arial,sans-serif; cursor: pointer; margin-left: auto; }
 .source-gallery-dialog figcaption { margin-top: 5px; font: 13px/1.35 sans-serif; }
 .source-gallery-dialog button { cursor: pointer; background: #402956; color: white; border: 0; padding: 8px 14px; border-radius: 5px; font: inherit; }
 @media(max-width:750px) {
-  .gallery-count-3 { grid-template-columns: 1fr 1fr; grid-template-rows: 225px 111px; height: auto; width: 76%; margin-inline: auto; gap: 4px; }
-  .gallery-count-3 .gallery-frame:first-child { grid-column: span 2; grid-row: auto; }
+  .gallery-mosaic { width: min(100%, 340px); margin-inline: auto; height: auto; grid-template-columns: var(--pair-columns); grid-template-rows: auto auto; }
+  .gallery-mosaic .gallery-frame:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: var(--lead-ratio); }
+  .gallery-mosaic img { height: auto; }
+
 }
 .source-gallery-dialog { max-width: min(760px, 94vw); max-height: 85dvh; padding: 18px; border: 0; border-radius: 10px; background: #fffdf9; color: #30213b; }
 .source-gallery-dialog::backdrop { background: #140e1dcc; }
@@ -148,3 +155,5 @@ html.reader-view-open,html.reader-view-open body{overflow:hidden}
 .original-cover .edition-cover-image { inset: 218px 16px 234px; }
 .original-cover .edition-cover-image img { object-fit: contain; transform: none; animation: none; }
 .original-cover .edition-cover-shade { display: none; }
+
+.book > .page-edge-arrow { max-width: calc(32px * var(--sheet-scale, 1)); }
