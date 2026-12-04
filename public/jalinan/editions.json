@@ -176,7 +176,28 @@
               "url": "https://www.astroawani.com/berita-malaysia/kempen-sumbangan-rm10-sebulan-alumni-uitm-dilancarkan",
               "date": "2026-11-30"
             }
-          ]
+          ],
+          "sourceGallery": {
+            "source": "https://ptarapps.uitm.edu.my/memori/article.php?slug=rekod-20261202074955",
+            "credit": "UiTM Media Rasmi · Memori Universiti",
+            "photos": [
+              {
+                "original": "https://ptarapps.uitm.edu.my/memori/image/inisiatif-perkasa-universiti-alumni-uitm-lancar-kempen-sumbangan-rm10-sebulan-20261202075238-541785ee.jpg"
+              },
+              {
+                "original": "https://ptarapps.uitm.edu.my/memori/image/inisiatif-perkasa-universiti-alumni-uitm-lancar-kempen-sumbangan-rm10-sebulan-20261202075410-61e1b566.jpg"
+              },
+              {
+                "original": "https://ptarapps.uitm.edu.my/memori/image/inisiatif-perkasa-universiti-alumni-uitm-lancar-kempen-sumbangan-rm10-sebulan-20261202075410-4e4b6a3d.jpg"
+              },
+              {
+                "original": "https://ptarapps.uitm.edu.my/memori/image/inisiatif-perkasa-universiti-alumni-uitm-lancar-kempen-sumbangan-rm10-sebulan-20261202075410-2777b5bf.jpg"
+              },
+              {
+                "original": "https://ptarapps.uitm.edu.my/memori/image/inisiatif-perkasa-universiti-alumni-uitm-lancar-kempen-sumbangan-rm10-sebulan-20261202075410-9022bb81.jpg"
+              }
+            ]
+          }
         },
         {
           "key": "samarahan-opening-graduate-cohort-dec-2026",
@@ -204,7 +225,28 @@
               "url": "https://ptarapps.uitm.edu.my/memori/article.php?slug=rekod-20261202080620",
               "date": "2026-12-01"
             }
-          ]
+          ],
+          "sourceGallery": {
+            "source": "https://ptarapps.uitm.edu.my/memori/article.php?slug=rekod-20261202080620",
+            "credit": "UiTM Media Rasmi · Memori Universiti",
+            "photos": [
+              {
+                "original": "https://ptarapps.uitm.edu.my/memori/image/istiadat-konvokesyen-uitm-ke-105-melakar-kejayaan-di-uitm-cawangan-sarawak-sidang-pertama-20261202081355-9071263e.jpg"
+              },
+              {
+                "original": "https://ptarapps.uitm.edu.my/memori/image/istiadat-konvokesyen-uitm-ke-105-melakar-kejayaan-di-uitm-cawangan-sarawak-sidang-pertama-20261202081540-8e6c5962.jpg"
+              },
+              {
+                "original": "https://ptarapps.uitm.edu.my/memori/image/istiadat-konvokesyen-uitm-ke-105-melakar-kejayaan-di-uitm-cawangan-sarawak-sidang-pertama-20261202081540-58f06280.jpg"
+              },
+              {
+                "original": "https://ptarapps.uitm.edu.my/memori/image/istiadat-konvokesyen-uitm-ke-105-melakar-kejayaan-di-uitm-cawangan-sarawak-sidang-pertama-20261202081540-bc9d39ef.jpg"
+              },
+              {
+                "original": "https://ptarapps.uitm.edu.my/memori/image/istiadat-konvokesyen-uitm-ke-105-melakar-kejayaan-di-uitm-cawangan-sarawak-sidang-pertama-20261202081540-e82714b2.jpg"
+              }
+            ]
+          }
         },
         {
           "key": "raub-jengka-alumnus-financial-literacy-oct-2026",
@@ -233,7 +275,22 @@
               "date": "2026-11-02"
             }
           ],
-          "year": 2026
+          "year": 2026,
+          "sourceGallery": {
+            "source": "https://news.uitm.edu.my/2026/11/fpp-uitm-raub-dan-bsn-perkasa-literasi-kewangan-137-pelajar-menerusi-perkongsian-alumni/",
+            "credit": "UiTM NewsHub",
+            "photos": [
+              {
+                "original": "https://news.uitm.edu.my/wp-content/uploads/2026/10/IMG_9294-1024x768.jpg"
+              },
+              {
+                "original": "https://news.uitm.edu.my/wp-content/uploads/2026/10/IMG_9306-1024x768.jpg"
+              },
+              {
+                "original": "https://news.uitm.edu.my/wp-content/uploads/2026/10/IMG_9224.jpg"
+              }
+            ]
+          }
         },
         {
           "key": "official-transcript-payment-processing-guide",

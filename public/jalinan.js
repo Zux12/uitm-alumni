@@ -110,7 +110,8 @@ function paginate(){
   const imageSrc=supplementalImage(sheet.story);
   if(!artForStory[sheet.story]||usedIllustrations.has(imageSrc))return sheet;
   // Avoid repeating the article's lead photograph on the same physical sheet.
-  if(content.querySelector('.story-art'))return sheet;
+  if(content.querySelector('.story-art,.original-photo'))return sheet;
+  if(weeklyIssue?.stories[sheet.story-3]?.sourceGallery?.photos.some(photo=>photo.file))return sheet;
   const figure=document.createElement('figure');figure.className='page-gap-art';
   figure.style.height=Math.min(available,340)+'px';
   const img=document.createElement('img');img.src=imageSrc;img.alt=tr('Ilustrasi editorial AI berkaitan tema halaman','AI editorial illustration related to the page theme');img.decoding='async';

@@ -121,3 +121,14 @@ html.reader-view-open,html.reader-view-open body{overflow:hidden}
 .reader.expanded-reader .reader-top select{max-width:min(65vw,18rem)}
 .reader.expanded-reader #fullscreen{font-weight:600}
 .reader.expanded-reader .reader-bottom{padding:8px 12px}
+
+.original-photo { margin: 14px 0; text-align: center; }
+.original-photo img { display: block; margin: 0 auto; max-width: 100%; width: auto; height: 175px; object-fit: scale-down; }
+.original-photo figcaption, .source-gallery-dialog figcaption { margin-top: 5px; font: 13px/1.35 sans-serif; }
+.gallery-open, .source-gallery-dialog button { cursor: pointer; background: #402956; color: white; border: 0; padding: 8px 14px; border-radius: 5px; font: inherit; }
+.source-gallery-dialog { max-width: min(760px, 94vw); max-height: 85dvh; padding: 18px; border: 0; border-radius: 10px; background: #fffdf9; color: #30213b; }
+.source-gallery-dialog::backdrop { background: #140e1dcc; }
+.source-gallery-dialog form { position: sticky; top: 0; text-align: right; }
+.source-gallery-dialog figure { margin: 18px 0; text-align: center; }
+.source-gallery-dialog img { max-width: 100%; height: auto; }
+.original-photo img { animation: none; transform: none; }

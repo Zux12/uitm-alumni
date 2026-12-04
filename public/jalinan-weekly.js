@@ -38,9 +38,10 @@ function contentsPage(titles,indices){
 }
 function storyPage(s,section,illustration){
   const copy=s[lang];
-  const figure=s.photo && /^[0-9a-f]{24}$/.test(s.photo)?
+  const existingFigure=s.photo && /^[0-9a-f]{24}$/.test(s.photo)?
     '<figure class="art photo-art story-art"><img src="/api/jalinan/photos/'+s.photo+'" alt="'+coverEscape(copy.title)+'"><figcaption class="art-label">'+coverEscape(s.photoCredit||s.sources[0].label)+'</figcaption></figure>':
     (illustration?art(illustration):'');
+  const figure=s.sourceGallery ? sourceGalleryFigure(s,existingFigure) : existingFigure;
   const label = weeklyFormatLabel(s,lang);
   let revisit = '';
   if (s.format === 'revisit') {

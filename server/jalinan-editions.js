@@ -67,6 +67,22 @@ function validateStory(story) {
   }
   insist(Array.isArray(story.sources) && story.sources.length > 0 && story.sources.length <= 5,'Missing story sources');
   for (const s of story.sources) { text(s.label,120); sourceKey(s.url); date(s.date); }
+  if (story.sourceGallery) {
+    const {source,credit,photos}=story.sourceGallery;
+    insist(story.sources.some(item=>item.url===source),'Gallery must cite a source for this story');
+    text(credit,150);
+    insist(Array.isArray(photos) && photos.length>0,'Missing source photos');
+    const seen=new Set();
+    for (const photo of photos) {
+      const original=sourceKey(photo.original);
+      insist(!seen.has(original),'Repeated source photo');
+      seen.add(original);
+      if (photo.file !== undefined) {
+        insist(/^\/jalinan\/photos\/[a-z0-9-]+\.(?:jpg|jpeg|png|webp)$/.test(photo.file),'Invalid published photo path');
+        for (const lang of ['ms','en']) text(photo.caption?.[lang],250);
+      }
+    }
+  }
   if (story.photo) insist(/^[0-9a-f]{24}$/.test(story.photo), 'Invalid cleared photo');
 }
 function validateFullIssue(issue) {
