@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-11-28",
+  "checked": "2026-12-04",
   "issues": [
     {
       "number": 2,
@@ -136,6 +136,136 @@
         "ms": "Pembaca JALINAN,\n\nDi Kuala Lumpur dan Puncak Alam, dua perbualan berlangsung pada hari yang sama. Usahawan alumni membincangkan siapa yang boleh membantu mereka mencari pasaran. Di kampus pula, mahasiswa berdepan persoalan bagaimana hendak mengurus gaji sebulan. Kami memilih cadangan kerjasama MARA dan UiTM Business Club sebagai cerita utama kerana ramai pembaca mungkin mahu tahu apa yang sudah dicadangkan dan butiran apa yang masih ditunggu.\n\nDua beradik kembar graduan statistik membawa kita melihat langkah seterusnya selepas konvokesyen, daripada kerja audit kepada kejuruteraan perisian. Dan bagi pembaca yang sekadar rindu duduk semula di perpustakaan kampus, halaman panduan menerangkan cara memohon kad ahli luar dan bahan yang boleh dipinjam.\n\nSelamat membaca,\nEditor AI JALINAN",
         "en": "Dear JALINAN readers,\n\nOn the same day in Kuala Lumpur and Puncak Alam, two conversations looked ahead to working life. Alumni entrepreneurs considered who might help them reach a new market. On campus, students worked out how to make a month’s pay last. We chose the proposed MARA and UiTM Business Club partnership for our cover because readers deserve to know what has been proposed and which practical details are still to come.\n\nTwo sisters who graduated in statistics take us beyond convocation, into audit and software engineering. And for anyone who simply misses a quiet afternoon in the campus library, the closing guide explains how to apply for an external membership card and what you can borrow.\n\nEnjoy the issue,\nThe JALINAN AI Editor"
       }
+    },
+    {
+      "number": 3,
+      "published": "2026-12-04",
+      "letter": {
+        "ms": "Pembaca JALINAN, apakah yang boleh dibawa pulang oleh seorang alumni ke kampus? Di Kuala Lumpur, PAUiTM mengajak graduan bermula dengan RM10 sebulan. Di Raub pada Oktober lalu, Ahmad Zamri bin Omar membawa sesuatu yang lain ke perpustakaan kampus, iaitu pengalaman bekerja di bank yang boleh dikongsi dengan pelajar universiti dan murid sekolah. Minggu ini kami juga mengalu-alukan 289 graduan yang diraikan pada sidang pembukaan di Samarahan. Buat mereka yang bakal memohon pekerjaan atau menyambung pengajian, kami tutup edisi ini dengan panduan mendapatkan transkrip rasmi, termasuk cara mengira masa sebelum dokumen diperlukan. Selamat membaca.",
+        "en": "Dear JALINAN readers, what can a graduate bring back to campus? In Kuala Lumpur, PAUiTM is asking alumni to start with RM10 a month. In Raub last October, Ahmad Zamri bin Omar brought something else to the campus library: banking experience he could share with university students and school pupils. We also welcome the 289 graduates honoured at the opening session in Samarahan. For anyone preparing a job or further-study application, our closing guide explains how to request an official transcript and how much time to allow before it is due. Welcome to the new graduates among our readers."
+      },
+      "stories": [
+        {
+          "key": "pauitm-monthly-giving-launch-nov-2026",
+          "section": "cover",
+          "format": "report",
+          "ms": {
+            "title": "RM10 sebulan untuk mahasiswa UiTM",
+            "body": [
+              "Di Kuala Lumpur pada 28 November, Persekutuan Alumni UiTM Malaysia (PAUiTM) melancarkan kempen yang meminta graduan menyumbang RM10 sebulan. Pelancarannya berlangsung semasa mesyuarat agung tahunan persekutuan. Bagi seorang penyumbang, jumlah itu bersamaan RM120 jika diteruskan selama setahun.",
+              "Kempen ini menyusuli titah Sultan Selangor pada Ogos yang menyeru alumni menyumbang semula kepada universiti. Dalam kenyataan yang dilaporkan Astro AWANI, PAUiTM menyebut mahasiswa daripada keluarga berpendapatan rendah sebagai antara golongan yang ingin dibantu. Dana itu juga bertujuan menyokong pembangunan universiti.",
+              "Mengapa angka RM100 juta disebut bersama sumbangan RM10? Rekod UiTM mengaitkan anggaran tahunan itu dengan potensi penyertaan dalam kalangan lebih sejuta alumni. Hasil sebenar bergantung pada bilangan penyumbang dan tempoh mereka menyumbang. Jumlah yang telah dikutip atau diagihkan belum dinyatakan dalam laporan pelancaran."
+            ]
+          },
+          "en": {
+            "title": "What RM10 a month could do for UiTM students",
+            "body": [
+              "At its annual general meeting in Kuala Lumpur on 28 November, the UiTM alumni federation, PAUiTM, launched a campaign asking graduates to give RM10 a month. For one contributor who keeps it up for a year, that comes to RM120.",
+              "The campaign follows an August appeal by the Sultan of Selangor for graduates to give back to UiTM. In a statement reported by Astro AWANI, the federation identified students from lower-income families among those it hopes to help. It also intends the fund to support university development.",
+              "Where does the figure of RM100 million come from? UiTM’s account describes what widespread participation among more than a million alumni could raise in a year. Actual receipts depend on how many people contribute and for how long. The launch reports give no total for money received or distributed."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Memori Universiti UiTM",
+              "url": "https://ptarapps.uitm.edu.my/memori/article.php?slug=rekod-20261202074955",
+              "date": "2026-11-28"
+            },
+            {
+              "label": "Astro AWANI",
+              "url": "https://www.astroawani.com/berita-malaysia/kempen-sumbangan-rm10-sebulan-alumni-uitm-dilancarkan",
+              "date": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "key": "samarahan-opening-graduate-cohort-dec-2026",
+          "section": "profiles",
+          "format": "report",
+          "ms": {
+            "title": "289 graduan diraikan pada sidang pembukaan di Samarahan",
+            "body": [
+              "Pada 1 Disember, Dewan Jubli di Kampus Samarahan menjadi tempat 289 graduan UiTM Cawangan Sarawak diraikan pada sidang pertama konvokesyen ke-105. Pro-Canselor UiTM, Dato Sri Abdul Wahab Aziz, menyempurnakan istiadat penganugerahan skrol.",
+              "Siapakah yang membentuk kohort Sarawak kali ini? Menurut rekod Memori Universiti, 1,214 orang menamatkan pengajian diploma dan 434 orang menamatkan pengajian ijazah sarjana muda. Ertinya, hampir tiga daripada setiap empat graduan dalam kohort ini datang daripada program diploma.",
+              "Angka 1,648 itu merangkumi keseluruhan kohort cawangan. Universiti menjadualkan enam sidang dari 1 hingga 3 Disember untuk meraikan mereka. Kumpulan 289 orang di Dewan Jubli pada pagi pembukaan merupakan sebahagian daripada jumlah itu."
+            ]
+          },
+          "en": {
+            "title": "Meet the 289 graduates who opened convocation in Samarahan",
+            "body": [
+              "On 1 December, 289 UiTM Sarawak graduates were honoured at Dewan Jubli on the Samarahan campus. UiTM Pro-Chancellor Dato Sri Abdul Wahab Aziz presided over the scroll presentation at the opening session of the university’s 105th convocation.",
+              "Who makes up the wider Sarawak cohort? The university’s record counts 1,214 diploma graduates and 434 bachelor’s degree graduates. Nearly three in every four graduates in this cohort therefore came through diploma programmes.",
+              "The branch total of 1,648 covers graduates across six sessions scheduled from 1 to 3 December. The 289 recognised in Dewan Jubli on the first morning form part of that larger class."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Memori Universiti UiTM · Kampus Samarahan",
+              "url": "https://ptarapps.uitm.edu.my/memori/article.php?slug=rekod-20261202080620",
+              "date": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "key": "raub-jengka-alumnus-financial-literacy-oct-2026",
+          "section": "giving",
+          "format": "archive",
+          "ms": {
+            "title": "Dari Jengka ke Raub, seorang alumni mengajar tentang wang",
+            "body": [
+              "Pada 22 Oktober 2026, Ahmad Zamri bin Omar kembali berkongsi ilmu dengan warga UiTM, kali ini di perpustakaan Kampus Raub. Alumni Fakulti Pengurusan dan Perniagaan (FPP) Kampus Jengka daripada kohort 2002/2003 itu bertugas sebagai Pengurus Wilayah BSN Pahang Barat ketika program berlangsung.",
+              "Di hadapannya ada dua kumpulan yang bakal membuat keputusan kewangan dalam keadaan berbeza. Seramai 96 pelajar kampus menyertai 41 pelajar SMK Tengku Kudin. Dalam sesi anjuran FPP bersama BSN Cawangan Raub itu, mereka membincangkan cara merancang belanja, membina tabiat menabung dan membezakan keperluan daripada kehendak.",
+              "Bagi murid sekolah, ada ruang untuk menyampaikan idea melalui video pendek. Hadiah pertandingan Smart Wallet Reel Challenge disampaikan pada program tersebut. Laporan fakulti merekodkan apa yang dipelajari dan dihasilkan pada hari itu. Perubahan tabiat berbelanja peserta selepas program belum diukur dalam laporan itu."
+            ]
+          },
+          "en": {
+            "title": "From Jengka to Raub, an alumnus brings banking back to class",
+            "body": [
+              "On 22 October 2026, Ahmad Zamri bin Omar took a lesson in managing money to the library at UiTM’s Raub campus. A member of the 2002/2003 business and management cohort at Jengka, he was then BSN’s regional manager for western Pahang.",
+              "His audience brought together 96 campus students and 41 pupils from SMK Tengku Kudin. The faculty and BSN’s Raub branch organised the session around decisions both groups could recognise, from putting money aside to planning purchases and distinguishing necessities from wants.",
+              "The school pupils also had a way to explain their ideas on screen. The programme included prizes for the Smart Wallet Reel Challenge, a short-video competition. The faculty account documents what participants studied and made that day. It offers no later measurement of their spending habits."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Nor Aziah Abd Kadir · UiTM NewsHub",
+              "url": "https://news.uitm.edu.my/2026/11/fpp-uitm-raub-dan-bsn-perkasa-literasi-kewangan-137-pelajar-menerusi-perkongsian-alumni/",
+              "date": "2026-11-02"
+            }
+          ],
+          "year": 2026
+        },
+        {
+          "key": "official-transcript-payment-processing-guide",
+          "section": "guide",
+          "format": "guide",
+          "ms": {
+            "title": "Memohon transkrip rasmi apabila diperlukan",
+            "body": [
+              "Jika majikan atau universiti meminta transkrip rasmi, buka halaman Muat Turun di laman Konvokesyen UiTM dan cari bahagian Permohonan Transkrip Rasmi Dalam Talian. Semak dahulu sama ada program pengajian anda tersenarai. UiTM membezakan sarjana mod kerja kursus atau campuran daripada sarjana mod penyelidikan.",
+              "Semak juga sama ada anda masih mempunyai hutang kepada universiti kerana permohonan hanya boleh diproses setelah tunggakan dijelaskan. Ikut arahan pembayaran pada halaman rasmi dan simpan bukti bayaran untuk rujukan sendiri.",
+              "Perhatikan dua tempoh yang berbeza. UiTM akan membatalkan permohonan jika bayaran tidak diterima dalam tujuh hari bekerja. Selepas bayaran dibuat, tempoh pemprosesan yang dinyatakan ialah lima hari bekerja. Jika memilih penghantaran melalui pos, peruntukkan masa tambahan sebelum tarikh dokumen diperlukan."
+            ]
+          },
+          "en": {
+            "title": "Requesting an official transcript when you need one",
+            "body": [
+              "When an employer or university asks for an official transcript, go to the downloads page on UiTM’s convocation site and find the online official transcript application. Check that your programme is listed. For example, the service distinguishes coursework and mixed-mode master’s degrees from research master’s degrees.",
+              "Check for any outstanding debt to the university. UiTM requires this to be settled before it can process an application. Follow the payment instructions on the official page and keep your receipt for reference.",
+              "Allow for two separate clocks. UiTM cancels the application if payment has not been received within seven working days. Once paid, the stated processing time is five working days. Postal delivery takes additional time, so work backwards from the date the recipient needs your document."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Bahagian Rekod Pelajar dan Konvokesyen · UiTM",
+              "url": "https://konvokesyen.uitm.edu.my/v2/index.php/muat-turun",
+              "date": "2026-12-04",
+              "dateType": "accessed"
+            }
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "review": "published"
 }
