@@ -22,21 +22,23 @@ const coverLayouts=['framed','panorama','split','spotlight'];
 const coverPalettes=['plum','forest','navy','terracotta'];
 const coverEscape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function editionCover(){
- const layout=coverLayouts.includes(coverEdition.layout)?coverEdition.layout:coverLayouts[(coverEdition.number-1)%coverLayouts.length];
+ const gallery=coverEdition.leadStory?.sourceGallery;
+ const coverPhoto=gallery?.photos.find(photo=>photo.file && !failedSourcePhotos.has(photo.file));
+ const layout=coverPhoto?'panorama':coverLayouts.includes(coverEdition.layout)?coverEdition.layout:coverLayouts[(coverEdition.number-1)%coverLayouts.length];
  const palette=coverPalettes.includes(coverEdition.palette)?coverEdition.palette:coverPalettes[(coverEdition.number-1)%coverPalettes.length];
  const leadLabel=coverEdition.leadStory ? weeklyFormatLabel(coverEdition.leadStory,lang) : '';
  const headline=coverEscape(coverEdition.headline[lang]).replace(/\n/g,'<br>');
  const date=new Date(coverEdition.published+'T12:00:00+08:00').toLocaleDateString(lang==='ms'?'ms-MY':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'});
- const image=coverEdition.image||coverImage;
- return `<div class="edition-cover cover-design-${layout} cover-palette-${palette}">
- <figure class="edition-cover-image"><img src="${coverEscape(image)}" alt="${tr('Ilustrasi editorial JALINAN','JALINAN editorial illustration')}" decoding="async"></figure>
+ const image=coverPhoto?.file||coverEdition.image||coverImage;
+ return `<div class="edition-cover cover-design-${layout} cover-palette-${palette}${coverPhoto?' original-cover':''}">
+ <figure class="edition-cover-image"><img ${coverPhoto?'data-original-photo':''} src="${coverEscape(image)}" alt="${coverPhoto?coverEscape(coverPhoto.caption[lang]):tr('Ilustrasi editorial JALINAN','JALINAN editorial illustration')}" decoding="async"></figure>
  <div class="edition-cover-shade"></div>
  <div class="edition-cover-logo">${logo()}</div>
  <div class="edition-cover-meta">${tr('EDISI','ISSUE')} ${String(coverEdition.number).padStart(2,'0')}<br>${coverEscape(date)}</div>
  <div class="edition-cover-brand"><h2>JALINAN</h2><span>${tr('MAJALAH ALUMNI UiTM','UiTM ALUMNI MAGAZINE')}</span></div>
  <div class="edition-cover-story"><span>${leadLabel ? coverEscape(leadLabel) : tr('KISAH KITA · INSPIRASI BERSAMA','OUR STORIES · SHARED INSPIRATION')}</span><h3>${headline}</h3></div>
  <ul class="edition-cover-teasers">${coverEdition.teasers[lang].map(t=>'<li>'+coverEscape(t)+'</li>').join('')}</ul>
- <div class="edition-cover-credit">${tr('ILUSTRASI AI · BUKAN FOTO ACARA','AI ILLUSTRATION · NOT AN EVENT PHOTO')}</div>
+ <div class="edition-cover-credit">${coverPhoto?coverEscape(gallery.credit):tr('ILUSTRASI AI · BUKAN FOTO ACARA','AI ILLUSTRATION · NOT AN EVENT PHOTO')}</div>
  </div>`;
 }
 

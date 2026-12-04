@@ -39,7 +39,7 @@ document.addEventListener('click', event => {
           tr('Buka foto asal','Open original photo')+' '+(index+1)+' ↗</a></p>';
       }
       const file = coverEscape(photo.file), caption = coverEscape(photo.caption[lang]);
-      return '<figure><a href="'+file+'" target="_blank" rel="noopener"><img src="'+file+'" alt="'+caption+
+      return '<figure><a href="'+coverEscape(photo.original)+'" target="_blank" rel="noopener"><img src="'+file+'" alt="'+caption+
         '"></a><figcaption>'+caption+' · '+coverEscape(gallery.credit)+'</figcaption></figure>';
     }).join('');
   (document.fullscreenElement || document.body).append(sourceGalleryDialog);

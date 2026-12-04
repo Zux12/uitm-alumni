@@ -132,3 +132,6 @@ html.reader-view-open,html.reader-view-open body{overflow:hidden}
 .source-gallery-dialog figure { margin: 18px 0; text-align: center; }
 .source-gallery-dialog img { max-width: 100%; height: auto; }
 .original-photo img { animation: none; transform: none; }
+.original-cover .edition-cover-image { inset: 218px 16px 234px; }
+.original-cover .edition-cover-image img { object-fit: contain; transform: none; animation: none; }
+.original-cover .edition-cover-shade { display: none; }
