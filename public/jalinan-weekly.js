@@ -126,26 +126,12 @@ function deskLabels(){
   const label=tr('Bil. ','Issue ')+String(num).padStart(2,'0');
   $('reader-issue').textContent=label;
   $('edition-tag').textContent=label+' · '+stamp;
-  $('current-edition').textContent=tr('Bil. ','Issue ')+String(desk.issues.at(-1)?.number||1).padStart(2,'0');
-  $('edition-checked').textContent=period(desk.checked,lang);
   const overdue=Date.now()-Date.parse(desk.checked+'T23:59:59+08:00')>9*86400000;
   const state=!deskVerified?tr('Status langsung tidak tersedia','Live status unavailable'):desk.paused?tr('Dijeda oleh editor','Paused by editor'):overdue?tr('Semakan mingguan tertangguh','Weekly check overdue'):tr('Aktif · Semakan mingguan','Active · Weekly review');
-  $('publisher-status').textContent=state;
-  $('weekly-schedule').textContent=desk.paused?'—':tr('Jumaat · waktu Malaysia','Friday · Malaysia time');
   $('ai-welcome-status').textContent=state+' · '+tr('Semakan terakhir ','Last checked ')+period(desk.checked,lang);
   const select=$('edition-select');
   select.replaceChildren(...[...desk.issues].reverse().map(i=>new Option(tr('Bil. ','Issue ')+i.number+' · '+period(i.published,lang),String(i.number))),new Option(tr('Edisi sulung','Inaugural issue')+' · '+period(inauguralCover.published,lang),'1'));
   select.value=String(num);
-  document.querySelector('.ai-report').href=correctionURL();
-  const notice=$('editorial-outcome');
-  const latest=tr('Bil. ','Issue ')+String(desk.issues.at(-1)?.number||1).padStart(2,'0');
-  const quiet=desk.review==='quiet', held=desk.review==='held';
-  notice.hidden=!(deskVerified && (quiet||held));
-  if(!notice.hidden){
-    const summary=quiet?tr('Tiada perkembangan baharu alumni yang dapat disahkan dalam semakan ini.','No new alumni stories were verified in this review.'):
-      tr('Beberapa berita telah disahkan. Bahan untuk edisi lengkap masih dikumpulkan.','Some stories were verified. The editor is gathering material for a full issue.');
-    notice.textContent=period(desk.checked,lang)+' · '+summary+' '+tr('Edisi terkini: ','Latest edition: ')+latest+'.';
-  }
 }
 async function loadEditions(){
   try {
