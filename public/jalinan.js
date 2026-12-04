@@ -57,6 +57,11 @@ case 7:h=`${logo()}<div class="kicker">${tr('TENTANG MAJALAH','ABOUT THE MAGAZIN
 // Paginate at one fixed A4 design size, then scale whole sheets to the reader.
 const SHEET_WIDTH=540,SHEET_HEIGHT=SHEET_WIDTH*297/210;
 let sheets=[],starts={},builtLanguage='',resizeTimer;
+// Keep story IDs stable for article links while inserting the Edition 3 centre page.
+function readerOrder(){
+ if(weeklyIssue?.number===3)return [0,1,2,3,4,9,5,6,7,8];
+ return titles().map((_,id)=>id);
+}
 function paginate(){
  document.documentElement.lang=lang;sheets=[];starts={};
  const measure=document.createElement('article');measure.className='page sheet measure-sheet';
@@ -68,7 +73,7 @@ function paginate(){
   if(continued)content.innerHTML=`<div class="kicker">${tr('SAMBUNGAN','CONTINUED')}</div><h3 class="continuation-title">${titles()[story]}</h3>`;
   return content;
  };
- for(let story=0;story<titles().length;story++){
+ for(const story of readerOrder()){
   starts[story]=sheets.length;
   const template=document.createElement('template');template.innerHTML=rawPage(story);
   template.content.querySelectorAll('.folio').forEach(e=>e.remove());
@@ -140,7 +145,7 @@ function render(){
  $('prev').disabled=index===0;$('next').disabled=index+(mobile()?1:2)>=sheets.length;
  $('page-count').textContent=tr('Halaman ','Pages ')+(index+1)+(!mobile()&&sheets[index+1]?'–'+(index+2):'')+' / '+sheets.length;
  $('motion').textContent=paused?tr('▷ Gerakan','▷ Motion'):tr('Ⅱ Jeda gerakan','Ⅱ Pause motion');$('motion').setAttribute('aria-pressed',paused);document.body.classList.toggle('paused',paused);
- $('toc-items').className='contents-list';$('toc-items').innerHTML=titles().map((t,i)=>`<button data-page="${i}"><b>${String(starts[i]+1).padStart(2,'0')}</b><span>${t}</span></button>`).join('');fitBook();if(typeof deskLabels==='function')deskLabels();
+ $('toc-items').className='contents-list';const sectionTitles=titles();$('toc-items').innerHTML=readerOrder().map(i=>`<button data-page="${i}"><b>${String(starts[i]+1).padStart(2,'0')}</b><span>${sectionTitles[i]}</span></button>`).join('');fitBook();if(typeof deskLabels==='function')deskLabels();
 }
 function go(target){if(busy)return;target=Math.max(0,Math.min(sheets.length-1,target));if(!mobile())target-=target%2;if(target===index)return;
  const forward=target>index;busy=true;const turn=$('turner');turn.innerHTML=sheetMarkup(mobile()?index:forward?index+1:index);turn.className=forward?'forward':'backward';

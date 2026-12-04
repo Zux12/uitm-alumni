@@ -30,6 +30,7 @@ function weeklyTitles(){
   if(weeklyIssue.number===2 && !weeklyIssue.letter) return [tr('Muka depan','Cover'),tr('Kandungan','Contents'),...weeklyIssue.stories.map(s=>coverEscape(s[lang].title))];
   const titles=editorialSections();
   weeklyIssue.stories.forEach((s,i)=>{titles[i+3]+=' · '+coverEscape(s[lang].title);});
+  if(weeklyIssue.number===3) titles.push('Industri Alumni');
   return titles;
 }
 function contentsPage(titles,indices){
@@ -71,7 +72,10 @@ function weeklyPage(n){
   const sections=editorialSections();
   if(n===1)return logo()+'<h2>'+sections[n]+'</h2>'+
     weeklyIssue.letter[lang].split(/\n\s*\n/).map(p=>'<p>'+coverEscape(p)+'</p>').join('');
-  if(n===2)return contentsPage(weeklyTitles(),[1,3,4,5,6,7,8]);
+  if(n===2)return contentsPage(weeklyTitles(),readerOrder().filter(id=>id!==0 && id!==2));
+  if(weeklyIssue.number===3 && n===9){
+    return '<section class="industry-teaser"><h2>Industri Alumni</h2><p>'+tr('Akan Datang','Coming Soon')+'</p></section>';
+  }
   if(n>=3 && n<=6)return storyPage(stories[n-3],sections[n],['achievement','memory','campus','future'][n-3]);
   if(n===7){
     const credits=stories.filter(s=>s.photo).map(s=>'<p class="smallcredit">'+coverEscape(s[lang].title)+' · '+coverEscape(s.photoCredit)+'</p>').join('');
