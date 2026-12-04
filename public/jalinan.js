@@ -195,5 +195,6 @@ $('motion').onclick=()=>{paused=!paused;render()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){$('toc').close();go(starts[Number(b.dataset.page)])}const l=e.target.closest('[data-lang]');if(l&&!busy){lang=l.dataset.lang;try{localStorage.setItem('jalinan-language',lang)}catch{}render()}});
 $('book').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}});
 let start=null;$('book').addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY}});$('book').addEventListener('pointerup',e=>{if(start&&Math.abs(e.clientX-start.x)>70&&Math.abs(e.clientY-start.y)<60)go(index+(e.clientX<start.x?1:-1)*(mobile()?1:2));start=null});$('book').addEventListener('pointercancel',()=>start=null);
+matchMedia('(max-width:750px)').addEventListener('change',()=>{builtLanguage='';render()});
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!mobile())index-=index%2;render()},80)});
 render();if(document.fonts)document.fonts.ready.then(()=>{builtLanguage='';render()});

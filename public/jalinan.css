@@ -122,10 +122,23 @@ html.reader-view-open,html.reader-view-open body{overflow:hidden}
 .reader.expanded-reader #fullscreen{font-weight:600}
 .reader.expanded-reader .reader-bottom{padding:8px 12px}
 
-.original-photo { margin: 14px 0; text-align: center; }
-.original-photo img { display: block; margin: 0 auto; max-width: 100%; width: auto; height: 175px; object-fit: scale-down; }
-.original-photo figcaption, .source-gallery-dialog figcaption { margin-top: 5px; font: 13px/1.35 sans-serif; }
-.gallery-open, .source-gallery-dialog button { cursor: pointer; background: #402956; color: white; border: 0; padding: 8px 14px; border-radius: 5px; font: inherit; }
+.original-photo { margin: 12px 0 14px; }
+.gallery-grid { display: grid; gap: 5px; align-items: stretch; }
+.gallery-count-3 { grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2, 1fr); height: 205px; }
+.gallery-count-3 .gallery-frame:first-child { grid-row: span 2; }
+.gallery-count-2 { grid-template-columns: repeat(2, 1fr); height: 160px; }
+.gallery-count-1 { height: 204px; }
+.gallery-grid .gallery-frame { min-height: 0; min-width: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: zoom-in; display: block; }
+.gallery-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gallery-details { display: flex; align-items: baseline; gap: 4px 9px; flex-wrap: wrap; margin-top: 6px; color: #534752; font: 11px/1.4 Arial,sans-serif; }
+.gallery-details a, .gallery-details button { color: #402956; text-underline-offset: 2px; text-decoration: underline; }
+.gallery-details .gallery-open { padding: 3px 0; border: 0; border-radius: 0; background: transparent; font: 600 11px/1.4 Arial,sans-serif; cursor: pointer; margin-left: auto; }
+.source-gallery-dialog figcaption { margin-top: 5px; font: 13px/1.35 sans-serif; }
+.source-gallery-dialog button { cursor: pointer; background: #402956; color: white; border: 0; padding: 8px 14px; border-radius: 5px; font: inherit; }
+@media(max-width:750px) {
+  .gallery-count-3 { grid-template-columns: 1fr 1fr; grid-template-rows: 225px 111px; height: auto; width: 76%; margin-inline: auto; gap: 4px; }
+  .gallery-count-3 .gallery-frame:first-child { grid-column: span 2; grid-row: auto; }
+}
 .source-gallery-dialog { max-width: min(760px, 94vw); max-height: 85dvh; padding: 18px; border: 0; border-radius: 10px; background: #fffdf9; color: #30213b; }
 .source-gallery-dialog::backdrop { background: #140e1dcc; }
 .source-gallery-dialog form { position: sticky; top: 0; text-align: right; }

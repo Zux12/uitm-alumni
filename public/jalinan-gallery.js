@@ -9,19 +9,23 @@ function sourceGalleryFigure(story, fallback) {
   const gallery = story.sourceGallery;
   const photos = gallery.photos.filter(photo => photo.file && !failedSourcePhotos.has(photo.file));
   const count = gallery.photos.length;
+  const key = coverEscape(story.key);
   const sourceLink = '<a target="_blank" rel="noopener noreferrer" href="'+coverEscape(gallery.source)+'">'+
-    tr('Foto di sumber asal','Photos at the source')+' ('+count+') ↗</a>';
-  const credit = '<p class="source gallery-source">'+sourceLink+' · '+coverEscape(gallery.credit)+'</p>';
-  const button = '<p class="source"><button type="button" class="gallery-open" data-gallery="'+
-    coverEscape(story.key)+'">'+tr('Lihat semua foto','View all photos')+' ('+count+')</button></p>';
-  if (!photos.length) return fallback + button + credit;
-  const inline = photos.length === 2 ? photos : photos.slice(0,1);
-  const figures = inline.map(photo => {
+    tr('Sumber','Source')+' ↗︎</a>';
+  const open = '<button type="button" class="gallery-open" data-gallery="'+key+'">'+
+    tr('Lihat semua foto','View all photos')+' ('+count+')</button>';
+  const details = '<figcaption class="gallery-details"><span>'+coverEscape(gallery.credit)+'</span>'+
+    sourceLink+open+'</figcaption>';
+  const inline = photos.slice(0,3);
+  const frames = inline.map(photo => {
     const caption = coverEscape(photo.caption[lang]);
-    return '<figure class="original-photo"><img data-original-photo src="'+coverEscape(photo.file)+
-      '" alt="'+caption+'"><figcaption>'+caption+' · '+coverEscape(gallery.credit)+'</figcaption></figure>';
+    const index = gallery.photos.indexOf(photo);
+    return '<button class="gallery-frame" type="button" data-gallery="'+key+'" data-photo="'+index+
+      '" aria-label="'+tr('Besarkan foto','Enlarge photo')+' · '+caption+'"><img data-original-photo src="'+
+      coverEscape(photo.file)+'" alt="'+caption+'"></button>';
   }).join('');
-  return figures + button + credit;
+  const grid = frames ? '<div class="gallery-grid gallery-count-'+inline.length+'">'+frames+'</div>' : '';
+  return (frames ? '' : fallback)+'<figure class="original-photo">'+grid+details+'</figure>';
 }
 
 document.addEventListener('click', event => {
@@ -39,12 +43,14 @@ document.addEventListener('click', event => {
           tr('Buka foto asal','Open original photo')+' '+(index+1)+' ↗</a></p>';
       }
       const file = coverEscape(photo.file), caption = coverEscape(photo.caption[lang]);
-      return '<figure><a href="'+coverEscape(photo.original)+'" target="_blank" rel="noopener"><img src="'+file+'" alt="'+caption+
+      return '<figure data-gallery-index="'+index+'"><a href="'+coverEscape(photo.original)+'" target="_blank" rel="noopener"><img src="'+file+'" alt="'+caption+
         '"></a><figcaption>'+caption+' · '+coverEscape(gallery.credit)+'</figcaption></figure>';
     }).join('');
   (document.fullscreenElement || document.body).append(sourceGalleryDialog);
   sourceGalleryDialog.showModal();
-  sourceGalleryDialog.scrollTop = 0;
+  const selected = sourceGalleryDialog.querySelector('[data-gallery-index="'+Number(button.dataset.photo)+'"]');
+  if (selected) selected.scrollIntoView({block:'center'});
+  else sourceGalleryDialog.scrollTop = 0;
 });
 
 document.addEventListener('error',event => {
