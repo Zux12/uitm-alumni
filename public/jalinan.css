@@ -158,20 +158,40 @@ html.reader-view-open,html.reader-view-open body{overflow:hidden}
 
 .book > .page-edge-arrow { max-width: calc(32px * var(--sheet-scale, 1)); }
 
+/* A shop awning introduces the alumni business feature. */
 .sheet .industry-teaser {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+  display: flex; flex-direction: column; height: 100%;
+  color: #372338; background: #fbf5e9; border: 1px solid #c6aa83;
 }
-.sheet .industry-teaser h2 { margin: 0; color: #40234f; font-size: 54px; }
-.sheet .industry-teaser p {
-  margin: 14px 0 0;
-  font: 600 14px/1.5 system-ui, sans-serif;
-  letter-spacing: .12em;
-  color: #79592e;
+.industry-window {
+  position: relative; padding: 45px 28px 25px; text-align: center;
+  background: #412647; color: #fff5e1; border-bottom: 4px solid #c29e68;
+}
+.industry-window::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 18px;
+  background: repeating-linear-gradient(90deg, #e8c894 0 21px, #ac7f59 21px 42px);
+  mask: radial-gradient(circle at 50% 0, #000 98%, transparent) 0 8px / 21px 11px repeat-x,
+        linear-gradient(#000 0 0) top / 100% 9px no-repeat;
+}
+.industry-column, .industry-status {
+  font: 700 13px/1.4 Arial,sans-serif; text-transform: uppercase; letter-spacing: .16em;
+}
+.industry-column { color: #f1d2a1; }
+.sheet .industry-window h2 {
+  margin: 16px auto 0; max-width: 375px; font: 48px/1.04 Georgia,serif;
+  font-size: 48px!important; letter-spacing: -1.8px; text-wrap: balance;
+}
+.industry-welcome { margin: auto 0; padding: 18px 28px; }
+.sheet .industry-welcome p { margin: 0; font: 19px/1.45 Georgia,serif; text-align: left; }
+.industry-welcome dl { margin: 21px 0 0; }
+.industry-welcome dt {
+  margin-top: 14px; padding-top: 10px; border-top: 1px solid #cdbda9;
+  color: #492a4c; font: bold 19px/1.2 Georgia,serif;
+}
+.industry-welcome dd { margin: 5px 0 0; font: 15px/1.45 Arial,sans-serif; }
+.sheet .industry-status {
+  position: static; display: block; width: 100%; margin: 0; padding: 15px 12px; text-align: center;
+  color: #fff3dc; background: #412647;
 }
 
 .sheet .page-content:has([data-page="9"]) .contents-list button { padding-block: 14px; }

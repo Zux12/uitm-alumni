@@ -74,7 +74,20 @@ function weeklyPage(n){
     weeklyIssue.letter[lang].split(/\n\s*\n/).map(p=>'<p>'+coverEscape(p)+'</p>').join('');
   if(n===2)return contentsPage(weeklyTitles(),readerOrder().filter(id=>id!==0 && id!==2));
   if(weeklyIssue.number===3 && n===9){
-    return '<section class="industry-teaser"><h2>Industri Alumni</h2><p>'+tr('Akan Datang','Coming Soon')+'</p></section>';
+    return `<section class="industry-teaser">
+      <header class="industry-window"><span class="industry-column">Industri Alumni</span>
+        <h2>${tr('Halaman ini untuk bisnes anda.', 'This page is for your business.')}</h2>
+      </header>
+      <div class="industry-welcome">
+        <p>${tr('Anda alumni UiTM yang mengusahakan perniagaan sendiri? Kami ingin mengenali anda. Ruangan ini bakal memperkenalkan syarikat, produk dan perkhidmatan alumni kepada warga UiTM.', 'Do you run a business as a UiTM graduate? We’d love to get to know you. This space will introduce alumni-owned companies, products and services to the UiTM community.')}</p>
+        <dl><dt>${tr('Ceritakan kisah anda', 'Share your story')}</dt>
+          <dd>${tr('Kongsi bagaimana anda bermula dan apa yang menjadikan perniagaan anda istimewa.', 'Tell readers how you got started and what makes your business special.')}</dd>
+          <dt>${tr('Temui pelanggan dan rakan niaga', 'Meet customers and collaborators')}</dt>
+          <dd>${tr('Bantu pembaca mengenali tawaran anda dan mencari cara untuk membeli, menempah atau bekerjasama.', 'Help readers discover what you offer and how to buy, book a service or work with you.')}</dd>
+        </dl>
+      </div>
+      <footer class="industry-status">${tr('Akan Datang','Coming Soon')}</footer>
+    </section>`;
   }
   if(n>=3 && n<=6)return storyPage(stories[n-3],sections[n],['achievement','memory','campus','future'][n-3]);
   if(n===7){
