@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "issues": [
     {
       "number": 2,
@@ -271,8 +271,11 @@
             "body": [
               "Pada 1 Disember, Dewan Jubli di Kampus Samarahan menjadi tempat 289 graduan UiTM Cawangan Sarawak diraikan pada sidang pertama konvokesyen ke-105. Pro-Canselor UiTM, Dato Sri Abdul Wahab Aziz, menyempurnakan istiadat penganugerahan skrol.",
               "Nur Ainna Roslan menerima Anugerah Khas Persatuan Alumni UiTM Sarawak (MITSA) bagi kategori sarjana muda. Farah Azzety Abdul Shukor menerima anugerah yang sama bagi kategori diploma. Kedua-duanya antara penerima anugerah yang dilaporkan pada 1 Disember.",
+              "Constantine Claudius Embagos, graduan seni bina, dinobatkan sebagai siswazah terbaik keseluruhan peringkat sarjana muda. Bagi kategori diploma, Nathanael Subil (teknologi binaan) menerima anugerah terbaik keseluruhan dan Endan Lunsa (kejururawatan) menerima anugerah kepimpinan. Yayasan Sarawak pula mengiktiraf Magdeline Sween anak Donny dan Emma Natashya anak Mengu.",
               "Ketika siswazah naik ke pentas di Dewan Jubli, teknologi kecerdasan buatan digunakan untuk menyebut nama mereka. Enam sidang dari 1 hingga 3 Disember itu meraikan 1,648 graduan, terdiri daripada 434 penerima ijazah sarjana muda dan 1,214 penerima diploma.",
-              "Pada sidang ketiga, 2 Disember, graduan diseru menggunakan kepakaran masing-masing untuk menyokong pembangunan industri dan memperkukuh keterjaminan makanan di Sarawak."
+              "Dalam ucapan pembukaan, Abdul Wahab mengajak graduan mempelajari cara menggunakan AI dan membina perniagaan digital. Beliau turut mengingatkan bakal akauntan dan pengurus tentang tanggungjawab mereka untuk melaporkan urusan syarikat dengan telus. Menurut beliau, kadar kebolehpasaran siswazah UiTM ialah 94.6 peratus dan kadar siswazah bekerja ialah 94.5 peratus.",
+              "Pada sidang ketiga, 2 Disember, graduan diseru menggunakan kepakaran masing-masing untuk menyokong pembangunan industri dan memperkukuh keterjaminan makanan di Sarawak.",
+              "Selepas memperoleh diploma di Mukah, Farah menyambung pengajian dalam teknologi pengurusan perladangan di Samarahan. Emma, yang memperoleh PNGK 3.83 dalam teknologi akuakultur, memilih biologi marin di Universiti Malaysia Terengganu. Mohammad Faiz Norhisha, pelajar terbaik fakultinya dalam teknologi pengeluaran herba, beralih ke bidang biokimia di Universiti Putra Malaysia."
             ]
           },
           "en": {
@@ -280,8 +283,11 @@
             "body": [
               "On 1 December, 289 UiTM Sarawak graduates were honoured at Dewan Jubli on the Samarahan campus. UiTM Pro-Chancellor Dato Sri Abdul Wahab Aziz presided over the scroll presentation at the opening session of the university’s 105th convocation.",
               "Nur Ainna Roslan received the UiTM Sarawak Alumni Association (MITSA) special award in the bachelor’s degree category. Farah Azzety Abdul Shukor received the diploma award. Both recipients were named in coverage published on 1 December.",
+              "Architecture graduate Constantine Claudius Embagos won the overall bachelor’s award. In the diploma category, construction technology graduate Nathanael Subil won the overall award and nursing graduate Endan Lunsa took the leadership award. Yayasan Sarawak recognised Magdeline Sween anak Donny and Emma Natashya anak Mengu.",
               "As graduates crossed the stage at Dewan Jubli, their names were announced using AI. Across six sessions from 1 to 3 December, the branch celebrated 1,648 graduates, including 434 bachelor’s degree recipients and 1,214 diploma recipients.",
-              "At the third session on 2 December, graduates were encouraged to apply their expertise to industry development and food security in Sarawak."
+              "In his opening address, Abdul Wahab encouraged graduates to learn how to use AI and build digital businesses. He also reminded future accountants and managers of their responsibility to report company affairs transparently. He put UiTM’s graduate employability rate at 94.6% and its graduate employment rate at 94.5%.",
+              "At the third session on 2 December, graduates were encouraged to apply their expertise to industry development and food security in Sarawak.",
+              "After earning her diploma in Mukah, Farah stayed with plantation management and began a degree in Samarahan. Emma, who earned a 3.83 CGPA in aquaculture technology, chose marine biology at Universiti Malaysia Terengganu. Mohammad Faiz Norhisha, his faculty’s top student in herbal production technology, went on to study biochemistry at Universiti Putra Malaysia."
             ]
           },
           "sources": [
@@ -298,6 +304,16 @@
             {
               "label": "Utusan Borneo · 2 Dis 2026",
               "url": "https://www.utusanborneo.com.my/2026/12/02/graduan-uitm-diseru-manfaat-ilmu-kepakaran-sokong-pembangunan-industri-perkukuh",
+              "date": "2026-12-02"
+            },
+            {
+              "label": "Suara Sarawak · Amanat Pro-Canselor",
+              "url": "https://suarasarawak.my/siswazah-uitm-perlu-kuasai-ai-keusahawanan-digital/",
+              "date": "2026-12-01"
+            },
+            {
+              "label": "Suara Sarawak · Wawancara graduan",
+              "url": "https://suarasarawak.my/tiga-graduan-cemerlang-ukir-kejayaan-dalam-bidang-pilihan/",
               "date": "2026-12-02"
             }
           ],
@@ -511,7 +527,41 @@
           ]
         }
       ],
-      "revised": "2026-12-07"
+      "revised": "2026-12-08",
+      "briefs": [
+        {
+          "key": "maef-refleksologi-dec-2026",
+          "ms": {
+            "title": "Kerusi urut di pesta seni Kuala Lumpur",
+            "summary": "Alumni UiTM Sukor Romat, anak seorang tukang urut, mengulas instalasi Shahrul Hisham, Haris Abadi dan Fadli Sabran di Malaysia Art Ecosystem Fair. Pada carta refleksologi mereka, setiap titik sakit di tapak kaki mewakili tekanan yang dihadapi seniman, daripada kos bahan hingga tawar-menawar dengan pembeli."
+          },
+          "en": {
+            "title": "A reflexology room at a Kuala Lumpur art fair",
+            "summary": "UiTM alumnus Sukor Romat grew up watching his father practise reflexology. At the Malaysia Art Ecosystem Fair, he reviewed an installation by Shahrul Hisham, Haris Abadi and Fadli Sabran. Their foot chart gave each pressure point a cost familiar to artists, from expensive materials to buyers bargaining down a price."
+          },
+          "source": {
+            "label": "KolumpoArt",
+            "url": "https://kolumpoart.com/2026/12/03/urut-sedap/",
+            "date": "2026-12-03"
+          }
+        },
+        {
+          "key": "arcatan-dua-rosli-zakaria-dec-2026",
+          "ms": {
+            "title": "Arcatan Dua mengimbau pesanan guru arca",
+            "summary": "Ketika belajar seni halus di ITM Shah Alam, Dr Rosli Zakaria menerima satu pesanan daripada guru arcanya, Ramlan Abdullah. Keluarga juga perlu mengenali dunia seorang seniman. Dalam tulisannya untuk pameran Arcatan Dua, Rosli mengenang bagaimana kefahaman itu membantunya membina studio dan terus berkarya selama 36 tahun."
+          },
+          "en": {
+            "title": "Arcatan Dua recalls a sculpture teacher’s advice",
+            "summary": "As a fine arts student at ITM Shah Alam, Dr Rosli Zakaria learned from sculptor Ramlan Abdullah to show his family what an artist’s work involves. Writing for the Arcatan Dua exhibition, Rosli recalls how that understanding helped him build a studio and sustain 36 years of making art."
+          },
+          "source": {
+            "label": "KolumpoArt",
+            "url": "https://kolumpoart.com/2026/12/04/tulisan-kuratorial-pameran-arcatan-dua/",
+            "date": "2026-12-04"
+          }
+        }
+      ]
     }
   ],
   "review": "published"
