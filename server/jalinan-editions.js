@@ -86,12 +86,16 @@ function validateStory(story) {
   if (story.photo) insist(/^[0-9a-f]{24}$/.test(story.photo), 'Invalid cleared photo');
 }
 function validateFullIssue(issue) {
-  insist(issue.stories.length === slots.length && slots.every((choices,i)=>choices.includes(issue.stories[i]?.section)),
+  insist(issue.stories.length >= slots.length && slots.every((choices,i)=>choices.includes(issue.stories[i]?.section)),
     'Required order: cover story, alumni spotlight, alumni in action, then follow-up/opportunity/guide');
+  for(const extra of issue.stories.slice(slots.length)){
+    insist(issue.revised && ['profiles','opportunities'].includes(extra.section) && extra.format==='report',
+      'Additional coverage must be a reported profile or opportunity in a revised edition');
+  }
   for (const lang of ['ms','en']) {
     text(issue.letter?.[lang],1800);
     const titles=issue.stories.map(s=>s[lang]?.title?.trim().toLocaleLowerCase());
-    insist(new Set(titles).size===slots.length,'Each section needs a distinct story');
+    insist(new Set(titles).size===issue.stories.length,'Each section needs a distinct story');
   }
   insist(issue.stories.filter(s=>s.format==='revisit').length <= 1, 'Only one JALINAN Revisit is allowed per issue');
   for (const s of issue.stories) if(s.photo) text(s.photoCredit,150);
@@ -131,7 +135,7 @@ function validateCatalog(catalog) {
   if(catalog.review!==undefined){
     insist(['published','quiet','held'].includes(catalog.review),'Invalid editorial review outcome');
     const latest=catalog.issues.at(-1)?.published || '2026-11-12';
-    insist(catalog.review==='published' ? catalog.checked===latest : catalog.checked>latest,'Review outcome and edition date disagree');
+    insist(catalog.review==='published' ? (catalog.checked===latest || catalog.issues.some(issue=>issue.revised===catalog.checked)) : catalog.checked>latest,'Review outcome and edition date disagree');
   }
   return catalog;
 }

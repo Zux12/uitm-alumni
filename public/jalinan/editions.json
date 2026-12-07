@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "issues": [
     {
       "number": 2,
@@ -141,8 +141,8 @@
       "number": 3,
       "published": "2026-12-04",
       "letter": {
-        "ms": "Pembaca JALINAN, apakah yang boleh dibawa pulang oleh seorang alumni ke kampus? Di Kuala Lumpur, PAUiTM mengajak graduan bermula dengan RM10 sebulan. Di Raub pada Oktober lalu, Ahmad Zamri bin Omar membawa sesuatu yang lain ke perpustakaan kampus, iaitu pengalaman bekerja di bank yang boleh dikongsi dengan pelajar universiti dan murid sekolah. Minggu ini kami juga mengalu-alukan 289 graduan yang diraikan pada sidang pembukaan di Samarahan. Buat mereka yang bakal memohon pekerjaan atau menyambung pengajian, kami tutup edisi ini dengan panduan mendapatkan transkrip rasmi, termasuk cara mengira masa sebelum dokumen diperlukan. Selamat membaca.",
-        "en": "Dear JALINAN readers, what can a graduate bring back to campus? In Kuala Lumpur, PAUiTM is asking alumni to start with RM10 a month. In Raub last October, Ahmad Zamri bin Omar brought something else to the campus library: banking experience he could share with university students and school pupils. We also welcome the 289 graduates honoured at the opening session in Samarahan. For anyone preparing a job or further-study application, our closing guide explains how to request an official transcript and how much time to allow before it is due. Welcome to the new graduates among our readers."
+        "ms": "Pembaca JALINAN, apakah yang dibawa pulang oleh seorang alumni ke kampus? Di Kuala Lumpur, PAUiTM mengajak graduan menyumbang RM10 sebulan. Di Samarahan, persatuan alumni memberi pengiktirafan kepada dua siswazah. Di Raub pada Oktober lalu, Ahmad Zamri bin Omar berkongsi pengalaman bekerja di bank dengan pelajar.\n\nDalam edisi ini, kita turut mengenang perjalanan seni Allahyarham Captain AA. Bagi alumni yang ingin kembali ke kampus pada hujung tahun, catat tarikh festival CASA di Puncak Perdana, 29 hingga 31 Disember. Selamat membaca.",
+        "en": "Dear JALINAN readers, what can a graduate bring back to campus? In Kuala Lumpur, PAUiTM is asking alumni to give RM10 a month. In Samarahan, the alumni association recognised two new graduates. In Raub last October, Ahmad Zamri bin Omar brought his banking experience into the classroom.\n\nWe also remember Captain AA and his work as an artist. For alumni looking for a reason to return to campus this December, the CASA festival comes to Puncak Perdana from the 29th to the 31st."
       },
       "stories": [
         {
@@ -239,19 +239,21 @@
           "section": "profiles",
           "format": "report",
           "ms": {
-            "title": "289 graduan diraikan pada sidang pembukaan di Samarahan",
+            "title": "Dua graduan terima anugerah alumni di Samarahan",
             "body": [
               "Pada 1 Disember, Dewan Jubli di Kampus Samarahan menjadi tempat 289 graduan UiTM Cawangan Sarawak diraikan pada sidang pertama konvokesyen ke-105. Pro-Canselor UiTM, Dato Sri Abdul Wahab Aziz, menyempurnakan istiadat penganugerahan skrol.",
-              "Siapakah yang membentuk kohort Sarawak kali ini? Menurut rekod Memori Universiti, 1,214 orang menamatkan pengajian diploma dan 434 orang menamatkan pengajian ijazah sarjana muda. Ertinya, hampir tiga daripada setiap empat graduan dalam kohort ini datang daripada program diploma.",
-              "Angka 1,648 itu merangkumi keseluruhan kohort cawangan. Universiti menjadualkan enam sidang dari 1 hingga 3 Disember untuk meraikan mereka. Kumpulan 289 orang di Dewan Jubli pada pagi pembukaan merupakan sebahagian daripada jumlah itu."
+              "Nur Ainna Roslan menerima Anugerah Khas Persatuan Alumni UiTM Sarawak (MITSA) bagi kategori sarjana muda. Farah Azzety Abdul Shukor menerima anugerah yang sama bagi kategori diploma. Kedua-duanya antara penerima anugerah yang dilaporkan pada 1 Disember.",
+              "Ketika siswazah naik ke pentas di Dewan Jubli, teknologi kecerdasan buatan digunakan untuk menyebut nama mereka. Enam sidang dari 1 hingga 3 Disember itu meraikan 1,648 graduan, terdiri daripada 434 penerima ijazah sarjana muda dan 1,214 penerima diploma.",
+              "Pada sidang ketiga, 2 Disember, graduan diseru menggunakan kepakaran masing-masing untuk menyokong pembangunan industri dan memperkukuh keterjaminan makanan di Sarawak."
             ]
           },
           "en": {
-            "title": "Meet the 289 graduates who opened convocation in Samarahan",
+            "title": "Sarawak alumni association honours two graduates",
             "body": [
               "On 1 December, 289 UiTM Sarawak graduates were honoured at Dewan Jubli on the Samarahan campus. UiTM Pro-Chancellor Dato Sri Abdul Wahab Aziz presided over the scroll presentation at the opening session of the university’s 105th convocation.",
-              "Who makes up the wider Sarawak cohort? The university’s record counts 1,214 diploma graduates and 434 bachelor’s degree graduates. Nearly three in every four graduates in this cohort therefore came through diploma programmes.",
-              "The branch total of 1,648 covers graduates across six sessions scheduled from 1 to 3 December. The 289 recognised in Dewan Jubli on the first morning form part of that larger class."
+              "Nur Ainna Roslan received the UiTM Sarawak Alumni Association (MITSA) special award in the bachelor’s degree category. Farah Azzety Abdul Shukor received the diploma award. Both recipients were named in coverage published on 1 December.",
+              "As graduates crossed the stage at Dewan Jubli, their names were announced using AI. Across six sessions from 1 to 3 December, the branch celebrated 1,648 graduates, including 434 bachelor’s degree recipients and 1,214 diploma recipients.",
+              "At the third session on 2 December, graduates were encouraged to apply their expertise to industry development and food security in Sarawak."
             ]
           },
           "sources": [
@@ -259,6 +261,16 @@
               "label": "Memori Universiti UiTM · Kampus Samarahan",
               "url": "https://ptarapps.uitm.edu.my/memori/article.php?slug=rekod-20261202080620",
               "date": "2026-12-01"
+            },
+            {
+              "label": "Suara Sarawak · 1 Dis 2026",
+              "url": "https://suarasarawak.my/uitm-sarawak-guna-ai-dalam-istiadat-konvokesyen/",
+              "date": "2026-12-01"
+            },
+            {
+              "label": "Utusan Borneo · 2 Dis 2026",
+              "url": "https://www.utusanborneo.com.my/2026/12/02/graduan-uitm-diseru-manfaat-ilmu-kepakaran-sokong-pembangunan-industri-perkukuh",
+              "date": "2026-12-02"
             }
           ],
           "sourceGallery": {
@@ -411,8 +423,67 @@
               "dateType": "accessed"
             }
           ]
+        },
+        {
+          "key": "captain-aa-art-and-broadcasting-nov-2026",
+          "section": "profiles",
+          "format": "report",
+          "ms": {
+            "title": "Mengenang Captain AA, dari kanvas ke layar",
+            "body": [
+              "Pada 30 November, Kosmo! melaporkan pengebumian Allahyarham Muhammad Akhmal Asyraf Mohd di Muscat, Oman. Pengacara RARETV yang dikenali sebagai Captain AA itu meninggal dunia pada 26 November ketika menjalani penggambaran Kembara Wahyu.",
+              "Sebelum dikenali sebagai pengacara, Akhmal berkarya sebagai pelukis. Graduan Seni Halus (Lukisan) UiTM ini menggunakan kayu serta bingkai pintu dan tingkap lama dalam karyanya. Beliau mengadakan pameran solo Rebirth pada 2013 dan Fractures pada 2014 di Kuala Lumpur."
+            ]
+          },
+          "en": {
+            "title": "Remembering Captain AA, from canvas to screen",
+            "body": [
+              "On 30 November, Kosmo! reported the burial of Muhammad Akhmal Asyraf Mohd in Muscat, Oman. Known to RARETV viewers as Captain AA, he died on 26 November while filming Kembara Wahyu.",
+              "Before audiences knew him as a presenter, Akhmal was a painter. A UiTM Fine Arts graduate who specialised in painting, he worked with reclaimed wood and frames from old doors and windows. His solo exhibitions in Kuala Lumpur included Rebirth in 2013 and Fractures in 2014."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Kosmo! · 30 Nov 2026",
+              "url": "https://www.kosmo.com.my/2026/11/30/jangan-agungkan-anak-saya-agungkan-allah-bapa-kapten-aa/",
+              "date": "2026-11-30"
+            },
+            {
+              "label": "Memori Universiti UiTM",
+              "url": "https://ptarapps.uitm.edu.my/memori/article.php?slug=rekod-20261203124813",
+              "date": "2026-12-07",
+              "dateType": "accessed"
+            }
+          ]
+        },
+        {
+          "key": "casa-puncak-perdana-dec-2026",
+          "section": "opportunities",
+          "format": "report",
+          "ms": {
+            "title": "CASA 2026 bakal mempertemukan alumni dan penggiat seni",
+            "body": [
+              "Catat 29 hingga 31 Disember 2026. Menurut laporan Malaya Newsroom pada 3 Disember, seramai 369 mahasiswa Fakulti Filem, Teater dan Animasi (FiTA) UiTM Puncak Perdana akan menganjurkan festival Creative Art Soul de Amor (CASA) di kampus mereka.",
+              "Festival ini membuka ruang untuk alumni bertemu semula dengan pensyarah dan berkenalan dengan pelajar serta penggiat industri kreatif. Antara acara yang diumumkan ialah Pasar Karat Lorong Seni, pameran sejarah muzik rock kapak dan tayangan filem Cinemove."
+            ]
+          },
+          "en": {
+            "title": "CASA 2026 brings alumni and the arts together",
+            "body": [
+              "Save 29–31 December 2026 for the Creative Art Soul de Amor (CASA) festival at UiTM Puncak Perdana. On 3 December, Malaya Newsroom reported that 369 students from the Faculty of Film, Theatre and Animation (FiTA) would organise the three-day campus event.",
+              "The festival gives alumni a chance to reconnect with lecturers and meet students and creative industry practitioners. The announced programme includes the Lorong Seni market, an exhibition tracing the history of Malaysian rock kapak music, and Cinemove film screenings."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Malaya Newsroom · 3 Dis 2026",
+              "url": "https://malayanewsroom.com/03/12/2026/casa-2026-uitm-puncak-perdana-angkat-warisan-tradisi-satukan-tiga-generasi/",
+              "date": "2026-12-03"
+            }
+          ]
         }
-      ]
+      ],
+      "revised": "2026-12-07"
     }
   ],
   "review": "published"

@@ -59,7 +59,15 @@ const SHEET_WIDTH=540,SHEET_HEIGHT=SHEET_WIDTH*297/210;
 let sheets=[],starts={},builtLanguage='',resizeTimer;
 // Keep story IDs stable for article links while inserting the Edition 3 centre page.
 function readerOrder(){
- if(weeklyIssue?.number===3)return [0,1,2,3,4,9,5,6,7,8];
+ if(weeklyIssue?.letter){
+  const order=[0,1,2,3,4];
+  const thirdEdition=weeklyIssue.number===3;
+  const extraStart=thirdEdition?10:9;
+  const extras=weeklyIssue.stories.slice(4).map((story,i)=>({section:story.section,id:extraStart+i}));
+  order.push(...extras.filter(s=>s.section==='profiles').map(s=>s.id));
+  if(thirdEdition)order.push(9);
+  return order.concat(5,...extras.filter(s=>s.section!=='profiles').map(s=>s.id),6,7,8);
+ }
  return titles().map((_,id)=>id);
 }
 function paginate(){
