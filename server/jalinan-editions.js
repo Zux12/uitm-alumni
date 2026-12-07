@@ -110,6 +110,7 @@ function validateCatalog(catalog) {
     date(issue.published);
     const week=monday(issue.published);
     insist(issue.number===i+2 && issue.published>previous && issue.published<=catalog.checked && !weeks.has(week),'Out-of-order or duplicate edition');
+    const after=previous;
     previous=issue.published; weeks.add(week);
     insist(Array.isArray(issue.stories),'Missing edition stories');
     if(issue.revised !== undefined) {
@@ -118,6 +119,24 @@ function validateCatalog(catalog) {
     }
     if(issue.number>=3 || issue.letter !== undefined || issue.revised !== undefined) validateFullIssue(issue);
     else insist(issue.stories.length>=1 && issue.stories.length<=5,'Invalid archived issue size');
+    if(issue.briefs !== undefined){
+      insist(Array.isArray(issue.briefs),'Invalid news briefs');
+      for(const brief of issue.briefs){
+        insist(typeof brief.key==='string' && /^[a-z0-9][a-z0-9-]{3,99}$/.test(brief.key) && !keys.has(brief.key),'Duplicate or invalid brief key');
+        for(const language of ['ms','en']){
+          text(brief[language]?.title,100);
+          text(brief[language]?.summary,450);
+        }
+        const source=brief.source;
+        text(source?.label,100);
+        const url=sourceKey(source.url);
+        const published=date(source.date);
+        insist(published>after && published<=issue.published,'Brief is outside its reporting period');
+        insist(!links.has(url),'Brief source already published');
+        keys.add(brief.key);
+        links.add(url);
+      }
+    }
     const photos=new Set(), issueLinks=new Set();
     for (const story of issue.stories) {
       validateStory(story);
@@ -148,7 +167,13 @@ function fillWeeklySlots(catalog, stories, reserve) {
     takenKeys.add(story.key);
     for (const source of story.sources) takenLinks.add(sourceKey(source.url));
   }
-  for (const issue of catalog.issues) issue.stories.forEach(remember);
+  for (const issue of catalog.issues) {
+    issue.stories.forEach(remember);
+    for(const brief of issue.briefs || []){
+      takenKeys.add(brief.key);
+      takenLinks.add(sourceKey(brief.source.url));
+    }
+  }
   stories.forEach((story, i) => {
     if (story === null) return;
     validateStory(story);
@@ -171,6 +196,18 @@ function advance(catalog, checked, draft, reserve = []) {
   insist(draft?.outcome === 'published','A quiet news week needs a full edition with section alternatives');
   const stories = fillWeeklySlots(catalog, draft.stories, reserve);
   const issue={number:catalog.issues.length+2,published:checked,letter:draft.letter,stories};
-  return validateCatalog({...catalog,checked,review:'published',issues:[...catalog.issues,issue]});
+  const issues=[...catalog.issues,issue];
+  if(draft.briefs !== undefined){
+    insist(Array.isArray(draft.briefs),'Supply news briefs as an array');
+    for(const brief of draft.briefs){
+      const published=date(brief.source?.date);
+      const index=issues.findIndex(entry=>published<=entry.published);
+      insist(index>=0 && published>'2026-11-12','No weekly edition covers the brief date');
+      const target=issues[index];
+      issues[index]={...target,briefs:[...(target.briefs||[]),brief],
+        ...(index<issues.length-1 ? {revised:checked} : {})};
+    }
+  }
+  return validateCatalog({...catalog,checked,review:'published',issues});
 }
 module.exports={advance,fillWeeklySlots,validateCatalog,validateStory,monday};

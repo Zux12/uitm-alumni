@@ -72,7 +72,9 @@ function readerOrder(){
   const extras=weeklyIssue.stories.slice(4).map((story,i)=>({section:story.section,id:extraStart+i}));
   order.push(...extras.filter(s=>s.section==='profiles').map(s=>s.id));
   if(thirdEdition)order.push(9);
-  return order.concat(5,...extras.filter(s=>s.section!=='profiles').map(s=>s.id),6,7,8);
+  order.push(5,...extras.filter(s=>s.section!=='profiles').map(s=>s.id),6);
+  if(weeklyIssue.briefs?.length)order.push(extraStart+extras.length);
+  return order.concat(7,8);
  }
  return titles().map((_,id)=>id);
 }

@@ -2,11 +2,19 @@
 
 The Friday editor writes and publishes a complete UiTM alumni magazine in Bahasa Malaysia and English, including in weeks with no new announcements. Use Malaysia dates. Issue 01 is in the original reader. Issue 02 and subsequent editions are in the archive.
 
-## Select four pieces
+## Open the weekly edition
 
 Read the main branch of Zux12/uitm-alumni and its archive. Read the pause switch and cleared briefs at https://uitm-alumni.com/api/jalinan/sources. Stop if paused. If the switch is unavailable, retry and flag a continuing failure to the owner. Check the current Malaysia week for an issue already published before writing again.
 
-Look first for fresh, distinct, verifiable reporting since the last edition. Review UiTM NewsHub, branch campuses, faculties, alumni chapters, partners, original reporting and cleared portal briefs. Read the sources and check Issue 01 as well as the archive for repeats. Use only a brief’s released excerpt and cleared photo, with its public credit and stable source URL. If an individual source is unavailable, use another or an eligible reserve. Confirm the pause state and clearance again before release.
+## Search twice and revisit last week
+
+1. Search the current reporting period in Bahasa Malaysia and English. The period begins the day after the previous issue date and includes publication day in Malaysia. Look directly in UiTM NewsHub, campus and faculty newsrooms, alumni chapters, partner sites, public press and cleared portal briefs. Search terms should cover alumni UiTM, graduan UiTM, bekas pelajar ITM, UiTM graduate and the full university name. Include specialist outlets as well as national news.
+2. Before selecting features, run a separate search for omissions. Change the queries and sources. Search by people, events, campus locations, awards, faculties and industries, including queries without the word alumni. Follow new leads beyond the people already found. Open original reports and read the body for the UiTM connection. Where a report omits the affiliation, verify it independently. Retry unavailable sources or check another outlet.
+3. Each Friday, repeat the search for the previous issue’s reporting period, including its publication day. Compare with its features, remembrance notes and briefs. Use the publisher’s original report date for edition placement. Distinguish an earlier event from a newly reported development. Merge syndication and repeated reporting on the same development. Select the four main features only after both current-period searches; give every other distinct, verified current report a bilingual brief. Add a missed previous-period report to its original edition in the same publication. A genuine new development may have its own dated story.
+
+Use public credit, stable source links and only released portal excerpts and photos. Check the archive including Issue 01 for duplicates. Keep search working notes transient. The published record consists of the editorial material and its sources.
+
+## Select four features
 
 | Slot | First choice | When a fresh story is missing |
 | --- | --- | --- |
@@ -22,6 +30,8 @@ Keep the four articles distinct. Prefer an unused verified angle from a differen
 Keep the same eight sections in both languages, in this order: front cover, editor’s letter, clickable contents, cover story, alumni spotlight, alumni in action, follow-ups and opportunities, then credits and a separate back cover. The reader supplies the UiTM logo, issue number, date, lead, two teasers, contents, credits and back-cover links. Aim for about 16 A4 pages as the material warrants. Use Issue 01 as a guide to depth. Write the letter around the actual selection. For an all-alternative issue, introduce the theme and the time periods covered.
 
 Supply four slots in the order above. The section keys are cover, profiles, campus/giving and followup/opportunities/guide. Use format report for fresh news, archive with its original numerical year for historical coverage, explainer for the cover, career for a sourced career path, practice for a contribution guide or guide for a service guide. Each supplied story has a unique key, BM and EN titles and paragraph arrays, and dated sources. Cleared photos also need a photo ID and public credit. The reader labels alternative formats in both languages.
+
+For the optional **Berita Ringkas Alumni / Alumni News in Brief** section, supply a single draft-level `briefs` array covering both periods. Each item has a stable event `key`, a `source` with publisher `label`, original HTTPS `url` and publication `date` (YYYY-MM-DD), and `ms` and `en` objects each with a `title` and a short `summary`. Write one or two sentences in each language. Omit the array or use an empty array when every verified report is already featured. The publisher assigns briefs by date, preserves article links and issue numbers, and marks a revised earlier issue. Preview the assignments before committing. For the live check, open each affected issue’s contents and confirm the section and its source links.
 
 1. Prefer current reports. For each remaining slot, write a new sourced alternative or use null to select an unused item automatically from scripts/jalinan-reserve.json. Use four nulls when all four sections need reserve articles. Run a preview with an input such as `{"outcome":"published","stories":[null,null,null,null]}`:
    `node scripts/jalinan-publish.js YYYY-MM-DD draft.json --preview`

@@ -93,6 +93,25 @@ test('one Revisit may link to a real feature with its date, original evidence an
     d=>{d.stories[0].revisit.article=2},d=>{d.stories[0].format='report'}
   ]){const draft=draftWithRevisit();change(draft);assert.throws(()=>advance(fixture,'2026-12-04',draft));}
 });
+test('briefs follow the original reporting date and survive later weekly publishing',()=>{
+  const brief=(key,date)=>({key,source:{date,label:'Newsroom',url:'https://example.org/'+key},
+    ms:{title:'Berita',summary:'Ringkasan.'},en:{title:'News',summary:'Summary.'}});
+  const late=brief('late-report','2026-11-27'), fresh=brief('fresh-report','2026-11-28');
+  const draft={...fullDraft(),briefs:[fresh,late]};
+  const result=advance(fixture,'2026-12-04',draft);
+  assert.deepEqual(result.issues[0].briefs,[late]);
+  assert.equal(result.issues[0].published,fixture.issues[0].published);
+  assert.equal(result.issues[0].revised,'2026-12-04');
+  assert.deepEqual(result.issues[1].briefs,[fresh]);
+  assert.equal(fixture.issues[0].briefs,undefined);
+  const next=advance(result,'2026-12-11',{...draft,stories:[null,null,null,null],briefs:[]},reserves);
+  assert.deepEqual(next.issues[1].briefs,[fresh]);
+  for(const invalid of [brief('future-report','2026-12-05'),{...fresh,en:{}},
+      {...fresh,key:draft.stories[0].key},{...fresh,source:draft.stories[0].sources[0]}]){
+    assert.throws(()=>advance(fixture,'2026-12-04',{...draft,briefs:[invalid]}));
+  }
+  assert.throws(()=>advance(fixture,'2026-12-04',{...draft,briefs:[late,late]}));
+});
 test('falls back to a valid bundled archive during a publishing service outage',async()=>{
   const read=archiveReader(async()=>{throw Error('offline')});
   assert.deepEqual(await read(),catalog);

@@ -32,6 +32,7 @@ function weeklyTitles(){
   weeklyIssue.stories.slice(0,4).forEach((s,i)=>{titles[i+3]+=' · '+coverEscape(s[lang].title);});
   if(weeklyIssue.number===3) titles.push('Industri Alumni');
   for(const s of weeklyIssue.stories.slice(4)) titles.push(tr(...sectionNames[s.section])+' · '+coverEscape(s[lang].title));
+  if(weeklyIssue.briefs?.length)titles.push(tr('Berita Ringkas Alumni','Alumni News in Brief'));
   return titles;
 }
 function contentsPage(titles,indices){
@@ -69,6 +70,16 @@ function weeklyPage(n){
   if(weeklyIssue.number===2 && !weeklyIssue.letter){
     if(n===1)return contentsPage(weeklyTitles(),stories.map((_,i)=>i+2));
     return storyPage(stories[n-2],tr(...sectionNames[stories[n-2].section]));
+  }
+  if(weeklyIssue.briefs?.length && n===weeklyTitles().length-1){
+    const title=tr('Berita Ringkas Alumni','Alumni News in Brief');
+    const briefs=[...weeklyIssue.briefs].sort((a,b)=>b.source.date.localeCompare(a.source.date));
+    return '<h2>'+title+'</h2>'+briefs.map(brief=>{
+      const copy=brief[lang], source=brief.source;
+      return '<section class="news-brief"><h3>'+coverEscape(copy.title)+'</h3><p>'+coverEscape(copy.summary)+'</p>'+
+        '<p class="source">'+period(source.date,lang)+' · <a target="_blank" rel="noopener noreferrer" href="'+coverEscape(source.url)+'">'+
+        coverEscape(source.label)+' ↗</a></p></section>';
+    }).join('');
   }
   const sections=editorialSections();
   if(n===1)return logo()+'<h2>'+sections[n]+'</h2>'+

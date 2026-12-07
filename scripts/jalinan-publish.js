@@ -11,7 +11,15 @@ if (!checked || !input || process.argv.length > 5 || (option && option !== '--pr
 const catalog=JSON.parse(fs.readFileSync(catalogPath));
 const draft=JSON.parse(fs.readFileSync(input));
 if (option === '--preview') {
-  console.log(JSON.stringify(fillWeeklySlots(catalog,draft.stories,reserve),null,2));
+  if(draft.briefs?.length){
+    const preview=advance(catalog,checked,{...draft,letter:draft.letter || {ms:'Pratonton',en:'Preview'}},reserve);
+    const latest=preview.issues.at(-1);
+    console.log(JSON.stringify({stories:latest.stories,briefs:draft.briefs.map(brief=>({
+      issue:preview.issues.find(issue=>issue.briefs?.some(item=>item.key===brief.key)).number,brief
+    }))},null,2));
+  }else{
+    console.log(JSON.stringify(fillWeeklySlots(catalog,draft.stories,reserve),null,2));
+  }
   process.exit(0);
 }
 const result=advance(catalog,checked,draft,reserve);
