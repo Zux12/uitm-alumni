@@ -28,12 +28,13 @@ function sourceKey(value) {
   u.searchParams.sort();
   return u.href.replace(/\/$/,'');
 }
-// Print order of the four original features in the inaugural reader.
+// Print order of the features in the inaugural reader.
 const inauguralSources = [
   'https://kelantan.uitm.edu.my/index.php/ms/events/3412-alumni-uitmck-kongsi-perjalanan-dari-kampus-ke-kerjaya-bersama-pelajar-baharu-perakaunan',
   'https://library.uitm.edu.my/news/reliving-memories',
   'https://news.uitm.edu.my/2026/08/alumni-fakulti-perakaunan-uitm-dominasi-anugerah-kecemerlangan-micpa-x-ca-anz-2026/',
   'https://konvokesyen.uitm.edu.my/v2/index.php/istiadat-konvokesyen',
+  'https://www.abpbh.com.my/berita/abpbh-pentas-awal-bina-nama-rizman-ruzaini-1706968',
 ];
 function revisitSources(story, issue, catalog) {
   if (story.format !== 'revisit') return new Set();

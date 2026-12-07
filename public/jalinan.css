@@ -195,3 +195,10 @@ html.reader-view-open,html.reader-view-open body{overflow:hidden}
 }
 
 .sheet .page-content:has([data-page="9"]) .contents-list button { padding-block: 14px; }
+
+.sheet .remembrance { margin-top: 16px; padding: 12px 16px; border-left: 3px solid #8e704d; background: #f3ede4; color: #38273b; }
+.sheet .remembrance h3 { margin: 0 0 6px; font-size: 18px; }
+.sheet .remembrance p { margin: 0 0 8px; font: 15px/1.45 Georgia, serif; text-align: start; }
+.sheet .remembrance a { font: 600 13px/1.45 Arial, sans-serif; color: #543052; text-underline-offset: 2px; }
+.sheet .remembrance small { display: block; margin-top: 4px; }
+.sheet .remembrance small a { font-size: 11px; font-weight: 400; }

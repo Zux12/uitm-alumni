@@ -73,7 +73,14 @@ function weeklyPage(n){
   const sections=editorialSections();
   if(n===1)return logo()+'<h2>'+sections[n]+'</h2>'+
     weeklyIssue.letter[lang].split(/\n\s*\n/).map(p=>'<p>'+coverEscape(p)+'</p>').join('');
-  if(n===2)return contentsPage(weeklyTitles(),readerOrder().filter(id=>id!==0 && id!==2));
+  if(n===2){
+    const contents=contentsPage(weeklyTitles(),readerOrder().filter(id=>id!==0 && id!==2));
+    if(weeklyIssue.number!==2)return contents;
+    return contents+`<aside class="remembrance"><h3>${tr('Dalam kenangan · Captain AA','In remembrance · Captain AA')}</h3>
+      <p>${tr('Salam takziah buat keluarga Allahyarham Muhammad Akhmal Asyraf Mohd, alumni Seni Halus UiTM dan pengacara RARETV yang dikenali sebagai Captain AA. Beliau meninggal dunia di Muscat, Oman, pada 26 November 2026.', 'Our condolences to the family of Muhammad Akhmal Asyraf Mohd, a UiTM fine arts graduate and RARETV presenter known as Captain AA. He passed away in Muscat, Oman, on 26 November 2026.')}</p>
+      <a href="?issue=3&amp;article=5">${tr('Baca penghormatan penuh dalam Edisi 3','Read the full tribute in Edition 3')} →</a>
+      <small><a target="_blank" rel="noopener noreferrer" href="https://www.astroawani.com/berita-malaysia/akhmal-asyraf-atau-kapten-aa-raretv-meninggal-dunia-di-oman">Astro AWANI ↗</a></small></aside>`;
+  }
   if(weeklyIssue.number===3 && n===9){
     return `<section class="industry-teaser">
       <header class="industry-window"><span class="industry-column">Industri Alumni</span>
@@ -120,7 +127,7 @@ function chooseEdition(number,updateLocation=false,article=0){
   }
   if(updateLocation){const u=new URL(location.href);u.searchParams.set('issue',String(coverEdition.number));u.searchParams.delete('article');history.replaceState(null,'',u);}
   builtLanguage='';sheets=[];index=0;render();
-  const count = weeklyIssue ? weeklyIssue.stories.length : 4;
+  const count = weeklyIssue ? weeklyIssue.stories.length : 5;
   if (Number.isInteger(article) && article >= 1 && article <= count) {
     const firstArticle = weeklyIssue && !weeklyIssue.letter ? 2 : 3;
     const section=weeklyIssue?.letter && article>4 ? (weeklyIssue.number===3?10:9)+article-5 : firstArticle+article-1;

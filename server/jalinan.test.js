@@ -4,7 +4,9 @@ const express=require('express');
 const {advance,fillWeeklySlots,validateCatalog}=require('./jalinan-editions');
 const {installJalinan,archiveReader}=require('./jalinan');
 const catalog=require('../public/jalinan/editions.json');
-const fixture={version:1,checked:catalog.issues[0].revised || catalog.issues[0].published,issues:[structuredClone(catalog.issues[0])]};
+// Start weekly publishing scenarios from the four-story November edition.
+const novemberIssue={...structuredClone(catalog.issues[0]),revised:'2026-11-28',stories:catalog.issues[0].stories.slice(0,4)};
+const fixture={version:1,checked:novemberIssue.revised,issues:[novemberIssue]};
 function fullDraft(){
   const stories=['cover','profiles','giving','guide'].map(section=>{
     const story=structuredClone(fixture.issues[0].stories[0]);
@@ -64,7 +66,8 @@ test('new editions require bilingual letter, distinct stories in order, dated ev
 test('the revised second issue uses the full book and keeps its original publication date',()=>{
   const issue=catalog.issues[0];
   assert.equal(issue.published,'2026-11-27');
-  assert.deepEqual(issue.stories.map(s=>s.section),['cover','profiles','giving','guide']);
+  assert.deepEqual(issue.stories.slice(0,4).map(s=>s.section),['cover','profiles','giving','guide']);
+  assert.ok(issue.stories.some(s=>s.key==='cita-fashion-alumni-nema-nov-2026'));
   const incomplete=structuredClone(fixture);
   incomplete.issues[0].stories.pop();
   assert.throws(()=>validateCatalog(incomplete),/Required order/);
