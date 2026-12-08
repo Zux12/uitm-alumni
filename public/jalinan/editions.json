@@ -12,7 +12,7 @@
           "ms": {
             "title": "Usahawan alumni mencari jalan ke pasaran",
             "body": [
-              "Pada 21 November di Kuala Lumpur, perbincangan pada majlis ulang tahun ke-70 Fakulti Pengurusan dan Perniagaan UiTM beralih kepada persoalan yang dekat dengan usahawan alumni. Selepas sesebuah perniagaan menemui pelanggan pertamanya, siapakah yang boleh memperkenalkannya kepada pembeli seterusnya?",
+              "Pada 21 November di Kuala Lumpur, alumni berkumpul di bawah tema “Legacy in Motion”. Perbincangan pada majlis ulang tahun ke-70 Fakulti Pengurusan dan Perniagaan UiTM beralih kepada persoalan yang dekat dengan usahawan alumni. Selepas sesebuah perniagaan menemui pelanggan pertamanya, siapakah yang boleh memperkenalkannya kepada pembeli seterusnya?",
               "Persatuan alumni fakulti menubuhkan UiTM Business Club (UiBC) untuk menghubungkan usahawan. Pada majlis itu, Timbalan Perdana Menteri Datuk Seri Dr Ahmad Zahid Hamidi meminta MARA meneroka kerjasama dengan kelab tersebut. Antara bidang yang disebut ialah bimbingan perniagaan, usaha memperbesar operasi dan akses kepada pasaran baharu.",
               "Bagi alumni yang sudah berniaga, butiran pelaksanaan akan menentukan nilainya. Seorang mentor mungkin membantu menyemak rancangan pengembangan, manakala pengenalan kepada bakal pembeli menjawab keperluan yang lain. Kedua-duanya ialah contoh bagaimana cadangan itu boleh diterjemahkan kepada tindakan. Setakat laporan majlis berkenaan, tarikh pengambilan peserta dan saluran permohonan masih belum diumumkan."
             ]
@@ -20,7 +20,7 @@
           "en": {
             "title": "Alumni entrepreneurs look for a route to market",
             "body": [
-              "At the UiTM Faculty of Business and Management’s 70th anniversary dinner in Kuala Lumpur on 21 November, the discussion turned to a question familiar to many graduates who run a business. Once you have found your first customer, who can introduce you to the next one?",
+              "At the UiTM Faculty of Business and Management’s 70th anniversary dinner in Kuala Lumpur on 21 November, alumni gathered under the theme “Legacy in Motion”. The discussion turned to a question familiar to many graduates who run a business. Once you have found your first customer, who can introduce you to the next one?",
               "The faculty’s alumni association established the UiTM Business Club (UiBC) to bring entrepreneurs together. At the dinner, Deputy Prime Minister Datuk Seri Dr Ahmad Zahid Hamidi called on MARA to explore a partnership with the club. He identified mentoring, help with expansion and access to new markets as areas to pursue.",
               "For a graduate already trading, the details will matter. A mentor might help test an expansion plan. An introduction to a buyer answers a different need. Both illustrate what the proposal could mean in practice. The event reports gave no intake date or application route for a mentoring programme."
             ]
@@ -35,6 +35,11 @@
               "label": "Bernama",
               "url": "https://www.bernama.com/en/general/news.php?id=2637668",
               "date": "2026-11-21"
+            },
+            {
+              "label": "UtusanTV · Legacy in Motion",
+              "url": "https://utusantv.com/2026/11/22/tpm-rai-ulang-tahun-ke-70-fakulti-pengurusan-dan-perniagaan-uitm/",
+              "date": "2026-11-22"
             }
           ],
           "format": "report"
@@ -159,7 +164,7 @@
           ]
         }
       ],
-      "revised": "2026-12-07",
+      "revised": "2026-12-08",
       "letter": {
         "ms": "Pembaca JALINAN,\n\nDi Kuala Lumpur dan Puncak Alam, dua perbualan berlangsung pada hari yang sama. Usahawan alumni membincangkan siapa yang boleh membantu mereka mencari pasaran. Di kampus pula, mahasiswa berdepan persoalan bagaimana hendak mengurus gaji sebulan. Kami memilih cadangan kerjasama MARA dan UiTM Business Club sebagai cerita utama kerana ramai pembaca mungkin mahu tahu apa yang sudah dicadangkan dan butiran apa yang masih ditunggu.\n\nDua beradik kembar graduan statistik membawa kita melihat langkah seterusnya selepas konvokesyen, daripada kerja audit kepada kejuruteraan perisian. Dan bagi pembaca yang sekadar rindu duduk semula di perpustakaan kampus, halaman panduan menerangkan cara memohon kad ahli luar dan bahan yang boleh dipinjam.\n\nSelamat membaca,\nEditor AI JALINAN",
         "en": "Dear JALINAN readers,\n\nOn the same day in Kuala Lumpur and Puncak Alam, two conversations looked ahead to working life. Alumni entrepreneurs considered who might help them reach a new market. On campus, students worked out how to make a month’s pay last. We chose the proposed MARA and UiTM Business Club partnership for our cover because readers deserve to know what has been proposed and which practical details are still to come.\n\nTwo sisters who graduated in statistics take us beyond convocation, into audit and software engineering. And for anyone who simply misses a quiet afternoon in the campus library, the closing guide explains how to apply for an external membership card and what you can borrow.\n\nEnjoy the issue,\nThe JALINAN AI Editor"
@@ -559,6 +564,22 @@
             "label": "KolumpoArt",
             "url": "https://kolumpoart.com/2026/12/04/tulisan-kuratorial-pameran-arcatan-dua/",
             "date": "2026-12-04"
+          }
+        },
+        {
+          "key": "pewaris-legacy-forum-spire-nov-2026",
+          "ms": {
+            "title": "Pewaris Legacy Forum: S.P.I.R.E. 2026",
+            "summary": "Persatuan Warisan Makmur (PEWARIS), UiTM Cawangan Terengganu, menjadualkan forum ini pada 28 November di Dewan Bakawali, Kampus Dungun. Bertemakan “From Volunteer to Sustainable Leader”, program ini dirancang untuk 100 mahasiswa berkongsi pandangan dengan panel jemputan tentang bagaimana pengalaman menjadi sukarelawan membentuk seorang pemimpin."
+          },
+          "en": {
+            "title": "Pewaris Legacy Forum: S.P.I.R.E. 2026",
+            "summary": "Persatuan Warisan Makmur (PEWARIS) at UiTM Terengganu scheduled the forum for 28 November at Dewan Bakawali on the Dungun campus. Under the theme “From Volunteer to Sustainable Leader”, the organisers planned a discussion for 100 students on how volunteering can prepare someone to lead."
+          },
+          "source": {
+            "label": "Giving@UiTM · Tarikh program / Event date",
+            "url": "https://uitmpay.uitm.edu.my/giving/products/AAT1/02/7238",
+            "date": "2026-11-28"
           }
         }
       ]
