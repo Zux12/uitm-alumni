@@ -207,3 +207,5 @@ html.reader-view-open,html.reader-view-open body{overflow:hidden}
 .sheet .news-brief h3 { font: 600 21px/1.18 Georgia, serif; margin: 0 0 5px; }
 .sheet .news-brief p { font: 16px/1.4 Georgia, serif; margin: 3px 0; text-align: start; overflow-wrap: anywhere; }
 .sheet .news-brief p.source { font: 12px/1.4 Arial, sans-serif; margin: 5px 0; }
+
+.story-art.portal-photo img{object-fit:contain;animation:none;transform:none}

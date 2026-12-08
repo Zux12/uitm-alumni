@@ -14,6 +14,12 @@ Read the main branch of Zux12/uitm-alumni and its archive. Read the pause switch
 
 Use public credit, stable source links and only released portal excerpts and photos. Check the archive including Issue 01 for duplicates. Keep search working notes transient. The published record consists of the editorial material and its sources.
 
+## Find photographs for each feature
+
+For new features, promotions from briefs and revised stories, inspect the original report's images and gallery. Search again for the event title in BM and English, the organiser's public albums, campus and faculty pages, panellists, venue and date. Verify the depicted event against captions, signage and dates. Apply clearance to the specific story or asset. Use a matching cleared portal photo or publish original photos with credit, captions and dimensions through the existing sourceGallery format. Keep the full frame. Write captions that distinguish an advance poster or an archive image from coverage of the actual event.
+
+When a usable original is unavailable, select an appropriate built-in AI illustration for the article (optional story field `illustration`, using a key from `storyImages` in public/jalinan.js). Use different illustrations across the issue. Continue publication without asking the owner to supply pictures. Recheck the previous issue's illustrated features for newly published originals during the weekly lookback. Verify the leading image and credit in each revised live feature in both languages.
+
 ## Select four features
 
 | Slot | First choice | When a fresh story is missing |
