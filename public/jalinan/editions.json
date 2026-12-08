@@ -174,8 +174,8 @@
       "number": 3,
       "published": "2026-12-04",
       "letter": {
-        "ms": "Pembaca JALINAN, apakah yang dibawa pulang oleh seorang alumni ke kampus? Di Kuala Lumpur, PAUiTM mengajak graduan menyumbang RM10 sebulan. Di Samarahan, persatuan alumni memberi pengiktirafan kepada dua siswazah. Di Raub pada Oktober lalu, Ahmad Zamri bin Omar berkongsi pengalaman bekerja di bank dengan pelajar.\n\nDalam edisi ini, kita turut mengenang perjalanan seni Allahyarham Captain AA. Bagi alumni yang ingin kembali ke kampus pada hujung tahun, catat tarikh festival CASA di Puncak Perdana, 29 hingga 31 Disember. Selamat membaca.",
-        "en": "Dear JALINAN readers, what can a graduate bring back to campus? In Kuala Lumpur, PAUiTM is asking alumni to give RM10 a month. In Samarahan, the alumni association recognised two new graduates. In Raub last October, Ahmad Zamri bin Omar brought his banking experience into the classroom.\n\nWe also remember Captain AA and his work as an artist. For alumni looking for a reason to return to campus this December, the CASA festival comes to Puncak Perdana from the 29th to the 31st."
+        "ms": "Pembaca JALINAN, apakah yang dibawa pulang oleh seorang alumni ke kampus? Di Kuala Lumpur, PAUiTM mengajak graduan menyumbang RM10 sebulan. Di Samarahan, persatuan alumni memberi pengiktirafan kepada dua siswazah. Di Raub pada Oktober lalu, Ahmad Zamri bin Omar berkongsi pengalaman bekerja di bank dengan pelajar. Di Dungun, Pewaris Legacy Forum mengetengahkan pengalaman dua panel jemputan untuk meneroka bagaimana kerja sukarela membentuk pemimpin.\n\nDalam edisi ini, kita turut mengenang perjalanan seni Allahyarham Captain AA. Bagi alumni yang ingin kembali ke kampus pada hujung tahun, catat tarikh festival CASA di Puncak Perdana, 29 hingga 31 Disember. Selamat membaca.",
+        "en": "Dear JALINAN readers, what can a graduate bring back to campus? In Kuala Lumpur, PAUiTM is asking alumni to give RM10 a month. In Samarahan, the alumni association recognised two new graduates. In Raub last October, Ahmad Zamri bin Omar brought his banking experience into the classroom. In Dungun, the Pewaris Legacy Forum takes up a question that runs through the lives of its two invited panellists: how does volunteering shape a leader?\n\nWe also remember Captain AA and his work as an artist. For alumni looking for a reason to return to campus this December, the CASA festival comes to Puncak Perdana from the 29th to the 31st."
       },
       "stories": [
         {
@@ -530,6 +530,46 @@
               "date": "2026-12-03"
             }
           ]
+        },
+        {
+          "key": "pewaris-legacy-forum-spire-nov-2026",
+          "section": "profiles",
+          "format": "report",
+          "ms": {
+            "title": "Pewaris Legacy Forum mengangkat kepimpinan melalui kerja sukarela",
+            "body": [
+              "Bagaimanakah pengalaman membantu orang lain membentuk seorang pemimpin? Itulah persoalan yang diketengahkan oleh Persatuan Warisan Makmur (PEWARIS), UiTM Cawangan Terengganu, menerusi Pewaris Legacy Forum: S.P.I.R.E. 2026. Persatuan itu menjadualkan forum pada 28 November di Dewan Bakawali, Kampus Dungun, dengan sasaran 100 mahasiswa.",
+              "Dengan tema “From Volunteer to Sustainable Leader”, penganjur menamakan Wan Izzul Hakim bin Wan Jamal Abdul Nasir dan Dato’ Sri Hajah Shahaniza binti Shamsuddin sebagai ahli panel jemputan. Kedua-duanya mempunyai pengalaman yang menghubungkan kehidupan kampus dengan khidmat masyarakat.",
+              "Bagi Wan Izzul Hakim, kaitan itu dapat dilihat dalam satu lawatan pada April 2022. Ketika menjadi Yang Dipertua Majlis Perwakilan Pelajar UiTM Pahang, beliau menyertai rombongan Fakulti Perakaunan ke Rawang untuk menziarahi seorang pelajar yang menjaga ibunya. Selain menyampaikan sumbangan Hari Raya, rombongan itu membawa komputer untuk membantu pelajar berkenaan meneruskan pengajian.",
+              "Shahaniza pula pernah kembali ke Universiti Kebangsaan Malaysia sebagai alumni Fakulti Undang-Undang. Dalam sesi bersama mahasiswa pada Jun 2024, beliau menceritakan bagaimana perjalanannya dari kampus membawa kepada penglibatan dalam pembangunan komuniti. Pengalaman kedua-dua panel jemputan ini memberi konteks kepada tema pilihan PEWARIS di Dungun."
+            ]
+          },
+          "en": {
+            "title": "Pewaris Legacy Forum puts volunteering at the heart of leadership",
+            "body": [
+              "What does helping someone else teach you about leading? At UiTM Terengganu, Persatuan Warisan Makmur (PEWARIS) built its Pewaris Legacy Forum: S.P.I.R.E. 2026 around that question. The association scheduled the forum for 28 November at Dewan Bakawali on the Dungun campus and planned for 100 students.",
+              "Under the theme “From Volunteer to Sustainable Leader”, the organisers named Wan Izzul Hakim bin Wan Jamal Abdul Nasir and Dato’ Sri Hajah Shahaniza binti Shamsuddin as invited panellists. Each had experience connecting campus life with service beyond it.",
+              "For Wan Izzul Hakim, that connection took a practical form in April 2022. As president of UiTM Pahang’s student representative council, he joined an accountancy faculty visit to a student caring for his mother in Rawang. Along with a Hari Raya contribution, the group brought a computer so the student could continue his studies.",
+              "Shahaniza had returned to her own university, Universiti Kebangsaan Malaysia, as a law alumna. At a June 2024 dialogue, she spoke with students about her path from university into community development. Those earlier experiences give the Dungun forum’s theme a starting point in the lives of its invited speakers."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Giving@UiTM · Tarikh program / Event date",
+              "url": "https://uitmpay.uitm.edu.my/giving/products/AAT1/02/7238",
+              "date": "2026-11-28"
+            },
+            {
+              "label": "UiTM NewsHub · Ziarah Kasih",
+              "url": "https://news.uitm.edu.my/2022/04/ziarah-kasih-fakulti-perakaunan-dan-mpp-uitm-cawangan-pahang/",
+              "date": "2022-04-27"
+            },
+            {
+              "label": "Pusat Perhubungan Alumni UKM · Bicara Inspirasi Alumni",
+              "url": "https://www.ukm.my/alumni/news/bicara-inspirasi-alumni-dari-kampus-ke-komuniti/",
+              "date": "2024-06-11"
+            }
+          ]
         }
       ],
       "revised": "2026-12-08",
@@ -564,22 +604,6 @@
             "label": "KolumpoArt",
             "url": "https://kolumpoart.com/2026/12/04/tulisan-kuratorial-pameran-arcatan-dua/",
             "date": "2026-12-04"
-          }
-        },
-        {
-          "key": "pewaris-legacy-forum-spire-nov-2026",
-          "ms": {
-            "title": "Pewaris Legacy Forum: S.P.I.R.E. 2026",
-            "summary": "Persatuan Warisan Makmur (PEWARIS), UiTM Cawangan Terengganu, menjadualkan forum ini pada 28 November di Dewan Bakawali, Kampus Dungun. Bertemakan “From Volunteer to Sustainable Leader”, program ini dirancang untuk 100 mahasiswa berkongsi pandangan dengan panel jemputan tentang bagaimana pengalaman menjadi sukarelawan membentuk seorang pemimpin."
-          },
-          "en": {
-            "title": "Pewaris Legacy Forum: S.P.I.R.E. 2026",
-            "summary": "Persatuan Warisan Makmur (PEWARIS) at UiTM Terengganu scheduled the forum for 28 November at Dewan Bakawali on the Dungun campus. Under the theme “From Volunteer to Sustainable Leader”, the organisers planned a discussion for 100 students on how volunteering can prepare someone to lead."
-          },
-          "source": {
-            "label": "Giving@UiTM · Tarikh program / Event date",
-            "url": "https://uitmpay.uitm.edu.my/giving/products/AAT1/02/7238",
-            "date": "2026-11-28"
           }
         }
       ]
