@@ -73,6 +73,12 @@ function validateStory(story) {
     insist(story.sources.some(item=>item.url===source),'Gallery must cite a source for this story');
     text(credit,150);
     insist(Array.isArray(photos) && photos.length>0,'Missing source photos');
+    if (story.sourceGallery.embed !== undefined) {
+      insist(story.sourceGallery.embed === 'facebook-post' &&
+        /^https:\/\/www\.facebook\.com\/[a-z0-9.]+\/posts\/\d+$/i.test(source) &&
+        photos.length === 1 && photos[0].original === source, 'Invalid embedded photo post');
+      for (const lang of ['ms','en']) text(photos[0].caption?.[lang],250);
+    }
     const seen=new Set();
     for (const photo of photos) {
       const original=sourceKey(photo.original);

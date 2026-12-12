@@ -24,6 +24,16 @@ function sourceGalleryFigure(story, fallback) {
   const key = coverEscape(story.key);
   const sourceLink = '<a target="_blank" rel="noopener noreferrer" href="'+coverEscape(gallery.source)+'">'+
     tr('Sumber','Source')+' ↗︎</a>';
+  if (gallery.embed === 'facebook-post' && /^https:\/\/www\.facebook\.com\/[a-z0-9.]+\/posts\/\d+$/i.test(gallery.source)) {
+    const caption = coverEscape(gallery.photos[0].caption[lang]);
+    const url = new URL('https://www.facebook.com/plugins/post.php');
+    url.search = new URLSearchParams({href: gallery.source, width: '460', show_text: 'false'});
+    const frame = '<iframe class="facebook-photo-post" width="460" height="365" loading="lazy" '+
+      'title="'+caption+'" src="'+coverEscape(url.href)+'"></iframe>';
+    return {opening:'<figure class="original-photo">'+frame+'<figcaption>'+caption+
+      ' <span class="gallery-details"><span>'+coverEscape(gallery.credit)+'</span>'+sourceLink+
+      '</span></figcaption></figure>', later:''};
+  }
   const open = '<button type="button" class="gallery-open" data-gallery="'+key+'">'+
     tr('Lihat semua foto','View all photos')+' ('+count+')</button>';
   const details = '<figcaption class="gallery-details"><span>'+coverEscape(gallery.credit)+'</span>'+

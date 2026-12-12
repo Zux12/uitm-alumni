@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-11",
+  "checked": "2026-12-12",
   "issues": [
     {
       "number": 2,
@@ -860,6 +860,69 @@
               "dateType": "accessed"
             }
           ]
+        },
+        {
+          "key": "sofyank-hemsworth-doomsday-dec-2026",
+          "section": "profiles",
+          "format": "report",
+          "ms": {
+            "title": "Sofyank dan Shaffuan bergandingan dengan Chris Hemsworth",
+            "body": [
+              "Sofyank dan Muhammad Shaffuan selesai menjalani penggambaran bersama Chris Hemsworth untuk sebuah video kesan visual sempena filem Avengers: Doomsday. Dalam hantaran yang dipetik Remaja pada 9 Disember, Sofyank mengumumkan penggambaran itu selesai dan mengajak pengikutnya menantikan hasilnya.",
+              "Di UiTM Cawangan Perak, Kampus Tapah, bidang yang dipilih Sofyank ialah perakaunan. Dalam temu bual dengan Media Selangor, beliau mengimbas bagaimana minatnya terhadap kesan visual bermula di sebuah kafe siber di Wakaf Bharu. Beliau memuat turun video panduan di situ untuk ditonton semula di rumah. Sofyank terus menyunting video semasa belajar di Tapah dan menamatkan pengajian diplomanya pada 2018.",
+              "Sebelum projek bersama Hemsworth ini, Sofyank pernah ke Tokyo untuk bertemu Tom Cruise. Pada 6 Mei 2025, Malay Mail menyiarkan foto yang dikongsi Sofyank bersama pelakon itu. Pada 30 Mei, Sofyank menerbitkan video di saluran YouTubenya yang menceritakan perjalanan pasukan itu ke Tokyo."
+            ]
+          },
+          "en": {
+            "title": "Sofyank and Shaffuan film with Chris Hemsworth",
+            "body": [
+              "Sofyank and fellow Malaysian creator Muhammad Shaffuan have finished filming a visual effects video with Chris Hemsworth for Avengers: Doomsday. In a post reported by Remaja on 9 December, Sofyank announced that the shoot had wrapped and invited viewers to watch for the finished piece.",
+              "At UiTM’s Tapah campus in Perak, Sofyank studied accountancy. He told Media Selangor that his interest in visual effects began at a cybercafé in Wakaf Bharu, where he downloaded tutorials to watch again at home. He kept editing videos while studying in Tapah and completed his diploma in 2018.",
+              "An earlier project took him to Tokyo to meet Tom Cruise. On 6 May 2025, Malay Mail published the photograph Sofyank shared of the two of them. On 30 May, he released a video on his own YouTube channel documenting his team’s journey to the meeting."
+            ]
+          },
+          "sources": [
+            {
+              "label": "Sofyank96 · Foto / Photos",
+              "url": "https://www.facebook.com/sofyank96/posts/1715595160226897",
+              "date": "2026-12-12",
+              "dateType": "accessed"
+            },
+            {
+              "label": "Remaja",
+              "url": "https://www.remaja.my/sofyank-chris-hemsworth-avengers-doomsday/",
+              "date": "2026-12-09"
+            },
+            {
+              "label": "Media Selangor",
+              "url": "https://mediaselangor.com/ms/2022/08/134822",
+              "date": "2022-08-22"
+            },
+            {
+              "label": "Malay Mail",
+              "url": "https://www.malaymail.com/news/showbiz/2025/05/06/mission-not-impossible-vfx-creator-sofyank-reveals-collab-with-tom-cruise-in-tokyo/175790",
+              "date": "2025-05-06"
+            },
+            {
+              "label": "Sofyank96 · Tokyo",
+              "url": "https://www.youtube.com/watch?v=PsEmDLUwo3g",
+              "date": "2025-05-30"
+            }
+          ],
+          "sourceGallery": {
+            "source": "https://www.facebook.com/sofyank96/posts/1715595160226897",
+            "credit": "Foto / Photos · Sofyank (@sofyank96)",
+            "embed": "facebook-post",
+            "photos": [
+              {
+                "original": "https://www.facebook.com/sofyank96/posts/1715595160226897",
+                "caption": {
+                  "ms": "Sofyank berkongsi foto bersama Muhammad Shaffuan dan Chris Hemsworth selepas penggambaran video khas Avengers: Doomsday.",
+                  "en": "Sofyank shared these photos after the Avengers: Doomsday shoot with Muhammad Shaffuan and Chris Hemsworth."
+                }
+              }
+            ]
+          }
         }
       ],
       "briefs": [
@@ -879,7 +942,8 @@
             "summary": "Muara Arts’ inaugural exhibition in Medan Pasar organises work around keywords. Its participating artists include Anne Samat, an ITM textile design graduate."
           }
         }
-      ]
+      ],
+      "revised": "2026-12-12"
     }
   ],
   "review": "published"

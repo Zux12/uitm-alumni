@@ -11,7 +11,7 @@ function accountsFromEnv(){
 function createApp({db,client,accounts,production,sessionStore}){
  const app=express();const bucket=new GridFSBucket(db,{bucketName:'uploads'});const reports=db.collection('reports');
  app.disable('x-powered-by');app.set('trust proxy',1);
- app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'", "'sha256-7xL4SMbfobnHQ+4a9JgJE2GEb/3hJA5REoub7iaT8tI='"],styleSrc:["'self'","'unsafe-inline'"],imgSrc:["'self'",'blob:','data:'],connectSrc:["'self'"],objectSrc:["'none'"],formAction:["'self'"],upgradeInsecureRequests:production?[]:null}}}));
+ app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'", "'sha256-7xL4SMbfobnHQ+4a9JgJE2GEb/3hJA5REoub7iaT8tI='"],styleSrc:["'self'","'unsafe-inline'"],imgSrc:["'self'",'blob:','data:'],connectSrc:["'self'"],frameSrc:["'self'",req=>req.path==='/jalinan.html'?'https://www.facebook.com/plugins/post.php':"'self'"],objectSrc:["'none'"],formAction:["'self'"],upgradeInsecureRequests:production?[]:null}}}));
  app.use((req,res,next)=>{if(production&&!req.secure)return res.redirect(308,(['simfoni.uitm-alumni.com','team.uitm-alumni.com'].includes(req.hostname)?'https://'+req.hostname:'https://uitm-alumni.com')+req.originalUrl);next();});
  app.use(express.json({limit:'512kb'}));
  app.use(session({name:'ican.sid',secret:process.env.SESSION_SECRET,resave:false,saveUninitialized:false,store:sessionStore||MongoStore.create({clientPromise:Promise.resolve(client),dbName:'uitm_alumni',collectionName:'sessions',ttl:28800}),cookie:{httpOnly:true,secure:production,sameSite:'lax',maxAge:8*60*60*1000}}));
