@@ -55,7 +55,7 @@ function storyPage(s,section){
     revisit = '<p class="story-copy"><strong>'+tr('Catatan editor','Editor’s note')+'</strong> · '+coverEscape(original.note[lang])+'</p>'+
       '<p class="source"><a href="'+href+'">'+tr('Baca rencana asal','Read the original feature')+' · '+tr('Bil. ','Issue ')+String(original.issue).padStart(2,'0')+' · '+period(original.date,lang)+' ↗</a></p>';
   }
-  const heading = '<div class="kicker">'+section+(label?' · '+coverEscape(label):'')+'</div><h2>'+coverEscape(copy.title)+'</h2>';
+  const heading = '<div class="kicker" data-feature-key="'+coverEscape(s.key)+'">'+section+(label?' · '+coverEscape(label):'')+'</div><h2>'+coverEscape(copy.title)+'</h2>';
   const portrait = photos.portrait && s.format === 'report';
   const opening = portrait
     ? '<header class="portrait-profile">'+heading+'<div class="portrait-intro">'+photos.opening+

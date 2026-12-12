@@ -90,9 +90,12 @@ function paginate(){
   if(continued)content.innerHTML=`<div class="kicker">${tr('SAMBUNGAN','CONTINUED')}</div><h3 class="continuation-title">${titles()[story]}</h3>`;
   return content;
  };
+ const featuresByPage=new Map();
  for(const story of readerOrder()){
   starts[story]=sheets.length;
   const template=document.createElement('template');template.innerHTML=rawPage(story);
+  const key=template.content.querySelector('[data-feature-key]')?.dataset.featureKey;
+  if(key)featuresByPage.set(story,weeklyIssue.stories.find(item=>item.key===key));
   template.content.querySelectorAll('.folio').forEach(e=>e.remove());
   if(story===0){sheets.push({story,html:template.innerHTML,cover:true});continue}
   let content=make(story),count=0;
@@ -120,11 +123,13 @@ function paginate(){
  // Contents and navigation retain article IDs; visible numbers use physical pages.
  const usedIllustrations=new Set([coverEdition.image||coverImage]);
  sheets=sheets.map(sheet=>{const t=document.createElement('template');t.innerHTML=sheet.html;
-  t.content.querySelectorAll('.story-art img').forEach(img=>usedIllustrations.add(img.getAttribute('src')));
+  t.content.querySelectorAll('.story-art img, img[data-original-photo]').forEach(img=>usedIllustrations.add(img.getAttribute('src')));
   t.content.querySelectorAll('[data-page]').forEach(b=>{const number=b.querySelector('b');if(number)number.textContent=String(starts[Number(b.dataset.page)]+1).padStart(2,'0')});return {...sheet,html:t.innerHTML}});
  // Fill only genuinely spare room after pagination; never displace article text.
  const artForStory={1:'editor',2:'journeys',3:'career',4:'heritage',5:'learning',6:'connections',7:'weaving'};
  if(weeklyIssue?.letter)usedIllustrations.add('jalinan-weaving.webp');
+ const reserved=new Map();
+ if(weeklyIssue)for(const [storyKey,kind] of editionIllustrations)reserved.set(storyImages[kind],storyKey);
  const supplementalImage=story=>'jalinan-'+artForStory[story]+'.webp';
  sheets=sheets.map(sheet=>{
   if(sheet.cover)return sheet;
@@ -132,17 +137,39 @@ function paginate(){
   const last=content.lastElementChild;
   const used=last?last.getBoundingClientRect().bottom-content.getBoundingClientRect().top:0;
   const available=Math.floor(content.clientHeight-used-24);
-  if(available<155)return sheet;
-  const imageSrc=supplementalImage(sheet.story);
-  if(!artForStory[sheet.story]||usedIllustrations.has(imageSrc))return sheet;
-  // Avoid repeating the article's lead photograph on the same physical sheet.
-  if(content.querySelector('.story-art,.original-photo'))return sheet;
-  if(weeklyIssue?.stories[sheet.story-3]?.sourceGallery?.photos.some(photo=>photo.file))return sheet;
+  const feature=featuresByPage.get(sheet.story);
+  const intro=content.querySelector('.portrait-intro');
+  const lead=intro?.querySelector('.portrait-lead');
+  const columnSpace=lead?Math.floor(intro.getBoundingClientRect().bottom-lead.getBoundingClientRect().bottom)-10:0;
+  const useColumn=columnSpace>=72;
+  if(!useColumn && available<(feature?105:155))return sheet;
+  const eligible=file=>file && !usedIllustrations.has(file) && (!reserved.has(file) || reserved.get(file)===feature?.key);
+  const gallery=feature?.sourceGallery;
+  const photo=gallery?.photos.find(p=>p.file && !usedIllustrations.has(p.file) && !failedSourcePhotos.has(p.file));
+  let imageSrc=photo?.file;
+  let alt=photo?.caption[lang];
+  if(!imageSrc && feature){
+    const {relevant,text}=illustrationChoices(feature);
+    const matched=relevant.filter(key=>illustrationDetails[key].cue.test(text));
+    const preferred=editionIllustrations.get(feature.key);
+    const keys=[...(matched.includes(preferred)?[preferred]:[]),...matched,preferred,...relevant];
+    const key=keys.find(k=>eligible(storyImages[k]));
+    if(key){imageSrc=storyImages[key];alt=illustrationDetails[key]?.[lang];}
+  }
+  if(!imageSrc && artForStory[sheet.story])imageSrc=supplementalImage(sheet.story);
+  if(!eligible(imageSrc))return sheet;
   const figure=document.createElement('figure');figure.className='page-gap-art';
-  figure.style.height=Math.min(available,340)+'px';
-  const img=document.createElement('img');img.src=imageSrc;img.alt=tr('Ilustrasi editorial AI berkaitan tema halaman','AI editorial illustration related to the page theme');img.decoding='async';
-  const caption=document.createElement('figcaption');caption.textContent=tr('ILUSTRASI AI · BUKAN FOTO ACARA','AI ILLUSTRATION · NOT AN EVENT PHOTO');
-  figure.append(img,caption);content.appendChild(figure);
+  figure.style.height=(useColumn?Math.min(columnSpace,155):Math.min(available,340))+'px';
+  const img=document.createElement('img');img.src=imageSrc;img.alt=alt||tr('Ilustrasi editorial AI','AI editorial illustration');img.decoding='async';
+  const caption=document.createElement('figcaption');
+  if(photo){
+    img.setAttribute('data-original-photo','');
+    const link=document.createElement('a');link.href=gallery.source;link.target='_blank';link.rel='noopener noreferrer';
+    link.textContent=gallery.credit;caption.appendChild(link);
+  }else{
+    caption.textContent=tr('ILUSTRASI AI · BUKAN FOTO ACARA','AI ILLUSTRATION · NOT AN EVENT PHOTO');
+  }
+  figure.append(img,caption);(useColumn?intro:content).appendChild(figure);
   if(content.scrollHeight>content.clientHeight+1){figure.remove();return sheet}
   usedIllustrations.add(imageSrc);
   return {...sheet,html:content.innerHTML};
