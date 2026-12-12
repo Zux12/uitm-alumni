@@ -68,13 +68,65 @@ function sourceGalleryFigure(story, fallback) {
   return {opening:wrap('<div class="gallery-mosaic" style="'+gridStyle+'">'+inline.map((p,i)=>frame(i)).join('')+'</div>',details),later:''};
 }
 
+const photoView = document.createElement('dialog');
+photoView.id='photo-view';
+photoView.innerHTML='<button type="button" class="photo-close" autofocus></button><figure><img alt=""><figcaption></figcaption></figure>';
+let zoomOrigin=null, zoomClosing=false, zoomAnimation=null;
+
+function photoTransform(origin,image){
+  const from=origin.getBoundingClientRect(), to=image.getBoundingClientRect();
+  if(!from.width || !to.width)return null;
+  return 'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale('+from.width/to.width+','+from.height/to.height+')';
+}
+
+function openReaderPhoto(origin,description,credit){
+  const image=photoView.querySelector('img');
+  zoomOrigin=origin;zoomClosing=false;
+  image.src=origin.currentSrc || origin.src;image.alt=description;
+  photoView.querySelector('figcaption').textContent=[description,credit].filter(Boolean).join(' · ');
+  photoView.querySelector('button').textContent=tr('Tutup','Close')+' ×';
+  photoView.setAttribute('aria-label',tr('Paparan foto','Photo viewer'));
+  (document.fullscreenElement || $('reader-view').open && $('reader-view') || document.body).appendChild(photoView);
+  photoView.showModal();
+  image.decode().catch(()=>{}).then(()=>{
+    if(!photoView.open || zoomClosing || zoomOrigin!==origin || !readerMotionAllowed())return;
+    const transform=photoTransform(origin,image);
+    if(transform)zoomAnimation=image.animate([{transform},{transform:'none'}],{duration:300,easing:'cubic-bezier(.22,.78,.25,1)'});
+  });
+}
+
+async function closeReaderPhoto(){
+  if(zoomClosing)return;
+  zoomClosing=true;
+  zoomAnimation?.cancel();
+  const image=photoView.querySelector('img');
+  const transform=zoomOrigin?.isConnected && readerMotionAllowed() && photoTransform(zoomOrigin,image);
+  if(transform){
+    zoomAnimation=image.animate([{transform:'none'},{transform}],{duration:210,easing:'ease-in',fill:'forwards'});
+    await zoomAnimation.finished.catch(()=>{});
+  }
+  photoView.close();zoomAnimation?.cancel();zoomAnimation=null;zoomOrigin=null;
+}
+photoView.querySelector('button').onclick=closeReaderPhoto;
+photoView.oncancel=e=>{e.preventDefault();closeReaderPhoto();};
+photoView.onclick=e=>{if(e.target===photoView)closeReaderPhoto();};
+
 document.addEventListener('click', event => {
   const button = event.target.closest('[data-gallery]');
-  if (!button) return;
+  if (!button) {
+    const image=event.target.closest('#book .portal-photo img,#book .page-gap-art img[data-original-photo]');
+    if(image)openReaderPhoto(image,image.alt,image.closest('figure').querySelector('figcaption')?.textContent);
+    return;
+  }
   const story = weeklyIssue?.stories.find(item => item.key === button.dataset.gallery);
   if (!story?.sourceGallery) return;
   const gallery = story.sourceGallery;
   const photos = gallery.photos;
+  if(button.matches('.gallery-frame')){
+    const photo=photos[Number(button.dataset.photo)];
+    openReaderPhoto(button.querySelector('img'),photo.caption[lang],gallery.credit);
+    return;
+  }
   sourceGalleryDialog.setAttribute('aria-label',story[lang].title);
   sourceGalleryDialog.innerHTML = '<form method="dialog"><button autofocus>'+tr('Tutup','Close')+
     ' ×</button></form><h2>'+coverEscape(story[lang].title)+'</h2><p>'+coverEscape(gallery.credit)+'</p>'+photos.map((photo,index) => {
