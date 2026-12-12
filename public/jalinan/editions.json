@@ -912,13 +912,15 @@
           "sourceGallery": {
             "source": "https://www.facebook.com/sofyank96/posts/1715595160226897",
             "credit": "Foto / Photos · Sofyank (@sofyank96)",
-            "embed": "facebook-post",
             "photos": [
               {
-                "original": "https://www.facebook.com/sofyank96/posts/1715595160226897",
+                "original": "https://raw.githubusercontent.com/Zux12/uitm-alumni/main/public/jalinan/photos/ed4-sofyank-avengers.webp",
+                "file": "/jalinan/photos/ed4-sofyank-avengers.webp",
+                "width": 960,
+                "height": 1199,
                 "caption": {
-                  "ms": "Sofyank berkongsi foto bersama Muhammad Shaffuan dan Chris Hemsworth selepas penggambaran video khas Avengers: Doomsday.",
-                  "en": "Sofyank shared these photos after the Avengers: Doomsday shoot with Muhammad Shaffuan and Chris Hemsworth."
+                  "ms": "Dua figura menghadap pentas dengan lambang Avengers dalam foto yang dikongsi Sofyank sempena penggambaran video Avengers: Doomsday.",
+                  "en": "Two figures look towards the Avengers stage in a photo Sofyank shared from the Avengers: Doomsday video shoot."
                 }
               }
             ]

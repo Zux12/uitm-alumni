@@ -209,5 +209,3 @@ html.reader-view-open,html.reader-view-open body{overflow:hidden}
 .sheet .news-brief p.source { font: 12px/1.4 Arial, sans-serif; margin: 5px 0; }
 
 .story-art.portal-photo img{object-fit:contain;animation:none;transform:none}
-
-.facebook-photo-post { display: block; max-width: 100%; margin: 0 auto; border: 0; }
