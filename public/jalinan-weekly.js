@@ -39,29 +39,6 @@ function contentsPage(titles,indices){
   return '<div class="kicker">JALINAN</div><h2>'+tr('Dalam edisi ini','Inside this issue')+'</h2>'+
     indices.map(i=>'<div class="contents-list"><button data-page="'+i+'"><b></b><span>'+titles[i]+'</span></button></div>').join('');
 }
-// Reserve a different theme for each feature while pictures are loading or unavailable.
-function featureIllustrations(issue,cover){
-  const used=new Set([cover]);
-  const preferred=['achievement','memory','campus','future'];
-  const picks=new Map();
-  function take(story,kind){
-    const file=storyImages[kind];
-    if(!file || used.has(file))return;
-    used.add(file);
-    picks.set(story.key,kind);
-  }
-  for(const story of issue.stories)if(Object.hasOwn(storyImages,story.illustration))take(story,story.illustration);
-  issue.stories.forEach((story,index)=>{
-    if(picks.has(story.key))return;
-    const order=[preferred[index],story.section==='profiles'?'heritage':'connections',...Object.keys(storyImages)];
-    for(const kind of order){
-      take(story,kind);
-      if(picks.has(story.key))break;
-    }
-    if(!picks.has(story.key))picks.set(story.key,preferred[index%preferred.length]);
-  });
-  return picks;
-}
 let editionIllustrations=new Map();
 function storyPage(s,section){
   const copy=s[lang];
@@ -159,9 +136,8 @@ function chooseEdition(number,updateLocation=false,article=0){
   coverEdition=inauguralCover;
   if(weeklyIssue){
     const {number,published,stories}=weeklyIssue;
-    const images=[number===2?'jalinan-future.webp':'jalinan-editor.webp','jalinan-career.webp','jalinan-heritage.webp','jalinan-learning.webp'];
-    coverEdition={number,published,leadStory:stories[0],image:images[(number-1)%4],headline:{},teasers:{}};
-    editionIllustrations=featureIllustrations(weeklyIssue,coverEdition.image);
+    coverEdition={number,published,leadStory:stories[0],image:weeklyCoverImage(number),headline:{},teasers:{}};
+    editionIllustrations=featureIllustrations(weeklyIssue,desk.issues);
     for(const l of ['ms','en']){
       coverEdition.headline[l]=stories[0][l].title;
       coverEdition.teasers[l]=stories.slice(1,3).map(s=>[weeklyFormatLabel(s,l),s[l].title].filter(Boolean).join(' · '));
