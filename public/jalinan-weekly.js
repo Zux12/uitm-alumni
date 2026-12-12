@@ -143,7 +143,16 @@ function chooseEdition(number,updateLocation=false,article=0){
       coverEdition.teasers[l]=stories.slice(1,3).map(s=>[weeklyFormatLabel(s,l),s[l].title].filter(Boolean).join(' · '));
     }
   }
-  if(updateLocation){const u=new URL(location.href);u.searchParams.set('issue',String(coverEdition.number));u.searchParams.delete('article');history.replaceState(null,'',u);}
+  if(updateLocation){const u=new URL(location.href);u.searchParams.set('issue',String(coverEdition.number));u.searchParams.delete('article');u.searchParams.delete('view');history.replaceState(null,'',u);}
+  const validArticle=Number.isInteger(article) && article>=1 && article<=(weeklyIssue?.stories.length||5);
+  const newsletter=number>=4 && weeklyIssue && !validArticle && new URLSearchParams(location.search).get('view')!=='magazine';
+  document.body.classList.toggle('newsletter-open',Boolean(newsletter));
+  $('newsletter').hidden=!newsletter;
+  $('newsletter-return').hidden=!(weeklyIssue && number>=4 && !newsletter);
+  $('newsletter-return').href='?issue='+number;
+  $('newsletter-return').dataset.ms='← Buletin';
+  $('newsletter-return').dataset.en='← Newsletter';
+  if(newsletter){renderNewsletter();deskLabels();return;}
   builtLanguage='';sheets=[];index=0;render();
   const count = weeklyIssue ? weeklyIssue.stories.length : 5;
   if (Number.isInteger(article) && article >= 1 && article <= count) {

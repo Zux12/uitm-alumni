@@ -31,6 +31,10 @@ When a usable original is unavailable, leave `illustration` unset to use the top
 
 Keep the four articles distinct. Prefer an unused verified angle from a different campus, field or cohort. Treat previous stories and sources as used. The single explicitly labelled JALINAN Revisit described below is the exception. Do not imply that an old event, post or award happened this week. Never invent a person, quote, outcome, open application or portal submission. Use the publisher’s source date for a dated report. For an undated official guide, use the access date and set dateType to accessed. Provide HTTPS links readers can open.
 
+## Newsletter from Issue 04 onward
+
+The public issue link opens the responsive BM/EN newsletter. Choose the verified story most likely to interest UiTM alumni across all sections. Set draft.newsletterLead to its story key and write short, accurate newsletter.ms and newsletter.en teasers on each story. Use the same lead in both languages. Keep the existing story array in publication order for stable article links. The reader places the lead first, followed by two cards, a full-width story row and, where available, opportunities and briefs. The full magazine and the original article links remain available. Before release check the issue landing page in both languages, including the lead, visual credit, story links and mobile layout.
+
 ## Prepare the book
 
 Keep the same eight sections in both languages, in this order: front cover, editor’s letter, clickable contents, cover story, alumni spotlight, alumni in action, follow-ups and opportunities, then credits and a separate back cover. The reader supplies the UiTM logo, issue number, date, lead, two teasers, contents, credits and back-cover links. Aim for about 16 A4 pages as the material warrants. Use Issue 01 as a guide to depth. Write the letter around the actual selection. For an all-alternative issue, introduce the theme and the time periods covered.

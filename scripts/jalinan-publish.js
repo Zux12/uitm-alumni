@@ -22,6 +22,9 @@ if (option === '--preview') {
   }
   process.exit(0);
 }
+if(catalog.issues.at(-1)?.number>=4 && !draft.newsletterLead){
+  throw Error('Choose the most interesting verified story and supply its key as newsletterLead.');
+}
 const result=advance(catalog,checked,draft,reserve);
 const tmp=catalogPath+'.'+process.pid+'.tmp';
 try { fs.writeFileSync(tmp,JSON.stringify(result,null,2)+'\n',{flag:'wx'}); fs.renameSync(tmp,catalogPath); }

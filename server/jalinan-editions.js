@@ -87,6 +87,8 @@ function validateStory(story) {
   if (story.photo) insist(/^[0-9a-f]{24}$/.test(story.photo), 'Invalid cleared photo');
 }
 function validateFullIssue(issue) {
+  if(issue.newsletterLead!==undefined) insist(issue.stories.some(s=>s.key===issue.newsletterLead),'Newsletter lead must be a featured story');
+
   insist(issue.stories.length >= slots.length && slots.every((choices,i)=>choices.includes(issue.stories[i]?.section)),
     'Required order: cover story, alumni spotlight, alumni in action, then follow-up/opportunity/guide');
   for(const extra of issue.stories.slice(slots.length)){
@@ -196,6 +198,7 @@ function advance(catalog, checked, draft, reserve = []) {
   insist(draft?.outcome === 'published','A quiet news week needs a full edition with section alternatives');
   const stories = fillWeeklySlots(catalog, draft.stories, reserve);
   const issue={number:catalog.issues.length+2,published:checked,letter:draft.letter,stories};
+  if(draft.newsletterLead!==undefined)issue.newsletterLead=draft.newsletterLead;
   const issues=[...catalog.issues,issue];
   if(draft.briefs !== undefined){
     insist(Array.isArray(draft.briefs),'Supply news briefs as an array');

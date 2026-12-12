@@ -742,7 +742,13 @@
               "date": "2026-12-11",
               "dateType": "accessed"
             }
-          ]
+          ],
+          "newsletter": {
+            "ms": "Di Galeri Karya, lukisan Ubi Marchino mencetuskan perbualan dengan Sophia Jane tentang serangga dan kemungkinan sebuah filem.",
+            "en": "At Galeri Karya, Ubi Marchino’s painting sparked a conversation with Sophia Jane about insects and the possibility of a film.",
+            "label": "Janda Baik",
+            "illustration": "arts-gallery"
+          }
         },
         {
           "key": "tajuddin-ismail-fifteen-ampang",
@@ -789,7 +795,14 @@
               "url": "https://www.kislap.com/news/artemis-art-marks-15-years-with-a-33-artist-show-of-filipino-malaysian-and-indonesian-work-at-ampangs-harta-space",
               "date": "2026-12-09"
             }
-          ]
+          ],
+          "newsletter": {
+            "ms": "Graduan seni halus ITM tahun 1973 itu menyertai pameran yang menghimpunkan 33 seniman dari Malaysia, Indonesia dan Filipina.",
+            "en": "The 1973 ITM fine arts graduate joined a show featuring 33 artists from Malaysia, Indonesia and the Philippines.",
+            "label": "HARTA Space",
+            "poster": "FIFTEEN",
+            "posterLine": "ARTEMIS ART · AMPANG"
+          }
         },
         {
           "key": "orris-gmbb-mentors-launch",
@@ -824,7 +837,13 @@
               "date": "2026-12-11",
               "dateType": "accessed"
             }
-          ]
+          ],
+          "newsletter": {
+            "ms": "Tiga pengkarya muda mendapat bimbingan selama lapan minggu. Graduan UiTM Dr Haris Abadi ialah antara pembimbing mereka.",
+            "en": "Three emerging artists receive eight weeks of guidance. UiTM graduate Dr Haris Abadi is among their mentors.",
+            "label": "GMBB · Kuala Lumpur",
+            "illustration": "career-portfolio"
+          }
         },
         {
           "key": "kuarts-2027-open-call",
@@ -859,7 +878,11 @@
               "date": "2026-12-11",
               "dateType": "accessed"
             }
-          ]
+          ],
+          "newsletter": {
+            "ms": "Panggilan terbuka di Kuantan merangkumi filem, muzik, seni, teater dan bengkel.",
+            "en": "The Kuantan Arts Festival open call spans film, music, art, theatre and workshops."
+          }
         },
         {
           "key": "sofyank-hemsworth-doomsday-dec-2026",
@@ -924,6 +947,10 @@
                 }
               }
             ]
+          },
+          "newsletter": {
+            "ms": "Dari UiTM Tapah ke set Avengers: Doomsday, perjalanan pengkarya kesan visual ini turut membawanya ke Tokyo untuk bertemu Tom Cruise.",
+            "en": "From UiTM Tapah to the set of Avengers: Doomsday, the visual effects creator’s journey also took him to Tokyo to meet Tom Cruise."
           }
         }
       ],
@@ -945,7 +972,8 @@
           }
         }
       ],
-      "revised": "2026-12-12"
+      "revised": "2026-12-12",
+      "newsletterLead": "sofyank-hemsworth-doomsday-dec-2026"
     }
   ],
   "review": "published"

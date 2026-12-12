@@ -181,6 +181,7 @@ function sheetMarkup(n){const item=sheets[n];if(!item)return '';
 }
 function fitBook(){const width=$('book').clientWidth/(mobile()?1:2),scale=width/SHEET_WIDTH;$('book').style.setProperty('--sheet-scale',scale);$('book').style.height=(SHEET_HEIGHT*scale)+'px'}
 function render(){
+ if(document.body.classList.contains('newsletter-open'))return;
  const previous=sheets[index]?.story||0;
  if(builtLanguage!==lang){paginate();index=starts[previous]||0;if(!mobile())index-=index%2}
  document.querySelectorAll('[data-ms]').forEach(e=>e.textContent=e.dataset[lang]);
