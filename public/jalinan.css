@@ -209,3 +209,31 @@ html.reader-view-open,html.reader-view-open body{overflow:hidden}
 .sheet .news-brief p.source { font: 12px/1.4 Arial, sans-serif; margin: 5px 0; }
 
 .story-art.portal-photo img{object-fit:contain;animation:none;transform:none}
+
+/* A single portrait and its lead share the opening of the fixed A4 sheet. */
+.sheet .portrait-profile h2 {
+  font-size: 34px !important;
+  line-height: 1.04;
+  letter-spacing: -1.2px;
+  margin: 10px 0 16px;
+  text-wrap: balance;
+}
+.portrait-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 20px;
+}
+.portrait-intro .original-photo { margin: 0; }
+.portrait-intro .gallery-frame img { max-height: none; width: 100%; height: auto; }
+.portrait-intro figcaption { margin: 6px 0 0; font: 10px/1.4 Arial, sans-serif; color: #544951; }
+.portrait-intro figcaption a { text-underline-offset: 2px; }
+.sheet .portrait-intro .portrait-lead {
+  font: 18px/1.42 Georgia, serif;
+  text-align: left;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 2px solid var(--gold);
+}
+.sheet .portrait-profile ~ p.story-copy { text-align: left; font: 15px/1.45 Georgia, serif; margin: 12px 0; }
+.sheet .portrait-profile ~ p.source { margin: 8px 0; }

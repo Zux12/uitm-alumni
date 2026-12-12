@@ -46,6 +46,11 @@ function sourceGalleryFigure(story, fallback) {
   }
   const wrap = (content, footer = '') => '<figure class="original-photo">'+content+footer+'</figure>';
   if (!inline.length) return {opening:fallback+wrap('',details), later:''};
+  if (count === 1 && inline[0].width > 0 && inline[0].width < inline[0].height) {
+    const caption = coverEscape(inline[0].caption[lang]);
+    const credit = '<a href="'+coverEscape(gallery.source)+'" target="_blank" rel="noopener noreferrer">'+coverEscape(gallery.credit)+'</a>';
+    return {portrait:true, opening:wrap(frame(0), '<figcaption>'+caption+'<br>'+credit+'</figcaption>'), later:''};
+  }
   if (inline.length < 3) return {opening:wrap(row(inline.map((_,i)=>i)),details), later:''};
 
   // The A4 sheet has 464 design pixels of usable width. Solve for a common

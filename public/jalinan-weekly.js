@@ -78,8 +78,13 @@ function storyPage(s,section){
     revisit = '<p class="story-copy"><strong>'+tr('Catatan editor','Editor’s note')+'</strong> · '+coverEscape(original.note[lang])+'</p>'+
       '<p class="source"><a href="'+href+'">'+tr('Baca rencana asal','Read the original feature')+' · '+tr('Bil. ','Issue ')+String(original.issue).padStart(2,'0')+' · '+period(original.date,lang)+' ↗</a></p>';
   }
-  return '<div class="kicker">'+section+(label?' · '+coverEscape(label):'')+'</div><h2>'+coverEscape(copy.title)+'</h2>'+revisit+photos.opening+
-    copy.body.map((p,i)=>'<p class="story-copy">'+coverEscape(p)+'</p>'+(i===0?photos.later:'')).join('')+
+  const heading = '<div class="kicker">'+section+(label?' · '+coverEscape(label):'')+'</div><h2>'+coverEscape(copy.title)+'</h2>';
+  const portrait = photos.portrait && s.format === 'report';
+  const opening = portrait
+    ? '<header class="portrait-profile">'+heading+'<div class="portrait-intro">'+photos.opening+
+      '<p class="portrait-lead">'+coverEscape(copy.body[0])+'</p></div></header>'
+    : heading+revisit+photos.opening;
+  return opening+copy.body.slice(portrait ? 1 : 0).map((p,i)=>'<p class="story-copy">'+coverEscape(p)+'</p>'+(i===0?photos.later:'')).join('')+
     '<p class="source">'+tr('Sumber','Sources')+' · '+s.sources.map(r=>'<a target="_blank" rel="noopener noreferrer" href="'+coverEscape(r.url)+'">'+coverEscape(r.label)+' ↗</a>').join(' · ')+'</p>'+
     (s.corrected?'<p class="smallcredit">'+tr('Dikemas kini','Corrected')+' · '+coverEscape(period(s.corrected.slice(0,10),lang))+'</p>':'');
 }
