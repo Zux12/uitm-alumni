@@ -53,7 +53,7 @@ If fresh reporting, reserves and newly researched alternatives for a section are
 5. If publication or source verification is genuinely blocked despite retries and alternatives, report the specific blocker privately. Leave the successful release date and issue number intact. The portal’s editorial controls still support pausing, corrections and withdrawal of released excerpts.
 
 ### JALINAN email
-The bilingual inbox preview for each published newsletter is at `/jalinan/email/4` (replace 4 with the issue number). The preview reads the same editorial corrections as the website.
+The bilingual inbox preview for each published newsletter is at `/jalinan/email/4` (replace 4 with the issue number). Each email invites subscribers to read the linked issue in Malay and English. Only the issue number and destination change.
 
 Verify `uitm-alumni.com` in Resend and create a dedicated JALINAN subscriber segment. Set `JALINAN_RESEND_API_KEY` and `JALINAN_RESEND_SEGMENT_ID` in private Heroku config. The key needs contacts, email and broadcast access. Signups open when `JALINAN_SIGNUP_ENABLED=true` is also set. Subscribers explicitly request an email, then confirm through the link within 24 hours. The newsletter footer shows the signup link once enabled.
 
