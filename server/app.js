@@ -56,7 +56,17 @@ function createApp({db,client,accounts,production,sessionStore}){
  app.get('/api/templates',auth,(req,res)=>res.json(manifest.map(t=>({...t,available:!!t.file&&fs.existsSync(path.join(__dirname,'templates',path.basename(t.file)))}))));
  app.get('/api/templates/:id',auth,(req,res)=>{const t=manifest.find(t=>t.id===req.params.id);if(!t?.file)return res.status(404).json({error:'Template not yet supplied.'});res.download(path.join(__dirname,'templates',path.basename(t.file)));});
  app.use('/api',(req,res)=>res.status(404).json({error:'Endpoint not found.'}));
- app.get('/',(req,res,next)=>{if(req.hostname==='team.uitm-alumni.com')return res.sendFile(path.join(__dirname,'../public/team.html'));if(req.hostname==='simfoni.uitm-alumni.com')return res.sendFile(path.join(__dirname,'../public/simfoni.html'));next();});
+ const homePages = new Map([
+   ['team.uitm-alumni.com', 'team.html'],
+   ['simfoni.uitm-alumni.com', 'simfoni.html'],
+   ['www.uitm-alumni.com', 'portal.html'],
+   ['uitm-alumni.com', 'portal.html']
+ ]);
+ app.get('/', (req, res, next) => {
+   const page = homePages.get(req.hostname.toLowerCase());
+   if (!page) return next();
+   res.sendFile(path.join(__dirname, '../public', page));
+ });
  app.use(express.static(path.join(__dirname,'../public'),{index:'index.html'}));
  app.use((err,req,res,next)=>{console.error('Request failed:',err.name,err.code||'');if(res.headersSent)return next(err);res.status(err instanceof multer.MulterError?400:500).json({error:err instanceof multer.MulterError?'Upload exceeds the 10 MB limit or contains unexpected fields.':'Request failed. Please try again.'});});
  return app;
