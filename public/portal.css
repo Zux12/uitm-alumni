@@ -47,3 +47,23 @@ h3 { margin: .8rem 0 .5rem; font-size: 1.4rem; }
   .feature-image { height: clamp(130px, 33vw, 215px); object-position: 50% 45%; }
   .top { min-height: 66px; }
 }
+
+.proposal-shortcut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 1.3rem;
+  padding: clamp(1.3rem, 3vw, 2rem);
+  border: 1px solid #d9d1df;
+  border-left: 4px solid #67517b;
+  border-radius: 8px;
+  background: #f2edf5;
+}
+.proposal-shortcut h2 { margin: .45rem 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+.proposal-shortcut p { max-width: 68ch; color: var(--muted); }
+.proposal-link { color: var(--purple); font-weight: 700; text-underline-offset: .25em; }
+.proposal-shortcut .proposal-link { flex: none; }
+@media (max-width: 760px) {
+  .proposal-shortcut { align-items: flex-start; flex-direction: column; gap: .8rem; }
+}

@@ -1,0 +1,34 @@
+.proposal { padding-bottom: 3rem; }
+.back { display: inline-block; margin: 1.5rem 0; }
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 230px);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 5rem);
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border-radius: 14px;
+  background: var(--purple);
+  color: #fff;
+}
+.overview small { color: var(--gold); }
+.overview h1 { margin: .7rem 0 1rem; font-size: clamp(2.4rem, 5vw, 4rem); }
+.overview p { max-width: 62ch; }
+.pdf-button { display: inline-block; padding: .8rem 1.1rem; margin: 1.3rem 0 .5rem; border-radius: 6px; color: #31203f; background: var(--gold); font-weight: 700; text-decoration: none; }
+.pdf-button:hover { background: #ffe8b9; }
+.pdf-button + p { font-size: .83rem; color: #ecdfef; }
+.cover { display: block; width: 100%; height: auto; box-shadow: 0 7px 20px #24152d70; }
+.brief { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; margin: 2rem 0; padding: 2rem 0; border-block: 1px solid #d9d1cc; }
+.brief a { display: inline-block; margin-top: .6rem; }
+.proposal h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+#apps + p { margin-top: .65rem; color: var(--muted); }
+.roadmap { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.roadmap li { padding: 1.3rem; background: white; border: 1px solid #dfd8cf; border-top: 3px solid #aa8857; border-radius: 6px; }
+.roadmap p { color: var(--muted); }
+.resources dl { margin: 1rem 0 0; }
+.resources dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding: .6rem 0; border-top: 1px solid #dfd8cf; }
+.resources dd { margin: 0; font-weight: 650; }
+@media (max-width: 760px) {
+  .overview, .brief, .roadmap { grid-template-columns: 1fr; }
+  .brief { gap: .8rem; }
+  .cover { width: min(55%, 180px); justify-self: center; }
+}

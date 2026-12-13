@@ -9,6 +9,12 @@ function showLanguage(language) {
   document.documentElement.lang = language;
   for (const label of labels) label.element.textContent = label[language];
   document.title = document.querySelector('h1').textContent;
+  for (const link of document.querySelectorAll('[data-portal-link]')) {
+    const target = new URL(link.href);
+    if (language === 'en') target.searchParams.set('lang', 'en');
+    else target.searchParams.delete('lang');
+    link.href = target;
+  }
   for (const button of languagePicker.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.language === language));
   }
