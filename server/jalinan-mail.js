@@ -2,7 +2,7 @@
 const crypto = require('node:crypto');
 
 const origin = 'https://uitm-alumni.com';
-const sender = 'JALINAN UiTM Alumni <jalinan@news.uitm-alumni.com>';
+const sender = 'JALINAN UiTM Alumni <jalinan@uitm-alumni.com>';
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 
 async function resend(path, method = 'GET', body, request = fetch) {

@@ -55,6 +55,6 @@ If fresh reporting, reserves and newly researched alternatives for a section are
 ### JALINAN email
 The bilingual inbox preview for each published newsletter is at `/jalinan/email/4` (replace 4 with the issue number). The preview reads the same editorial corrections as the website.
 
-Verify `news.uitm-alumni.com` in Resend and create a dedicated JALINAN subscriber segment. Set `JALINAN_RESEND_API_KEY` and `JALINAN_RESEND_SEGMENT_ID` in private Heroku config. The key needs contacts, email and broadcast access. Signups open when `JALINAN_SIGNUP_ENABLED=true` is also set. Subscribers explicitly request an email, then confirm through the link within 24 hours. The newsletter footer shows the signup link once enabled.
+Verify `uitm-alumni.com` in Resend and create a dedicated JALINAN subscriber segment. Set `JALINAN_RESEND_API_KEY` and `JALINAN_RESEND_SEGMENT_ID` in private Heroku config. The key needs contacts, email and broadcast access. Signups open when `JALINAN_SIGNUP_ENABLED=true` is also set. Subscribers explicitly request an email, then confirm through the link within 24 hours. The newsletter footer shows the signup link once enabled.
 
 Run `node scripts/jalinan-mail-draft.js 4` once to create the Issue 4 draft. This command creates a fresh draft each time. Use the draft in Resend for a private test. The web publishing schedule does not send emails.
