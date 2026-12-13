@@ -21,12 +21,10 @@
 .brief a { display: inline-block; margin-top: .6rem; }
 .proposal h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 #apps + p { margin-top: .65rem; color: var(--muted); }
-.roadmap { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.roadmap { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .roadmap li { padding: 1.3rem; background: white; border: 1px solid #dfd8cf; border-top: 3px solid #aa8857; border-radius: 6px; }
 .roadmap p { color: var(--muted); }
-.resources dl { margin: 1rem 0 0; }
-.resources dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding: .6rem 0; border-top: 1px solid #dfd8cf; }
-.resources dd { margin: 0; font-weight: 650; }
+.roadmap h4 { margin: 1rem 0 .25rem; font-size: 1rem; color: var(--purple); }
 @media (max-width: 760px) {
   .overview, .brief, .roadmap { grid-template-columns: 1fr; }
   .brief { gap: .8rem; }
