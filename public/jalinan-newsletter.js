@@ -8,6 +8,12 @@ newsletterStyle.href='jalinan-newsletter.css?v=1';
 const newsletterMain=document.createElement('main');
 newsletterRoot.append(newsletterStyle,newsletterMain);
 
+let signupOpen=false;
+fetch('/api/jalinan/mail/status').then(r=>r.json()).then(status=>{
+  signupOpen=status.enabled===true;
+  if(signupOpen && newsletterMain.firstChild) renderNewsletter();
+}).catch(()=>{});
+
 function renderNewsletter(){
   const issue=weeklyIssue, stories=issue.stories;
   const lead=stories.find(s=>s.key===issue.newsletterLead)||stories[0];
@@ -63,7 +69,7 @@ function renderNewsletter(){
     features.slice(2).map(s=>feature(s,true)).join('')+'<section class="info">'+
     (opportunity?'<article><div class="ey">'+topic(opportunity)+'</div><h3>'+title(opportunity)+'</h3><p>'+teaser(opportunity)+'</p>'+read(opportunity)+'</article>':'')+
     briefHTML+'</section></div><footer><p>'+tr('Suntingan Sistem Editorial AI JALINAN · Pembangun: Dr Aliana','Edited by the JALINAN AI Editorial System · Developer: Dr Aliana')+
-    '</p><a href="?issue='+issue.number+'&amp;view=magazine">'+tr('Baca edisi penuh','Read the full issue')+' ↗</a></footer>';
+    '</p>'+(signupOpen?'<a href="/jalinan-subscribe.html">'+tr('Langgan melalui e-mel','Subscribe by email')+'</a>':'')+'<a href="?issue='+issue.number+'&amp;view=magazine">'+tr('Baca edisi penuh','Read the full issue')+' ↗</a></footer>';
 }
 newsletterRoot.addEventListener('click',e=>{
   const button=e.target.closest('[data-news-lang]');

@@ -48,14 +48,21 @@ function installJalinan(app,{db,bucket,auth,admin,load,readArchive=archiveReader
     res.type(f.metadata.contentType);const stream=bucket.openDownloadStream(id);
     stream.on('error',()=>res.headersSent?res.destroy():res.sendStatus(404));stream.pipe(res);
   });
-  app.get('/api/jalinan/desk',async(req,res)=>{
+  async function readDesk(){
     const [archive,config,corrections]=await Promise.all([readArchive(),flags(),edits.find({}).toArray()]);
     const byKey=new Map(corrections.map(c=>[c._id,c]));
     const issues=archive.issues.map(issue=>({...issue,stories:issue.stories.map(story=>{
       const edit=byKey.get(story.key);
       return edit?{...story,ms:edit.ms,en:edit.en,corrected:edit.at}:story;
     })}));
-    res.json({...archive,issues,paused:config.paused});
+    return {...archive,issues,paused:config.paused};
+  }
+  app.get('/api/jalinan/desk',async(req,res)=>res.json(await readDesk()));
+  app.get('/jalinan/email/:issue',async(req,res)=>{
+    const {buildEmail,publishedIssue}=require('./jalinan-email-template');
+    const issue=publishedIssue((await readDesk()).issues,Number(req.params.issue));
+    if(!issue) return res.sendStatus(404);
+    res.set('Cache-Control','no-store').type('html').send(buildEmail(issue,{preview:true}).html);
   });
   app.put('/api/jalinan/settings',auth,admin,async(req,res)=>{
     if(typeof req.body.paused!=='boolean')return res.sendStatus(400);

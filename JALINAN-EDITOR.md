@@ -51,3 +51,10 @@ If fresh reporting, reserves and newly researched alternatives for a section are
 3. Maintain at least one unused, publication-ready piece for each slot. After drawing a reserve, research and add a different replacement for that slot to scripts/jalinan-reserve.json. An exhausted reserve calls for fresh research and writing in that run. Never reuse a spent piece or record a quiet/held week merely because news is scarce. If replenishment fails after a full issue is ready, release the verified book and flag which reserve to replenish.
 4. Run `npm test`, inspect the changes, recheck the pause switch and any clearance, and commit the archive plus any reserve updates atomically to main with its original parent. Use a non-forced Git update or the connected GitHub tree/commit/ref update with the expected parent SHA. Reload and reapply if main changed. Verify the resulting archive and https://uitm-alumni.com/api/jalinan/desk after its cache refresh.
 5. If publication or source verification is genuinely blocked despite retries and alternatives, report the specific blocker privately. Leave the successful release date and issue number intact. The portal’s editorial controls still support pausing, corrections and withdrawal of released excerpts.
+
+### JALINAN email
+The bilingual inbox preview for each published newsletter is at `/jalinan/email/4` (replace 4 with the issue number). The preview reads the same editorial corrections as the website.
+
+Verify `news.uitm-alumni.com` in Resend and create a dedicated JALINAN subscriber segment. Set `JALINAN_RESEND_API_KEY` and `JALINAN_RESEND_SEGMENT_ID` in private Heroku config. The key needs contacts, email and broadcast access. Signups open when `JALINAN_SIGNUP_ENABLED=true` is also set. Subscribers explicitly request an email, then confirm through the link within 24 hours. The newsletter footer shows the signup link once enabled.
+
+Run `node scripts/jalinan-mail-draft.js 4` once to create the Issue 4 draft. This command creates a fresh draft each time. Use the draft in Resend for a private test. The web publishing schedule does not send emails.
