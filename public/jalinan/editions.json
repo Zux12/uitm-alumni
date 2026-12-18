@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-12",
+  "checked": "2026-12-18",
   "issues": [
     {
       "number": 2,
@@ -970,10 +970,184 @@
             "title": "Anne Samat in a regional dictionary of art",
             "summary": "Muara Arts’ inaugural exhibition in Medan Pasar organises work around keywords. Its participating artists include Anne Samat, an ITM textile design graduate."
           }
+        },
+        {
+          "key": "jasin-alumni-exe-programme-announcement",
+          "source": {
+            "label": "FSKM UiTM Kampus Jasin",
+            "url": "https://t.me/fskmuitmkjm/2249",
+            "date": "2026-12-11"
+          },
+          "ms": {
+            "title": "Jasin mengumumkan jadual sesi ALUMNI.EXE",
+            "summary": "Pada 11 Disember, FSKM berkongsi jadual sesi alumni dan penceramah jemputan bagi program hibrid 12 Disember, termasuk matematik dalam AI dan penggunaan statistik dalam industri."
+          },
+          "en": {
+            "title": "Jasin releases its ALUMNI.EXE session schedule",
+            "summary": "On 11 December, FSKM announced the line-up for its hybrid alumni and guest talks on 12 December, including the mathematics of AI and industrial applications of statistics."
+          }
         }
       ],
-      "revised": "2026-12-12",
+      "revised": "2026-12-18",
       "newsletterLead": "sofyank-hemsworth-doomsday-dec-2026"
+    },
+    {
+      "number": 5,
+      "published": "2026-12-18",
+      "letter": {
+        "ms": "Pembaca JALINAN yang dihargai,\n\nJika anda kembali ke kampus sebagai penilai, apakah yang akan anda cari dalam hasil kerja seorang pelajar? Di Alor Gajah, 36 alumni berpeluang menjawab soalan itu apabila pelajar komunikasi membentangkan pengalaman latihan industri mereka. Di Jasin pula, perkongsian ilmu berlangsung melalui sesi yang boleh diikuti dari luar kampus.\n\nEdisi ini juga mengikuti perjalanan seorang graduan kedoktoran UiTM sehingga dilantik sebagai Rektor Cawangan Selangor. Bagi keluarga yang baru meraikan konvokesyen, kami akhiri edisi ini dengan sesuatu yang boleh terus digunakan, iaitu cara mencari semula sidang yang ingin ditonton bersama. Selamat membaca.",
+        "en": "Dear JALINAN readers,\n\nIf you returned to campus as an evaluator, what would you look for in a student’s work? In Alor Gajah, 36 graduates had that opportunity as communication students presented their industrial placements and projects. In Jasin, alumni took a different route back to the classroom, with sessions that listeners could join from beyond campus.\n\nWe also follow a UiTM doctoral graduate whose career has taken him to the rectorship of the Selangor branch. For families who have just celebrated convocation, our closing guide has a smaller, more personal purpose: helping you find the session you want to watch together."
+      },
+      "stories": [
+        {
+          "key": "melaka-internout-alumni-evaluators",
+          "section": "cover",
+          "format": "report",
+          "illustration": "career-portfolio",
+          "ms": {
+            "title": "36 alumni kembali sebagai penilai di Alor Gajah",
+            "body": [
+              "Pada 16 Disember, 36 alumni daripada pelbagai industri mengambil tempat sebagai panel penilai di Dewan Taming Sari, UiTM Alor Gajah. Di hadapan mereka, 135 pelajar semester lima Diploma Komunikasi dan Media mempersembahkan hasil kerja daripada dua kursus, Latihan Industri dan Projek Industri Tahun Akhir.",
+              "Inilah perubahan utama pada edisi ketiga INternOUT anjuran Fakulti Komunikasi dan Pengajian Media. Alumni diberi tanggungjawab menilai keseluruhan pembentangan dan pameran. Pengalaman kerja yang dibawa pulang ke kampus merangkumi bidang kewartawanan, pengiklanan, perhubungan awam dan penerbitan.",
+              "Bagi Nur Marissa Adila, 20 tahun, bahan pembentangannya datang daripada pengalaman sebagai pelatih pemasaran digital pertama di Auntea Jenny. Dia menjalani latihan dalam jabatan yang menggunakan bahasa Mandarin. Pada akhir program, dia menerima dua anugerah, iaitu penyampai terbaik dan pelatih industri terbaik.",
+              "Program di bawah TourCommVerse 2026 ini memberi pelajar semester akhir peluang menerangkan keputusan yang dibuat semasa bekerja kepada orang yang memahami tuntutan industri. Alumni pula dapat melihat sendiri hasil kerja bakal rakan seprofesion mereka."
+            ]
+          },
+          "en": {
+            "title": "36 alumni return to the other side of the judging table",
+            "body": [
+              "On 16 December, 36 alumni took their seats as evaluators at Dewan Taming Sari on UiTM’s Alor Gajah campus. Facing them were 135 fifth-semester Diploma in Communication and Media students with work from two courses, Industrial Training and Capstone Industrial Project.",
+              "For its third INternOUT showcase, the Faculty of Communication and Media Studies entrusted the judging panel entirely to returning graduates. Presentations and exhibits put work in journalism, advertising, public relations and publishing in front of practitioners from across industry.",
+              "Nur Marissa Adila, 20, had a placement few classmates could have described. She had been Auntea Jenny’s first digital marketing intern, working in a Mandarin-speaking department. Her account of the placement helped earn her both Best Presenter and Best Industrial Trainee.",
+              "Held as part of TourCommVerse 2026, the showcase gave final-semester students an audience familiar with the decisions a media professional makes at work. For the alumni, it was a chance to see what prospective colleagues could already do."
+            ]
+          },
+          "newsletter": {
+            "ms": "Di dewan yang sama, 135 pelajar membentangkan hasil latihan dan projek mereka kepada penilai yang pernah melalui pengalaman sebagai pelajar.",
+            "en": "In Alor Gajah, 135 media students presented their work to graduates who now know the industry from the inside."
+          },
+          "sources": [
+            {
+              "label": "Sinar Daily · Newswav",
+              "url": "https://newswav.com/article/uitm-melaka-showcases-students-industry-readiness-through-internout-3-0-A2612_Z51TO4",
+              "date": "2026-12-17"
+            }
+          ]
+        },
+        {
+          "key": "hafiz-hanafiah-rektor-selangor",
+          "section": "profiles",
+          "format": "report",
+          "illustration": "campus-walkway",
+          "ms": {
+            "title": "Daripada graduan kedoktoran UiTM kepada Rektor Cawangan Selangor",
+            "body": [
+              "Profesor Dr. Mohd Hafiz Mohd Hanafiah dilantik sebagai Rektor UiTM Cawangan Selangor berkuat kuasa pada 15 Disember. Jauh sebelum namanya tercatat pada pengumuman pelantikan itu, beliau sendiri menamatkan pengajian kedoktoran dalam Pengurusan Hotel dan Pelancongan di UiTM.",
+              "Profil penyelidik RiSe UiTM merekodkan dua pengiktirafan semasa beliau bergraduat, iaitu tamat pengajian dalam tempoh yang ditetapkan dan kecemerlangan penyelidikan. Bidang yang diterokainya ialah ekonomi dan daya saing pelancongan.",
+              "Hubungan beliau dengan pengajian siswazah berterusan selepas menerima ijazah. Beliau menyelia pelajar pascasiswazah tempatan dan antarabangsa. Rekod pelantikan dalam Memori Universiti kini menambah satu lagi peringkat kepada perjalanan itu, daripada menjalankan penyelidikan sendiri kepada membimbing penyelidik lain dan memimpin sebuah cawangan."
+            ]
+          },
+          "en": {
+            "title": "A UiTM doctoral graduate becomes rector of its Selangor branch",
+            "body": [
+              "Professor Dr Mohd Hafiz Mohd Hanafiah became rector of UiTM’s Selangor branch on 15 December. His connection to the university predates the appointment. He earned his doctorate in hotel and tourism management at UiTM.",
+              "UiTM’s RiSe researcher profile records two distinctions at graduation, one for completing the doctorate on time and another for research excellence. His research went on to examine tourism economics and competitiveness.",
+              "He also supervised postgraduate students from Malaysia and abroad. Read together, the researcher profile and the appointment notice trace three stages of an academic career at UiTM, from completing his own research to supervising others and now leading a branch."
+            ]
+          },
+          "newsletter": {
+            "ms": "Profesor Dr. Mohd Hafiz Mohd Hanafiah membawa pengalaman dalam ekonomi pelancongan dan penyeliaan siswazah ke jawatan rektor.",
+            "en": "Professor Dr Mohd Hafiz Mohd Hanafiah brings a background in tourism economics and postgraduate supervision to the role."
+          },
+          "sources": [
+            {
+              "label": "UiTM · Memori Universiti",
+              "url": "https://ptarapps.uitm.edu.my/memori/article.php?slug=rekod-20261215120753",
+              "date": "2026-12-15"
+            },
+            {
+              "label": "RiSe UiTM · Young Talent",
+              "url": "https://rise.uitm.edu.my/index.php/component/sppagebuilder/?id=17&view=page",
+              "date": "2026-12-18",
+              "dateType": "accessed"
+            }
+          ]
+        },
+        {
+          "key": "jasin-alumni-exe-online-sessions",
+          "section": "campus",
+          "format": "report",
+          "illustration": "community-tutor",
+          "ms": {
+            "title": "Dari Jasin ke skrin peserta ALUMNI.EXE",
+            "body": [
+              "Pada pagi program ALUMNI.EXE, saluran FSKM UiTM Kampus Jasin berkongsi pautan siaran supaya peserta dapat mengikuti sesi dalam talian. Pada 12 Disember itu, perkongsian kepakaran alumni dapat diikuti dari luar bilik seminar.",
+              "Jadual kampus memperlihatkan bagaimana satu bidang pengajian membawa kepada pekerjaan yang berbeza. Antara tajuk yang disenaraikan ialah matematik dalam kecerdasan buatan dan penggunaan statistik dalam industri. Sesi lain menyentuh pembinaan cerita interaktif menggunakan Unity serta asas pengujian perisian.",
+              "Penganjur merancang pertemuan secara hibrid untuk menghubungkan graduan, pelajar dan pensyarah. Bagi pembaca yang ingin menelusuri kandungannya, laman program menghimpunkan bidang perbincangan dan direktori penceramah."
+            ]
+          },
+          "en": {
+            "title": "Jasin opens its alumni sessions to an online audience",
+            "body": [
+              "On the day of ALUMNI.EXE, the faculty channel at UiTM’s Jasin campus posted links for listeners to join the knowledge-sharing sessions online. The broadcasts on 12 December extended the reach of a programme built around graduates sharing their expertise.",
+              "The timetable shows how far apart the working lives of computing and mathematics graduates can take them. It paired sessions on the mathematics of artificial intelligence and industrial uses of statistics with interactive storytelling in Unity and the fundamentals of software testing.",
+              "The organisers designed the hybrid programme to connect graduates, students and lecturers. Readers exploring the material after the event can use its programme site to browse the knowledge tracks and speaker directory."
+            ]
+          },
+          "newsletter": {
+            "ms": "FSKM membuka laluan dalam talian untuk mengikuti perkongsian alumni dan penceramah jemputan pada 12 Disember.",
+            "en": "FSKM shared live-session links on 12 December so listeners could join its alumni and guest speakers beyond the seminar rooms."
+          },
+          "sources": [
+            {
+              "label": "FSKM UiTM Kampus Jasin · Siaran",
+              "url": "https://t.me/fskmuitmkjm/2262",
+              "date": "2026-12-12"
+            },
+            {
+              "label": "ALUMNI.EXE 2026 · UiTM Kampus Jasin",
+              "url": "https://alumniexe.pages.dev/",
+              "date": "2026-12-18",
+              "dateType": "accessed"
+            }
+          ]
+        },
+        {
+          "key": "uitm-105-convocation-recordings-guide",
+          "section": "guide",
+          "format": "guide",
+          "illustration": "campus-robes",
+          "ms": {
+            "title": "Cara mencari semula sidang konvokesyen anda",
+            "body": [
+              "Untuk mencari semula detik di pentas, catat dahulu kampus dan nombor sidang daripada surat jemputan atau atur cara anda. Nombor sidang digunakan semula di beberapa kampus. Carian menggunakan “Sidang 2” sahaja boleh membawa anda ke majlis yang lain.",
+              "Buka halaman konvokesyen ke-105 di portal Info UiTM. Di bawah Convocation Moments, cari dahulu tajuk kampus, kemudian nombor sidang. Untuk rakaman penuh, tatal ke Live Streaming/Recording dan semak senarai yang dipaparkan. Pilihan rakaman berbeza mengikut kampus dan sidang.",
+              "Apabila menemui siaran yang betul, padankan nama sidang sebelum mencari giliran graduan. Catat masa pada rakaman dan kongsikan pautan rasmi berserta catatan itu kepada keluarga. Mereka boleh terus mencari saat yang ingin ditonton bersama."
+            ]
+          },
+          "en": {
+            "title": "How to find your convocation session again",
+            "body": [
+              "Start with the campus and session number on your invitation or ceremony programme. Session numbers repeat across campuses. Searching for “Sidang 2” alone can take a family to somebody else’s ceremony.",
+              "Open the 105th Convocation page on UiTM’s Info portal. Under Convocation Moments, find the campus heading before selecting the session. For longer recordings, scroll to Live Streaming/Recording and check the listings there. Coverage varies by campus and session.",
+              "Once you have the right broadcast, check the session title before looking for a graduate’s turn. Note the playback time and send it with the official link. A relative can then go straight to the moment they came to see."
+            ]
+          },
+          "newsletter": {
+            "ms": "Ada ahli keluarga terlepas siaran? Mulakan dengan nama kampus dan nombor sidang pada halaman rasmi konvokesyen ke-105.",
+            "en": "For relatives who missed the broadcast, two details make the search easier: the campus and the session number."
+          },
+          "sources": [
+            {
+              "label": "UiTM Info · 105th Convocation",
+              "url": "https://info.uitm.edu.my/en/more/convocation-memories/105-convocation",
+              "date": "2026-12-18",
+              "dateType": "accessed"
+            }
+          ]
+        }
+      ],
+      "newsletterLead": "melaka-internout-alumni-evaluators"
     }
   ],
   "review": "published"
